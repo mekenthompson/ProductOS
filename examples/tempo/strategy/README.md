@@ -45,9 +45,9 @@ just a nice-to-have.
 | Who | What they are | Why they matter |
 |---|---|---|
 | **Tempo** | The product | The company whose decisions these docs record |
-| **FitClub** | 5-location gym operator, $120K | Largest account; in-quarter renewal; the anchor |
+| **FitClub** | 5-location gym operator, $120K | Largest account, renewal due 30 September 2026 |
 | **BrightSmile** | 4-location dental group, $60K | Open expansion; pressing on integration depth |
-| **CityCare** | 3-location care provider, $35K | New pipeline; growth account if onboarding holds |
+| **CityCare** | Care provider planning a third site | $35K in potential business, opening delayed to Q4 |
 | **Gridline** | New competitor | Shipped the cross-location feature Tempo is racing to match |
 
 ## The worked example, doc by doc
@@ -64,6 +64,7 @@ Delivery](../../../guides/agentic-delivery.md) method; the table is Tempo in eac
 | **Job Spec** | [see-everyones-free-time-at-once](../job-spec.md) | The durable free-time job at full-stakes depth, with the gate that turns a bad build back |
 | **Job Links** | [Tempo job links](../job-links.md) | The accounts, ARR, and renewal dates riding on that job, kept out of the durable spec |
 | **RFC** | [Unified availability view](../rfc.md) | One ship-coupled effort to deliver the job, solution left open, guardrails firm |
+| **Release record** | [Two weeks later](../release-record.md) | What the team observed and why they held the rollout |
 | **Decision Records** | [initial H1](./decisions/2026-01-15-initial-h1-strategy.md) · [Gridline move](./decisions/2026-04-22-gridline-integration-move.md) | Why the strategy changed mid-period, the reasoning the git diff alone does not carry |
 
 The two decision records are worth reading as a pair: the January one sets the H1
@@ -76,4 +77,4 @@ they show a strategy that moved for a reason, which is the point of keeping the
 - [Agentic Delivery](../../../guides/agentic-delivery.md) -- the method these layers belong to
 - [Strategy as Code](../../../guides/strategy-as-code.md) -- the thinking behind the strategy layer
 - [JTBD Guide](../../../guides/jtbd-guide.md) -- the job framing behind the Job Spec and RFC
-- [Templates](../../../templates/strategy.md) -- the blank shapes each example fills in
+- [Templates](../../../guides/templates.md) -- the blank shapes each example fills in

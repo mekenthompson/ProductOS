@@ -1,0 +1,155 @@
+---
+import Copy from './Copy.astro';
+const base = import.meta.env.BASE_URL;
+const prompt =
+  'Take this request and interview me one question at a time. Who was trying to do what the last time this happened? What did they do instead? What do we expect them to do differently? What could look like success while leaving them stuck? How will we check, and when? Separate what we know from what we’re guessing. Read the job back to me before drafting anything. Leave gaps visible. Don’t start building.\n\nMy request is …';
+const paths = [
+  ['I’ve got a request', 'Work out what the customer is trying to do.', 'guides/try-it'],
+  ['I need a template', 'Choose the right document and copy the Markdown.', 'guides/templates'],
+  ['I’m bringing the team along', 'Set up the repo, the skills and the review.', 'guides/adopting'],
+  [
+    'I’m deciding what to fund',
+    'See what loses time when priorities change.',
+    'examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move',
+  ],
+  [
+    'We’re ready to release',
+    'Watch the real customer path and decide who gets access.',
+    'product-playbook/gates',
+  ],
+  [
+    'We shipped it. Did it work?',
+    'Compare the prediction with what happened.',
+    'examples/tempo/release-record',
+  ],
+];
+---
+
+<div class="not-content home">
+  <section id="try-it">
+    <div>
+      <span class="pos-label">Try it</span>
+      <h2>Take the last thing someone asked you to build.</h2>
+      <p>
+        You can do this in the next conversation. Ask the questions yourself or hand them to an agent.
+        Nothing to install.
+      </p>
+      <a href={base + 'guides/try-it/'}>Walk through one request →</a>
+    </div>
+    <div class="prompt">
+      <p>{prompt}</p>
+      <div class="pos-tools">
+        <Copy label="Copy prompt" text={prompt} />
+        <a href={base + 'templates/job-spec/'}>Open the Job Spec</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div>
+      <span class="pos-label">Find your way</span>
+      <h2>Where are you up to?</h2>
+      <p>
+        The <a href={base + 'product-playbook/'}>Product Playbook</a> covers the work people own. The <a
+          href={base + 'skills/'}>skills</a
+        > give your agent a way to help.
+      </p>
+      <a href={base + 'examples/tempo/'}>Follow Tempo from request to release →</a>
+      <p class="evidence">
+        For a real example, read <a
+          href="https://github.com/switchroom/switchroom/blob/main/reference/jobs/entrust-ongoing-work.md#prove-it"
+          >a Switchroom Job Spec</a
+        >. Check which tests still need to be run.
+      </p>
+    </div>
+    <div>
+      {
+        paths.map(([title, detail, path]) => (
+          <a class="route" href={base + path + '/'}>
+            <>
+              <strong>{title}</strong>
+              <span>{detail}</span>
+            </>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</div>
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 7%;
+    padding: clamp(2rem, 6vw, 5rem) 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    margin: 1.2rem 0;
+    color: var(--ink);
+  }
+  p {
+    font-size: 1.15rem;
+    color: var(--mut);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--accent);
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+  .evidence {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
+  .prompt {
+    padding: clamp(1.25rem, 3vw, 2.3rem);
+    border-radius: 18px;
+    box-shadow: var(--lift);
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .prompt p {
+    white-space: pre-line;
+    color: var(--ink);
+  }
+  .pos-tools {
+    margin: 1.25rem 0 0;
+  }
+  .route {
+    display: grid;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.75rem 1rem 0;
+    position: relative;
+  }
+  .route:first-child {
+    padding-top: 0;
+  }
+  .route:hover strong {
+    text-decoration: underline;
+  }
+  .route:after {
+    content: '→';
+    position: absolute;
+    right: 0;
+    top: 30%;
+  }
+  .route span {
+    font-weight: 400;
+    color: var(--mut);
+    font-size: 1rem;
+  }
+  @media (max-width: 57rem) {
+    section {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 42rem;
+      margin: auto;
+    }
+  }
+</style>

@@ -6,63 +6,52 @@ description: "The human product craft, all four disciplines: the six-phase opera
 
 # Product Playbook
 
-The **human product craft**, across the whole function (product management,
-product design, product marketing, research/analytics): the six-phase operating
-loop, the taste and judgement system (craft, the customer model), the
-discipline guides, and the templates that go with them.
-
-This is the judgement layer: how the product team runs day to day.
-
-> **Layering rule.** `product-playbook` may reference ProductOS core (the anchors in
-> [`../anchors/`](../anchors/product-vision.md) and the method guides in [`../guides/`](../guides/agentic-delivery.md)).
-> **ProductOS core crosses back only over the named bridges in
-> [`AGENTS.md`](../AGENTS.md)** (path-tiering, evidence, measurement); anything
-> else stays one-way. Craft cross-references stay relative within this directory;
-> references up into core point at the in-repo core docs.
+I want to be able to ask anyone on the team what they expected a customer to do, what happened and what they'd do differently. The answer depends on their work. A designer might be watching where someone gets stuck. A marketer might be listening for the words that make a buyer take the next call.
 
 ## Start here
 
-- **[product-loop.md](./product-loop.md)**: the full six-phase
-  operating model (Learn → Decide → Shape → Build → Launch → Sell).
-- **[product-handbook.md](./product-handbook.md)**: the team handbook: roles
-  across all four crafts, rituals, and first 90 days.
-- **[craft.md](./craft.md)**: the build loop and the four craft
-  profiles.
-- **[working-together.md](./working-together.md)**: product-triad
-  collaboration and ownership.
+- [The Product Loop](./product-loop.md) takes one decision from evidence to a sale and back.
+- [Craft](./craft.md) shows how to get better at making the call.
+- [Domain expertise](./domain-expertise.md) starts with time spent doing the customer's job.
+- [Working together](./working-together.md) covers who owns which decision.
+- [The handbook](./product-handbook.md) covers roles, weekly routines and the first 90 days.
+
+[Pick a template](../guides/templates.md) if you already know which decision you need to make.
+
+[See how a designer, engineer and PM can read the same pilot differently](../examples/tempo/README.md#what-id-ask-the-team).
 
 ## Guides
 
 | Doc | What it is |
 |---|---|
-| [product-loop.md](./product-loop.md) | The six-phase operating model (the anchor doc). |
-| [product-handbook.md](./product-handbook.md) | The team handbook: all four crafts, onboarding, rituals, collaboration. |
-| [craft.md](./craft.md) | The build loop; prediction types, exposures, and failure modes per craft. |
-| [working-together.md](./working-together.md) | Product-triad collaboration and ownership. |
-| [decision-framework.md](./decision-framework.md) | Signal → Standard → Speed (three paths). |
-| [delivery-standards.md](./delivery-standards.md) | The delivery workflow front door: the five-step version and where the detail lives. |
-| [lifecycle.md](./lifecycle.md) | Where is my project? Statuses and what happens in each (Shape → Build → Go to Market). |
-| [gates.md](./gates.md) | Can I move forward? Gate checklists and who signs off. |
-| [release-phases.md](./release-phases.md) | What counts as a release, why we phase, and Private Preview → Public Preview → GA with what each commits us to. |
-| [project-standards.md](./project-standards.md) | How we run projects: work breakdown, project fields, weekly updates, Fast Path, escalation. |
-| [discovery.md](./discovery.md) | Validating problems before writing an RFC. |
-| [domain-expertise.md](./domain-expertise.md) | The ramp protocol: entering a new domain fast, the week-two customer model, staying ramped longitudinally. |
-| [product-analytics.md](./product-analytics.md) | The measurement discipline: what the team owes, and how a Signal gets stood up and read. |
-| [customer-feedback.md](./customer-feedback.md) | Handling and triaging product feedback. |
-| [rice.md](./rice.md) | RICE scoring framework. |
-| [personas.md](./personas.md) | How to write personas that are load-bearing: who hires the job, what good and bad look like. |
-| [product-marketing.md](./product-marketing.md) | Positioning and messaging as a PM/PMM accountability: who owns the copy kit and when it is refreshed. |
+| [Product loop](./product-loop.md) | The six-phase operating model (the anchor doc). |
+| [Product handbook](./product-handbook.md) | The team handbook: all four crafts, onboarding, rituals, collaboration. |
+| [Craft](./craft.md) | The build loop; prediction types, exposures, and failure modes per craft. |
+| [Working together](./working-together.md) | Product-triad collaboration and ownership. |
+| [Decision framework](./decision-framework.md) | Signal → Standard → Speed (three paths). |
+| [Delivery standards](./delivery-standards.md) | The delivery workflow front door: the five-step version and where the detail lives. |
+| [Lifecycle](./lifecycle.md) | Where is my project? Statuses and what happens in each (Shape → Build → Go to Market). |
+| [Gates](./gates.md) | Can I move forward? Gate checklists and who signs off. |
+| [Release phases](./release-phases.md) | What counts as a release, why we phase, and Private Preview → Public Preview → GA with what each commits us to. |
+| [Project standards](./project-standards.md) | How we run projects: work breakdown, project fields, weekly updates, Fast Path, escalation. |
+| [Discovery](./discovery.md) | Validating problems before writing an RFC. |
+| [Domain expertise](./domain-expertise.md) | The ramp protocol: entering a new domain fast, the week-two customer model, staying ramped longitudinally. |
+| [Product analytics](./product-analytics.md) | The measurement discipline: what the team owes, and how a Signal gets stood up and read. |
+| [Customer feedback](./customer-feedback.md) | Handling and triaging product feedback. |
+| [RICE](./rice.md) | RICE scoring framework. |
+| [Personas](./personas.md) | How to write personas that are load-bearing: who hires the job, what good and bad look like. |
+| [Product marketing](./product-marketing.md) | Positioning and messaging as a PM/PMM accountability: who owns the copy kit and when it is refreshed. |
 | [The Anchor Signal](../guides/headline-metric.md) | Picking the signal that anchors a named outcome (and when it collapses to a single headline metric). |
-| [tools-we-use.md](./tools-we-use.md) | Reference toolchain. |
+| [Tools we use](./tools-we-use.md) | Reference toolchain. |
 
 ## Templates
 
 | Template | What it is |
 |---|---|
-| [templates/customer-call.md](./templates/customer-call.md) | Customer interview and call documentation. |
-| [templates/research.md](./templates/research.md) | Competitive, analytics, surveys, usability testing. |
-| [templates/ritual-review.md](./templates/ritual-review.md) | Monthly dogfooding, onboarding, and competitor reviews. |
-| [templates/release-record.md](./templates/release-record.md) | One record per release per phase: the gate checklist, the evidence, the two-week score. |
-| [templates/post-launch-review.md](./templates/post-launch-review.md) | Measure outcomes, close the loop, decide what's next. |
+| [Customer call](./templates/customer-call.md) | Customer interview and call documentation. |
+| [Research](./templates/research.md) | Competitive, analytics, surveys, usability testing. |
+| [Ritual review](./templates/ritual-review.md) | Monthly dogfooding, onboarding, and competitor reviews. |
+| [Release record](./templates/release-record.md) | One record per release per phase: the gate checklist, the evidence, the two-week score. |
+| [Post launch review](./templates/post-launch-review.md) | Measure outcomes, close the loop, decide what's next. |
 
 Keep it product-agnostic: no single company's product baked in as the example.

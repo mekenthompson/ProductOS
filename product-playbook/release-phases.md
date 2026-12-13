@@ -17,8 +17,6 @@ Release phase is *how widely it's on*. That's a separate thing from the work's *
 
 ## What counts as a release
 
-![The release line. Left of it, normal engineering process: bug fixes, incident fixes, maintenance and refactors, code in production but switched off. Right of it, a release: a flag on for one account, an opt-in preview, on by default, a step in the customer's job changing, a new product. Turning the flag on is what crosses the line.](/img/release-line.svg)
-
 | Not a release (engineering process, no gate) | A release (this page and the gate apply) |
 |---|---|
 | Bug fix | Flag on for one account, even a pilot |
@@ -45,13 +43,9 @@ We release in phases so we learn fast and only promise customers what we have al
 
 > 💡 **The page is the standard. The habit is what makes it real.** Three things happen on every release without being asked: someone walks the customer path live, someone writes the [release record](./templates/release-record.md), and someone comes back two weeks later and scores the call. Do that for a year and releasing becomes boring and hard to get wrong.
 
-![The habit, one loop per phase: Decide (owner, type, Job Spec measures, price hypothesis), Prove (gate lines ticked, evidence in the record), Walk through (approver, live, on the real customer path, yes in writing), Switch on (the agreed audience, no wider), Learn (two weeks: working or not against the plan, score the call). Then widen, hold or pull, and decide again.](/img/release-loop.svg)
-
 ---
 
 ## The release path
-
-![The release path. Build, then three phases left to right: Private Preview, Public Preview, General Availability. Before each phase is the same gate, the Launch Readiness Check. Exposure widens from nobody, to a handful of accounts, to anyone who opts in, to every customer. A kill switch at every phase returns to Build with customer data intact.](/img/release-path.svg)
 
 The same gate runs before each phase. What changes is how strict "done" is at each run, and how wide the audience gets.
 

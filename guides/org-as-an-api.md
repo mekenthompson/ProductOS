@@ -5,17 +5,11 @@ last_reviewed: 2026-07-06
 icon: "🔌"
 ---
 
-![The Org as an API: a wide dark schematic joining feedback, support, CRM, and finance systems around a single shared job.](/img/hero-org-as-an-api.png)
-
 # The Org as an API
 
-Your roadmap is hiding in the systems that don't talk to each other. Feedback in one tool, support in another, the pipeline in the CRM, the money in finance. Each owns a corner of the truth, and for years the only integration was a person carrying numbers between tabs.
+Sales has a renewal coming up. Support has a queue of complaints. Your dashboard says usage is up. Are they talking about the same customers?
 
-This guide is the *how*. It turns that manual join into a repeatable one: query every system around the **job**, and a year of roadmap can be ordered from evidence instead of from the loudest voice in the room.
-
-> 📖 This is the operational companion to the ProductOS article **"The Org as an API."** The article makes the argument; this guide is the method. Read it alongside the [Job Spec](../templates/job-spec.md) (the durable unit you join around), [Job Links](../templates/job-links.md) (the join artefact), and [Agentic Delivery](agentic-delivery.md) (how the build runs once the order is set).
-
----
+Start with one job and match the accounts across feedback, support, usage, sales and finance. [Job Links](../templates/job-links.md) holds the changing numbers. The [Job Spec](../templates/job-spec.md) keeps the problem in the customer's words.
 
 ## The core idea
 

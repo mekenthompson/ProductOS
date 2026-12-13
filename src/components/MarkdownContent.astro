@@ -1,0 +1,75 @@
+---
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { readFileSync } from 'node:fs';
+import { repository } from '../site-config.mjs';
+import Decision from './Decision.astro';
+import type { Diagram } from './decisions';
+import Copy from './Copy.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+// Keep the reading order in sync with the diagram index in what-is-productos.md.
+const journey: [string, Diagram, string][] = [
+  ['guides/what-is-productos', 'overview', 'How it fits together'],
+  ['guides/org-as-an-api', 'accounts', 'Compare three accounts'],
+  [
+    'examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move',
+    'funding',
+    'See what gave way',
+  ],
+  ['product-playbook/decision-framework', 'scope', 'Change the stakes'],
+  ['guides/agentic-delivery', 'booking', 'Compare both builds'],
+  ['anchors/measurement-chain', 'measure', 'Follow a booking'],
+  ['product-playbook/gates', 'boundary', 'Change who has access'],
+  ['product-playbook/release-phases', 'reach', 'Compare release phases'],
+  ['product-playbook/templates/release-record', 'review', 'Review the evidence'],
+  ['product-playbook/product-loop', 'loop', 'Go round the Product Loop'],
+];
+const examples: Record<string, string> = {
+  'templates/product-spec': 'product-spec',
+  'templates/job-spec': 'job-spec',
+  'templates/job-links': 'job-links',
+  'templates/rfc': 'rfc',
+  'templates/strategy': 'strategy/plan',
+  'templates/decision-record': 'strategy/decisions/2026-04-22-gridline-integration-move',
+  'product-playbook/templates/release-record': 'release-record',
+};
+const index = journey.findIndex(([id]) => id === entry.id);
+const diagram = journey[index]?.[1];
+const [next, , label] = journey[index + 1] ?? ['guides/templates', null, 'Choose a template'];
+const example = examples[entry.id];
+const base = import.meta.env.BASE_URL;
+// Use the canonical file, including frontmatter. Rendered content omits the fields
+// agents need and has site URLs in place of the original Markdown links.
+const file = entry.filePath?.replace(/^.*src\/content\/docs\//, '') ?? '';
+const copyable = /^(?:product-playbook\/)?templates\/[^/]+\.md$|^skills\/[^/]+\/SKILL\.md$/.test(file);
+const markdown = copyable ? readFileSync(entry.filePath!, 'utf8') : '';
+---
+
+{
+  copyable && (
+    <div class="pos-tools" data-pagefind-ignore>
+      <Copy label="Copy Markdown" text={markdown} />
+      <a href={'https://github.com/' + repository + '/blob/main/' + file}>View source</a>
+      {example && <a href={base + 'examples/tempo/' + example + '/'}>See it filled in</a>}
+      <a href={base + 'guides/templates/'}>Choose a template</a>
+    </div>
+  )
+}
+{
+  diagram && (
+    <>
+      <Decision name={diagram} />
+      <nav class="pos-tools journey" aria-label="Follow the diagrams" data-pagefind-ignore>
+        <a href={base + 'guides/what-is-productos/#follow-the-diagrams'}>All diagrams</a>
+        <a href={base + next + '/'}>{label} →</a>
+      </nav>
+    </>
+  )
+}
+<Default><slot /></Default>
+<style>
+  .journey {
+    justify-content: space-between;
+    margin-top: 1.25rem;
+  }
+</style>

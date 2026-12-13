@@ -1,6 +1,6 @@
 ---
 title: RFC
-description: "A JTBD-led, AI-readable RFC for a ship-coupled delivery: defines the user's job, how they fail today, what success and failure look like, and the guardrails, leaving the solution open"
+description: "Propose one change. Explain why it is worth doing, what could go wrong and how the team will decide whether to keep it."
 # Doc-class keys (use exactly one):
 #   serves: <job-spec-slug>     # ship-coupled RFC delivering a job; archives when shipped
 #   backs: <invariant-slug>     # design record elaborating/defending an invariant; stays current
@@ -10,13 +10,7 @@ icon: "📄"
 
 # RFC: [Name]
 
-> [!NOTE]
->
-> One living document for a single ship-coupled effort. It does the work that used to be split between a PRD (the decision and the why) and a delivery spec (the constraints), but frames everything around the **user's job**, not our internal launch. It leaves *how* open: solutions are the team's (and the AI's) creative work, not the RFC author's prescription. The durable home of the job is its [Job Spec](./job-spec.md); this RFC is one ship-coupled effort against it.
->
-> **Two doc-class variants:** a `serves:` RFC delivers a job and archives when shipped. A `backs:` design record elaborates or defends a named invariant and stays current: it is not ship-coupled and does not archive.
-
----
+Use this for one substantial change. Link the standing [Job Spec](./job-spec.md) and set `serves` in the frontmatter. For a design record that defends an invariant, use `backs` instead. The proposal archives when shipped. The design record stays current.
 
 ## Status
 
@@ -34,208 +28,91 @@ icon: "📄"
 
 ## TL;DR
 
-Three sentences:
-1. **The job** the user is trying to do.
-2. **What success looks like** for them (and for the headline metric).
-3. **The biggest constraint** the solution must respect.
-
----
+[Three sentences. What job are we helping with? What will change for the customer and our headline measure? Which constraint matters most?]
 
 ## The Job
 
-Lead with the customer's job. Not our feature. Not our roadmap. The job they're trying to get done.
+[Link to the agreed job. If you still need to frame it, describe the situation, person, progress and reason before proposing a build.]
 
-> **When** `[situation]`, **`[persona]` wants to** `[motivation]`, **so they can** `[outcome they care about]`.
-
-> [!TIP]
->
-> If this job has a standing [Job Spec](./job-spec.md), link it here instead of restating it. The Job Spec is the durable home of the job: it outlives this RFC; this RFC is one ship-coupled effort against it.
-
-**Primary persona:** `[User / Admin / Sponsor, or your persona name]`
-**Secondary persona(s) affected (if any):** `[…]`
-
-See [JTBD Guide](../guides/jtbd-guide.md) for framing the job and the forces around it.
-
----
+- **Primary persona** · [Who does the work?]
+- **Secondary personas** · [Who else feels the impact?]
 
 ## How Users Fail Today
 
-The struggling moments. Specific scenarios where the user can't get the job done, gets stuck, gets confused, or gives up.
+Describe two or three moments when someone got stuck. If you have fewer than two with evidence, do more discovery.
 
-For each struggling moment: *the situation, what the user is trying, what goes wrong, what they do instead, and the evidence we have that this happens.*
-
-1. **Struggling moment 1 -- [short name]**
-   - *Situation:* …
-   - *What the user is trying to do:* …
-   - *Where it breaks:* …
-   - *Current workaround:* …
-   - *Evidence:* `[link to research, customer quote, support ticket pattern, analytics]`
-
-2. **Struggling moment 2 -- [short name]**
-   - *Situation:* …
-   - …
-
-3. **Struggling moment 3 -- [short name]**
-   - …
-
-> Three is usually enough. If you can name fewer than two struggling moments with evidence, do more discovery before writing the RFC.
-
----
+- [Situation] · [What they tried, where it broke, what they did instead and the evidence.]
+- [Situation] · [What they tried, where it broke, what they did instead and the evidence.]
 
 ## Competing Solutions
 
-What the user hires *today* to get this job done. List the alternatives (competitors **and** the status-quo / "do nothing" option) and for each, why it fails the job. If nothing here beats "do nothing," you don't have a case yet.
-
-| Solution | Limitation (why it fails the job) |
-|---|---|
-| `[Competitor / tool]` | … |
-| `[Manual workaround / status quo]` | … |
-| **Do nothing** | … |
-
----
+| Alternative | Why would someone keep using it? | Where does it fail? |
+|---|---|---|
+| [Competitor] | | |
+| [Workaround] | | |
+| Do nothing | | |
 
 ## User Success Modes
 
-What success looks like **from the user's perspective**. Not "we shipped on time": what the user is now able to do, feel, or decide.
-
-- **Behavioural signal** -- User now does X without help / Without errors / Within Y seconds. Observable in [product analytics](../guides/product-analytics.md).
-- **Felt experience** -- When asked, the user describes the experience as `[adjective]`. Observable in NPS verbatims, interviews, or support ticket sentiment.
-- **Headline-metric movement** -- Specifically, this should move `[headline metric]` by `[amount]` for `[persona]`. Measured at `[interval]`.
-- **Commercial mechanism** *(required for Full Spec; optional for Lightweight)* -- The specific, dated commercial claim this bet makes: `[e.g., "closes the workflow gap driving tier-2 churn: tier-2 product-gap churn falls within two renewal cycles" / "makes module X attachable at renewal: attach rate rises by 90d"]`. Scored **Fired / Partial / Missed / Unscoreable** at the 90-day [post-launch review](../product-playbook/templates/post-launch-review.md). If you can't name a mechanism, the bet is a feature in search of a reason.
-- **Leading indicators (≤ 2 weeks post-launch)** -- `[signal 1]`, `[signal 2]`; early reads on whether success is on track.
-
----
+- **Behavioural signal** · [What do we expect someone to do? How will we observe it?]
+- **Felt experience** · [How would they describe it? Where will we hear that?]
+- **Headline metric** · [Measure, change, group and time window.]
+- **Commercial mechanism** · [What changes in buying, renewal or expansion, by when and why? Required for Full Spec, optional for Lightweight. Score at the 90-day review.]
+- **Leading indicators** · [What should we see within two weeks?]
 
 ## User Failure Modes
 
-What "this didn't work" looks like **from the user's perspective**. This is the bit teams usually skip. Be specific. If we can't name how the user would fail, we don't understand the job well enough.
-
-| Failure mode | What the user experiences | Root cause we'd suspect | Detection signal |
+| Failure | What would the user experience? | Suspected cause | How will we know? |
 |---|---|---|---|
-| **Hard failure** | User can't complete the job at all. | … | … |
-| **Soft failure** | User completes the job but is worse off than before (slower, less confident, more steps). | … | … |
-| **Silent failure** | User appears to succeed but didn't actually get the outcome they wanted. (Often the most damaging: looks fine in analytics.) | … | … |
-| **Adoption failure** | The right persona never finds or tries the feature. | … | … |
+| Hard | They can’t finish. | | |
+| Soft | They finish but are worse off. | | |
+| Silent | It looks successful and they’re still stuck. | | |
+| Adoption | They never find or try it. | | |
 
-**Anti-patterns to watch:**
-- *Looks like success, isn't:* `[e.g., increased clicks that come from confusion]`
-- *Looks like failure, isn't:* `[e.g., usage drop because the user finished the job faster]`
-
-**When to stop or pivot:**
-- *Pivot trigger:* `[specific condition, e.g., "60d adoption < 20% of target persona"]`
-- *Stop trigger:* `[specific condition, e.g., "no growth between 30d and 90d and CSAT regressed"]`
-
----
+- **Anti-patterns** · [What looks like success but isn’t? What looks like failure but isn’t?]
+- **Pivot trigger** · [Which result, by when, would change the approach?]
+- **Stop trigger** · [Which result would make us stop?]
 
 ## Guardrails
 
-What cannot break, regardless of how creative the solution is. These are the constraints the team and any AI agent must respect.
-
-**Quality / principle guardrails** (see [Product Principles](../anchors/product-principles.md)):
-- `[Principle 1]` -- must remain true after this ships. Check question: …
-- `[Principle 2]` -- must remain true. Check question: …
-- `[Principle 3]` -- must remain true. Check question: …
-
-**Performance / reliability guardrails:**
-- `[e.g., "Page load p95 must stay under 800ms"]`
-- `[e.g., "Existing API contracts must not break"]`
-
-**Trust / safety guardrails:**
-- `[e.g., "No new PII collected without explicit consent"]`
-- `[e.g., "Action must be reversible within 24h"]`
-
-**Invariant guardrails** (see [Invariants](../anchors/invariants.md)):
-- `[invariant-slug]` -- this work must not cross it. One-question test: …
-- `[invariant-slug]` -- this work must not cross it. One-question test: …
-- `[invariant-slug]` -- this work must not cross it. One-question test: …
-
-**Out of scope (we will not do this, even if asked):**
-- …
-- …
-- …
-
----
+- **Quality** · [For each principle, what question must we be able to answer yes to?]
+- **Performance and reliability** · [Limits and how to check them.]
+- **Trust and safety** · [Permissions, data and reversibility.]
+- **Invariants** · [Named limit and the test that proves it holds. Repeat for each.]
+- **Out of scope** · [What have we ruled out?]
 
 ## Solution Space
 
-This is the freedom-and-constraint envelope. **Describe the shape of an acceptable solution; do not prescribe the solution itself.** A coding agent or a human team should be able to invent multiple valid solutions inside this envelope.
-
-**The solution MUST:**
-- [Required behaviour 1, phrased as an outcome, not an implementation]
-- [Required behaviour 2]
-- [Required behaviour 3]
-
-**The solution MUST NOT:**
-- [Excluded behaviour 1, why this is off-limits]
-- [Excluded behaviour 2]
-
-**Free to vary (design and engineering choose):**
-- UI patterns, component composition, page layouts
-- Storage, query patterns, internal data model
-- Whether to add a new surface or modify an existing one
-- [Other dimensions left open]
-
----
+- **Must** · [Required behaviour.]
+- **Must not** · [Unacceptable behaviour and why.]
+- **Free to vary** · [Which design and engineering decisions are open?]
 
 ## Evidence
 
-Three bullets max. Link out, don't restate. Source it from the
-[Research](../product-playbook/templates/research.md) and [Customer Call](../product-playbook/templates/customer-call.md)
-templates.
+[Up to three links, strongest first. Say what each shows and what’s missing.]
 
-- `[Research doc title]` -- n=X interviews, key insight
-- `[Analytics dashboard / query]` -- current baseline number
-- `[Customer quote source]` -- representative quote
-
-**Confidence:** `[1-4]` on the [RICE Confidence scale](../product-playbook/rice.md).
-More evidence raises it; thin evidence is low confidence, not a blocker.
-
----
+**Confidence** · [1–4 on the RICE scale. Why?]
 
 ## Bets & Risks
 
-What we're assuming, and what would invalidate the RFC.
+Link assumptions back to the [customer model](./product-spec.md#the-customer-model). At the [90-day review](../product-playbook/templates/post-launch-review.md), score the approved commercial prediction against what happened.
 
-**Key assumptions check.** List what must be true *about the customer* for
-this bet to pay. Mark each **[LB]** (load-bearing: if wrong, this RFC is wrong)
-or **[S]** (supporting). For every **[LB]**, name the evidence that would show
-it's wrong within 90 days: that's what the post-launch review checks when the
-mechanism misses. Load-bearing assumptions should trace to the
-[customer model](./product-spec.md#the-customer-model) in the Product Spec; an
-assumption that appears in neither is untested twice.
-
-1. **[LB]** `[Assumption 1]` -- *would be disproven by:* …
-2. **[LB]** `[Assumption 2]` -- *would be disproven by:* …
-3. **[S]** `[Assumption 3]` -- *would be disproven by:* …
-
-> On approval, the commercial mechanism, the **[LB]** assumptions, and the
-> Confidence score are the prediction this RFC commits to, scored at the
-> 90-day [post-launch review](../product-playbook/templates/post-launch-review.md).
-> Approving an RFC without a scoreable mechanism is an unscored bet.
-
-**Top risks:**
+- **[LB]** · [If this belief is wrong the proposal fails. What would disprove it within 90 days? Repeat for each critical assumption.]
+- **[S]** · [Supporting assumption and evidence.]
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| `[Risk 1]` | Low/Med/High | Low/Med/High | … |
-| `[Risk 2]` | … | … | … |
-| `[Risk 3]` | … | … | … |
-
----
+| [Top risk] | | | |
 
 ## Rollout
 
-How we ship this safely.
-
-Release shapes (staged rollout, shadow run, champion-challenger, artefact rollback, backfill): see [Writing an RFC](../guides/writing-an-rfc.md#rollout). Pick the shape that fits the change; feature-flag on/off is one option, not the only one.
-
-Fill the table below with the shape you chose (the flag column is illustrative; replace it with ramp %, shadow, or artefact version as fits):
+Choose the [rollout](../guides/writing-an-rfc.md#rollout). Keep customer-visible changes behind a flag. Adapt the table to the release path and record evidence at each step.
 
 | Phase | Audience | Flag state | Commitments | Exit criteria | Rollback |
 |---|---|---|---|---|---|
 | Private preview | 5–10 trusted accounts | ON for opted-in | No SLA, no price shown, Preview label | `[leading indicator]` moving, guardrails quiet, two-week read says widen | Flag OFF same day, no data left behind |
 | Public preview | Opted-in customers | ON for self-selected | No SLA, indicative price shown, Preview label | Adoption ≥ X, no critical issues, pricing evidence in | Flag OFF with notice to opted-in |
-| GA | All customers | ON by default | Standard SLA, price locked, label removed | Maintained for 30 days post-GA | Flag OFF, post-mortem |
+| GA | All customers | ON by default | Standard SLA, price locked, label removed | Maintained for 30 days post-GA | Incident response only, then review |
 
 The commitments column is the per-phase default from [Release Phases](../product-playbook/release-phases.md#what-each-phase-commits-us-to); change it here only with a reason. The [Launch Readiness Check](../product-playbook/gates.md#gate-2-launch-readiness-check) runs before each row.
 
@@ -249,15 +126,7 @@ The commitments column is the per-phase default from [Release Phases](../product
 
 ## Open Questions
 
-Known unknowns that resolve on delivery. Tag each with who resolves it. These are ship-coupled: they belong here in the RFC, not in the durable [Job Spec](./job-spec.md).
-
-- `[question]` -- `[Eng spike]`
-- `[question]` -- `[Leadership decision]`
-- `[question]` -- `[Data pull]`
-- `[question]` -- `[Customer validation]`
-- `[question]` -- `[Team confirmation]`
-
----
+- [Question] · [Owner, next action and date. Tag engineering, leadership, data, customer validation or team confirmation.]
 
 ## Related
 

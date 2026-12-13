@@ -1,0 +1,43 @@
+---
+interface Props {
+  text: string;
+  label: string;
+}
+const { text, label } = Astro.props;
+---
+
+<span class="pos-copy" data-pagefind-ignore>
+  <button type="button" class="pos-primary" hidden>{label}</button>
+  <textarea hidden readonly aria-label={label}>{text}</textarea>
+  <span role="status"></span>
+</span>
+<script>
+  for (const control of document.querySelectorAll('.pos-copy')) {
+    const button = control.querySelector('button')!;
+    const source = control.querySelector('textarea')!;
+    const message = control.querySelector('span')!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(source.value);
+        message.textContent = 'Copied';
+      } catch {
+        source.hidden = false;
+        source.select();
+        message.textContent = 'Text selected. Use your device’s Copy command.';
+      }
+    });
+  }
+</script>
+<style>
+  textarea {
+    width: 100%;
+    min-height: 9rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .pos-copy {
+    max-width: 100%;
+  }
+</style>

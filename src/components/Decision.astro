@@ -1,0 +1,201 @@
+---
+import { figureFor, type Diagram } from './decisions';
+import '../styles/decisions.css';
+
+interface Props {
+  name: Diagram;
+}
+const { name } = Astro.props;
+const { topic, question, context, steps, choices, conclusion } = figureFor(name);
+const budget = [
+  { title: 'Cross-site visibility', from: 50, to: 40 },
+  { title: 'Integrations', from: 25, to: 35 },
+  { title: 'Setting up sites', from: 15, to: 10 },
+  { title: 'Reliability', from: 10, to: 15 },
+];
+const scale = [
+  { title: 'Start in the view', from: 30, to: 75 },
+  { title: 'Finish without a call or message', from: 45, to: 80 },
+];
+---
+
+<figure
+  class:list={['pos-figure', 'not-content', { deck: name === 'pilot' }]}
+  data-figure={name}
+  aria-label={question}
+>
+  <figcaption>
+    <div class="tagrow"><span>{topic}</span><span>Tempo · Fictional</span></div>
+    <strong class="pos-question">{question}</strong>
+    {context && <p>{context}</p>}
+  </figcaption>
+  {
+    name === 'overview' && (
+      <div class="stage">
+        <div>
+          <>
+            <b>What stays true</b>
+            <p>People can book across sites. A taken slot must never look free.</p>
+          </>
+        </div>
+        <div>
+          <>
+            <b>What we fund now</b>
+            <p>Prioritise cross-site booking. Defer the other calendar requests.</p>
+          </>
+        </div>
+      </div>
+    )
+  }
+  {
+    (name === 'measure' || name === 'funding') && (
+      <div class="figurewell">
+        <small>
+          {name === 'funding' ? 'Share of capacity · January → 22 April' : 'Baseline → target · 0–100%'}
+        </small>
+        {(name === 'funding' ? budget : scale).map(({ title, from, to }) => (
+          <>
+            <div class="layername">
+              <b>{title}</b>
+              <strong>
+                {from}% → {to}%
+              </strong>
+            </div>
+            {name === 'funding' ? (
+              <div class="capacity" aria-hidden="true">
+                <i style={{ width: from + '%' }} />
+                <i style={{ width: to + '%' }} />
+              </div>
+            ) : (
+              <div class="ttrack" aria-hidden="true">
+                <i style={{ width: to + '%' }} />
+                <i style={{ width: from + '%' }} />
+              </div>
+            )}
+          </>
+        ))}
+      </div>
+    )
+  }
+  {
+    steps && (
+      <ol class:list={['trace', { cycle: name === 'review' || name === 'loop' }]}>
+        {steps.map(([title, body], i) => (
+          <li class="step">
+            <span aria-hidden="true" class="num">
+              {i + 1}
+            </span>
+            <div>
+              <b>{title}</b>
+              <p>{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {
+    conclusion && (
+      <div class="floated">
+        <>
+          <b>{conclusion[0]}</b>
+          <p>{conclusion[1]}</p>
+        </>
+      </div>
+    )
+  }
+  {
+    choices && (
+      <>
+        <div hidden class="choices" role="group" aria-label={question}>
+          {choices.map(({ label }) => (
+            <button type="button">{label}</button>
+          ))}
+        </div>
+        <div aria-live="polite">
+          {choices.map(({ label, observation, facts, decision }, i) => (
+            <div class="scenario">
+              <b class="scenario-title">{label}</b>
+              {name === 'booking' && (
+                <div class="figurewell">
+                  <div class="slot" aria-hidden="true">
+                    <b>Cover</b>
+                    <span>9 am</span>
+                    <span>10 am</span>
+                    <span>11 am</span>
+                    {['Site A', 'Site B'].map((site, row) => (
+                      <>
+                        <b>{site}</b>
+                        <span class="cell">Free</span>
+                        <span class="cell taken">{i && row ? 'Sam' : 'Jo'}</span>
+                        <span class="cell">Free</span>
+                      </>
+                    ))}
+                  </div>
+                  <div class="layername">
+                    {i ? 'Jo and Sam each cover one site at 10 am.' : 'Jo is booked at two sites at 10 am.'}
+                  </div>
+                </div>
+              )}
+              {name === 'reach' && (
+                <div class="figurewell" aria-hidden="true">
+                  <div class="people">
+                    {Array.from({ length: 24 }, (_, j) => (
+                      <i class:list={{ on: (j * 7) % 24 < [4, 13, 24][i] }} />
+                    ))}
+                  </div>
+                </div>
+              )}
+              {name === 'boundary' && (
+                <div class="figurewell">
+                  <div class:list={['path', { hot: i }]}>
+                    <span>Deployed</span>
+                    <span class="wire" />
+                    <b>Flag {i ? 'on' : 'off'}</b>
+                    <span class="wire" />
+                    <i class="chip" />
+                    <span>{i ? 'One account' : 'No access'}</span>
+                  </div>
+                </div>
+              )}
+              {observation && <p>{observation}</p>}
+              {facts && (
+                <dl>
+                  {facts.map(([key, value]) => (
+                    <div class="check">
+                      <dt>{key}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <div class="floated">
+                <small>{name === 'pilot' ? 'What I’d do' : 'Decision'}</small>
+                <b>{decision[0]}</b>
+                <p>{decision[1]}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </>
+    )
+  }
+</figure>
+<script>
+  // Leave all cases readable in print and without JavaScript.
+  for (const figure of document.querySelectorAll('.pos-figure')) {
+    const group = figure.querySelector<HTMLElement>('.choices');
+    if (!group) continue;
+    const buttons = group.querySelectorAll('button');
+    const cases = figure.querySelectorAll<HTMLElement>('.scenario');
+    function select(index: number) {
+      buttons.forEach((button, i) => {
+        button.setAttribute('aria-pressed', String(i === index));
+        cases[i].hidden = i !== index;
+      });
+    }
+    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    select(0);
+    group.hidden = false;
+  }
+</script>

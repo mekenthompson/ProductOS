@@ -14,7 +14,7 @@ below the [Tempo strategy](./strategy/STRATEGY.md) and one rung above the
 the outcomes and the jobs, and each Job Spec `serves:` one outcome named here.
 
 Read it alongside the blank [template](../../templates/product-spec.md). Numbers are
-illustrative; Tempo, its customers (FitClub, BrightSmile, CityCare) and its
+illustrative; Tempo, its customers (FitClub and BrightSmile), its prospect (CityCare) and its
 competitor (Gridline) are fictional.
 
 ---
@@ -29,9 +29,9 @@ a single view, without leaving the product to find out who is free.
 
 - **Metric:** Reconciliation-free cross-location booking rate.
 - **Definition:** of all bookings in a week that draw on staff from two or more
-  locations, the share completed inside Tempo with no external reconciliation
-  (no "left the product to phone or message a site" event), measured across
-  multi-location accounts.
+  locations, the share completed inside Tempo without phoning or messaging a site to reconcile availability.
+  Verify against observed bookings. Report unknowns separately. Absence of
+  an event alone cannot establish that a phone call never happened.
 - **Now → Target:** 45% → 80% by 30 June 2026.
 - **Why this one:** the vision is a scheduler who staffs by *seeing*, not by
   phoning around. This number is that vision made countable. When it rises,
@@ -79,6 +79,17 @@ from scratch. This is the job that keeps expansion revenue from stalling.
 **Guardrail:** adding a location never alters availability or bookings at the
 operator's existing locations.
 
+## The customer model
+
+**23 April 2026 · Revised after the [pilot](./release-record.md) · Confidence 2/4.** The interviews told us schedulers spend time on the phone. We assumed they were checking availability. We watched one negotiate a swap. We need to separate those two jobs.
+
+- **Person and trigger.** A scheduler has to cover a gap before the next shift starts. They use the product. An operations lead pays for it.
+- **Forces.** Multiple sites make chasing people painful. A shared view makes finding candidates quicker. Stale availability makes the scheduler nervous. The call is a habit that also lets them negotiate. See the [evidence](./rfc.md#evidence).
+- **Economics.** Empty shifts cost revenue. How much time saved would justify a higher price is still a guess.
+- **Buying decision.** We need to hear how the operations lead describes the cost and who can veto a purchase. Ask at the next renewal conversation.
+- **Assumption to test.** For a simple availability check, an accurate view should end the call. If schedulers still call to confirm facts they can already see, find out why they distrust the view.
+- **Next step.** Priya will observe five more swaps by 7 May. Record the reason for calling, including cases we can't classify.
+
 ## How it functions, at a high level
 
 Tempo connects each location's roster and, where the operator has them, its HR,
@@ -101,24 +112,12 @@ rolls into that outcome's Signal.
   cross-location bookings that start in the unified view (the outcome Signal
   itself; this is the load-bearing job)
 
-### integration-enriched-scheduling
+### Pending jobs
 
-- `schedule-within-contracted-hours` -- share of bookings auto-checked against
-  contracted hours before they are confirmed
-- `see-approved-leave-in-availability` -- leave conflicts caught in the view
-  before a booking is made, not after
+The [strategy](./strategy/STRATEGY.md) funds these jobs. Keep them out of the active index until their Job Specs exist.
 
-### painless-location-addition
-
-- `add-a-new-location-without-starting-over` -- median time-to-operational for a
-  new location
-
-> Only `see-everyones-free-time-at-once` has a published [Job Spec
-> example](./job-spec.md) in this repo. The other three are the jobs the
-> [Tempo strategy](./strategy/STRATEGY.md) funds; they are listed here to
-> show a complete job index, spanning all three outcomes.
-
----
+- Integration and scheduling · check contracted hours and approved leave before confirming a booking.
+- Location setup · shorten the time it takes to start scheduling at a new site.
 
 ## Related
 

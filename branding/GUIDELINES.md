@@ -6,13 +6,19 @@ The visual system for ProductOS: the mark, the wordmark, colour, and the rules t
 
 The ProductOS mark is a square border enclosing a pixel-built "P" figure. It is a clean vector rebuild of the original Pixsoul mark, recoloured to ProductOS blue. The square border is a fixed part of the mark and is always drawn with sharp (non-rounded) corners.
 
-Files (`branding/assets/`):
+Files in this folder
 
 - **mark.svg** -- primary, blue figure and border on a transparent background. Use on white or light surfaces.
 - **mark-reversed.svg** -- white figure and border on a transparent background. Use on dark or blue surfaces.
 - **favicon.svg** -- solid blue tile with a white knockout figure. Built for small sizes (browser tab, app icon) where the outline mark loses legibility.
 
-## The wordmark
+## Site wordmark and diagrams
+
+The website uses the pixel wordmark in `public/img/wordmark-productos.svg` with its dark counterpart. Keep it crisp and on its 12px grid. Use the horizontal lockup below for the GitHub README.
+
+Give each diagram one customer question. Show the evidence and the decision it changes in words. Keep the illustration fictional and labelled. Use a light shadow for the working sheet, a recessed choice and a stronger shadow under the blue decision. Preserve readable text in dark mode, on phones, in print and without JavaScript. Keep the artwork off the logo.
+
+## Repo wordmark
 
 "ProductOS" set in a bold humanist sans (system UI stack). "Product" is set in ink (#0B1120), "OS" in ProductOS blue. The OS carries the accent so the wordmark and the mark tie together.
 

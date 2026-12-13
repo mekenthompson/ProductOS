@@ -7,38 +7,16 @@ icon: "🤖"
 
 # Agentic Delivery
 
-This guide is the heart of the method: how delivery runs when **an agentic workforce does much of the building**. A handful of artefacts keep humans in control of the *outcome* while agents move fast on the *implementation*.
-
-It is written for the whole triad: **product, design, and engineering**. Engineering is not a footnote here: when agents write the code, the scarce thing is no longer engineering hours, it's **judgement and oversight**, and engineers are the ones who set the technical bar the agents build to.
-
-> [!NOTE]
->
-> Read this guide alongside [Product Vision](../anchors/product-vision.md), [Product Principles](../anchors/product-principles.md), and your [Invariants](../anchors/invariants.md) (the three anchors), and the [JTBD Guide](./jtbd-guide.md) (the job-story sentence and the Job Specs that carry it). The terse, agent-executable version of everything below lives in **[AGENTS.md](../AGENTS.md)** under "Agentic Delivery, operating contract."
-
-![Agentic Delivery: the four disciplines (anchors, Job Specs, design loops, outcome UAT) converging on the verdict rule, which ships the change or sends it back for redesign.](/img/hero-agentic-delivery.png)
-
----
+I want the agent that builds the change to know what would make me reject it. I also want somebody else to run the test.
 
 ## The core idea
 
-**Good ideas are abundant; now building is cheap too.** An agent can draft a spec, write the code, and run the tests in the time it used to take to schedule a kickoff. That changes what's scarce. It is no longer *capacity*. It is *knowing whether the thing is right*, and catching it when it isn't.
+1. **Set the limits.** People write the vision, principles and invariants.
+2. **Agree the job.** Let an agent interview you and draft it. Confirm what the customer should be able to do.
+3. **Try a design.** Test the failure you’re worried about. Get an independent review.
+4. **Prove it.** Repeat the job on the surfaces customers actually use. Check production readiness separately.
 
-So the method keeps four artefacts as the constants that **don't move while the implementation churns underneath them**. Agents build fast *inside* these gates; humans own the gates.
-
-1. **Anchors** -- the durable *why*, *good*, and *forbidden*. (Vision + principles + invariants → a verdict.)
-2. **Job Specs** -- the stable outcome contract. (The job, decoupled from the build.)
-3. **Design loops** -- research the unknowns, never assume; review adversarially.
-4. **Outcome UAT** -- validate the job end-to-end, independent of unit tests.
-
-> [!TIP]
->
-> "Four" describes this method's anatomy, not a law for your product. A product picks its own small number of vision outcomes, principles, and invariants (see [Product Vision](../anchors/product-vision.md) and [Product Principles](../anchors/product-principles.md)). Keep those sets small; keep these four parts.
-
-> [!NOTE]
->
-> The three **anchors** (vision, principles, invariants) hold for the whole product. Beneath them, a **Product Spec**, one per product, names the product's outcomes, says how the product functions, and owns the list of jobs. Beneath that sit the **Job Specs**, one per job, durable and outcome-focused. RFCs / PRs are the ship-coupled, per-initiative delivery layer that references a Job Spec; they are not a named spec tier of their own.
-
----
+[Try the export example](./worked-example.md) to see what happens when the first test passes for the wrong reason.
 
 ## 1. Anchors: the durable "why," "good," and "forbidden"
 
@@ -119,14 +97,7 @@ Anything else is out of scope, **however clever it seems.** The four clauses are
 
 ### Scale the gates to the path
 
-The verdict rule is all-must-pass, but "pass" is proportional. A Quick Win
-passes with a Tech Lead's nod and an outcome sanity check. A payments change
-runs every gate at full depth. The gates never disappear, their *depth* tracks
-the stakes. This is what stops the method reading as a speed tax. An internal
-decision-framework layer tiers the paths (Quick Win / Lightweight / Full Spec)
-by size and stakes.
-
-![One rule, gates that scale: the verdict rule runs on every path, but its depth tracks the stakes across Quick Win, Lightweight, and Full Spec.](/img/verdict-gates-scale.png)
+[Choose the path](../product-playbook/decision-framework.md) by effort and risk. A label change can take a sentence to explain. A payment change needs much more evidence. Permission to start work and [permission to release](../product-playbook/gates.md) are separate calls.
 
 **Minimum gate depth.** Lightening a tier lightens *evidence depth* (a Tech
 Lead's nod instead of a load test), never the clause count. The invariant clause

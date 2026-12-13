@@ -7,23 +7,9 @@ icon: "🪜"
 
 # Measurement Chain
 
-![A four-rung ladder rising from a named leading indicator, through a quantified job metric, to an outcome Signal, to the North Star at the top, with instrumentation events wiring underneath every rung.](/img/hero-measurement-chain.png)
+I can tell you exactly how many people opened a calendar. I can't tell you from that number whether anyone stopped making phone calls.
 
-The Measurement Chain is the fourth anchor, beside the [Vision](./product-vision.md)
-(the *why*), the [Principles](./product-principles.md) (the *built-well*
-standards), and the [Invariants](./invariants.md) (the lines you won't cross by
-construction). Where those three anchors each own a decision, this one owns a
-*relationship*: measurement is one ladder, each rung names the next, and this
-doc is the map of where every rung lives. The rungs themselves stay in the
-templates and guides that define them. This anchor asserts the chain and points
-to the territory, so the map and the ground can never drift apart.
-
-The chain is real today, but it was only ever *implied*, spread across four
-files by cross-link. This page makes it legible in one place: the spine, who
-owns each rung, and one job traced down every rung so a reader sees a single
-concrete thread.
-
----
+The [vision](./product-vision.md), [principles](./product-principles.md) and [invariants](./invariants.md) set the direction and limits. The measurement chain connects the behaviour we expect to the evidence we need. Here's where each part lives.
 
 ## One ladder, split on purpose
 

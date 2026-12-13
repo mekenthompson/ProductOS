@@ -60,7 +60,8 @@ contributing_accounts:
     roadmap_priority: P1
     sentiment: at_risk                      # pressing on integration depth vs Gridline
   - account: CityCare
-    arr: 35000
+    arr: 0
+    potential_arr: 35000
     opportunity_type: New
     renewal_date: null
     stage: Discovery
@@ -84,7 +85,7 @@ captured: 2026-05-06                          # snapshot date. it ages; re-run b
 |---|---|---|---|---|---|---|---|
 | FitClub | $120K | Renewal | 2026-09-30 | Renewal | 24 | P1 | Improving |
 | BrightSmile | $60K | Expansion | 2026-11-15 | Meeting Set | 11 | P1 | At risk |
-| CityCare | $35K | New | n/a | Discovery | 6 | P2 | Neutral |
+| CityCare | $0 | New ($35K potential) | n/a | Discovery | 6 | P2 | Neutral |
 
 > **Demand** is the count of feedback tickets clustered under this job: the size
 > of the ask. **Priority** is where the job sits on the roadmap. The two together
@@ -94,19 +95,9 @@ captured: 2026-05-06                          # snapshot date. it ages; re-run b
 
 ## What the join returns
 
-Three accounts carry this job for a combined $215K. FitClub is the anchor: the
-largest, in-quarter renewal, and its sentiment turned green once the first
-cross-location milestone shipped, so the job is now protecting revenue rather than
-rescuing it. BrightSmile is the account to watch. Its expansion is open, but its
-"does your integration do anything Gridline's doesn't" question makes it at risk,
-and the demand count of 11 does not capture that on its own. CityCare is new
-pipeline whose expansion has slipped to Q4 2026, so it carries the least urgency
-of the three this quarter.
+FitClub and BrightSmile account for $180K in annual recurring revenue. CityCare could add $35K if it signs. Its third site has slipped to Q4 2026.
 
-That is what you sequence against: the best-evidenced request, the one with the
-stakes and the dates attached. Not the loudest. Here the sequence writes itself:
-protect FitClub's renewal, answer BrightSmile before its Q4 conversation, keep
-CityCare warm.
+Check the next roster with FitClub before the 30 September renewal. Then ask BrightSmile which integration would change its decision. Its 11 requests hide a risk we heard on the call. CityCare can wait until we know when the third site opens.
 
 ---
 

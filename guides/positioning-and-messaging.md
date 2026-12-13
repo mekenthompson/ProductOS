@@ -7,11 +7,9 @@ icon: "🎯"
 
 # Positioning and Messaging
 
-Messaging is not a fresh creative act. It is a **projection of the specs the framework already produces**. The [product spec](../templates/product-spec.md) names the outcomes, each [Job Spec](../templates/job-spec.md) names the job, the alternative you beat, and how you prove it. Positioning and messaging is the work of articulating that upstream material for sales and the website, not inventing new claims beside it.
+Before I put a promise on the website, I want to know who it's for, what they do today and where I can see our product do it better.
 
-That is what keeps this capability lightweight. The raw material already exists, ratified and evidence-backed. A copy kit lifts it into the language a buyer hears, and traces every line back to the spec element it came from. When the copy and the spec disagree, the spec wins and the copy gets fixed.
-
----
+Use the [Product Spec](../templates/product-spec.md) for the outcome, the [Job Spec](../templates/job-spec.md) for the customer's words and the [copy kit](../templates/copy-kit.md) for the claims you can defend. If the evidence changes, update the copy where people will read it.
 
 ## The thesis: copy is downstream of the specs
 
@@ -19,7 +17,7 @@ Every piece of customer-facing copy traces back to an upstream spec element. Fou
 
 - **Messaging pillars trace to product-spec outcomes.** Each outcome in the [product spec](../templates/product-spec.md) carries a Signal. A pillar is that outcome said in the customer's language, and it inherits the outcome's Signal as its proof of movement.
 - **The positioning wedge traces to the alternative you beat.** The Job Spec's *Today's alternatives* section already names how the job gets done now: the phone call, the spreadsheet, the rival tool. The wedge is that alternative, made explicit, plus the reason you beat it.
-- **Proof points trace to each Job Spec's Prove-it.** The *Prove it* section names outcome-level, UAT-verified scenarios. A proof point is a Prove-it line said to a buyer: an outcome the product is contractually built to deliver, not a claim you hope holds.
+- **Proof points trace to each Job Spec's Prove-it.** The *Prove it* section defines what to test. Link the result as well as the scenario. Keep a gap visible until you have evidence.
 - **Voice of customer traces to the personas and the job statement.** The persona work names who hires the job; the [JTBD](../guides/jtbd-guide.md) job story names the situation and the progress they want. The words a buyer recognises are already written in the struggling moment and the job story.
 
 If you cannot trace a line of copy to one of these four, it is decoration. Cut it or find its anchor in the spec.
@@ -60,7 +58,9 @@ The wedge is the alternative, named. Read *Today's alternatives* across the Job 
 
 ### Proof from Prove-it
 
-Each proof point is a Prove-it scenario said as an outcome claim. Because Prove-it lines are UAT-verified at the outcome level, a proof point drawn from them is a promise the product is built to keep, not marketing licence. Cite the theme the scenario proves, not a fabricated number.
+A scenario tells us what we intend to test. A passing run tells us what worked on that version and surface. Neither tells us how many customers changed their behaviour.
+
+For a capability claim, link a passing result with its date, version and scope. For a claim about customer impact, link the measured outcome and the group it covers. Leave planned checks out of public copy.
 
 ### Voice of customer from personas and the job
 
@@ -85,7 +85,7 @@ The kit itself stays downstream of the specs. So the full chain is one-direction
 - [ ] **Every pillar names the product-spec outcome it traces to**, and inherits that outcome's Signal.
 - [ ] **The positioning statement is filled end to end**, with a real `unlike` alternative and a `because` that explains the win rather than restating the benefit.
 - [ ] **The wedge names the actual alternative** the buyer uses today, including the switching cost, not a strawman.
-- [ ] **Every proof point cites a Job Spec Prove-it scenario**, so it is a promise the product is built to keep.
+- [ ] **Every proof point links to the scenario and its dated result.**
 - [ ] **The voice reads like the persona's own words**, lifted from the struggling moment and the job story.
 - [ ] **Every claim traces upward**: no line of copy exists that cannot be pointed back to an outcome, an alternative, a Prove-it, or a persona.
 - [ ] **The kit is the single source**, and the downstream surfaces (deck, site, README, posts) are known to lift from it rather than restate it.
@@ -113,11 +113,7 @@ because    Tempo reconciles every location's availability into one trusted layer
 
 **One messaging pillar, traced.** The pillar *"Staff every location from a single view"* traces to the `cross-location-visibility` outcome in the [Tempo product spec](../examples/tempo/product-spec.md). It inherits that outcome's Signal: the share of cross-location bookings that originate in the unified availability view (30% to 75%). The pillar is the outcome said to a buyer. The Signal is how you know it is landing.
 
-**One proof point, traced.** The proof point *"Book across sites without leaving the product to confirm"* traces to the Prove-it line **"Book across locations, availability screen"** in the [Tempo Job Spec](../examples/tempo/job-spec.md): a scheduler at a three-location account fills a gap from the unified view without leaving it to confirm availability, and nothing shown free is already booked at the source. Because that scenario is UAT-verified against the `no-stale-free-slot` invariant, the proof point is a promise Tempo is built to keep, not a claim bolted on for a deck.
-
-The same read holds for any product. Project the outcomes into pillars, the alternative into the wedge, the Prove-it lines into proof, the personas into voice. The words change; the trace-backs do not.
-
----
+**Candidate copy to test.** “Book across sites without leaving the calendar.” The [Job Spec](../examples/tempo/job-spec.md) tells us how to test this. The [fictional pilot](../examples/tempo/release-record.md) also shows why we wouldn't claim the calls have stopped.
 
 ## Related
 

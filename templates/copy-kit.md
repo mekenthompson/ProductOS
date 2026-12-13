@@ -119,19 +119,12 @@ because    <the differentiator: why you beat that alternative>
 
 ## Proof points
 
-> Each proof point is a Job Spec Prove-it scenario said as an outcome claim.
-> Because Prove-it lines are UAT-verified at the outcome level, a proof point
-> drawn from them is a promise the product is built to keep. Cite the theme the
-> scenario proves; do not fabricate a statistic to dress it up.
+- **Claim in the customer’s words** · [What can they do?]
+- **Scenario** · [Link to the job and the check.]
+- **Result** · [Date, version, surface, outcome and evidence link.]
+- **Limit** · [Who does it apply to? What remains unverified?]
 
-- **<the outcome claim>** -- traces to `<job-spec Prove-it scenario>`.
-- **<the outcome claim>** -- traces to `<job-spec Prove-it scenario>`.
-
-> Example (Tempo): "Book across sites without leaving the product to confirm"
-> traces to the *"Book across locations, availability screen"* Prove-it line,
-> UAT-verified against the `no-stale-free-slot` invariant.
-
----
+Keep planned checks and coverage gaps out of public copy. A passing test can support a capability claim. A claim about customer impact needs a measured result.
 
 ## Social hooks and post openers
 
