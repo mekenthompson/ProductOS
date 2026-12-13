@@ -1,143 +1,28 @@
 ---
 title: Research Template
 description: Use this to plan a study, test a design or compare evidence from several sources.
-last_reviewed: 2026-07-06
+last_reviewed: 2026-12-13
 icon: "🔬"
 ---
 
-# [Research Title]
+# [Research question]
 
-> Turn raw data into structured findings that feed RFC evidence and prioritisation.
+## Before you look
 
-## Objective
+[Which decision is waiting? What do you predict, how confident are you and what would change your mind? Date the prediction. Set a review date.]
 
-What question were we trying to answer?
-
-[Clear statement of the research question or hypothesis]
-
----
-
-## Methodology
-
-### Approach
-
-[Description of the research method]
-
-### Sample / Scope
-
-- **Sample size:** [N = X]
-- **Time period:** [Date range]
-- **Scope:** [What was included/excluded]
-- **Persona(s):** User / Admin / Sponsor. _Which [persona(s)](../../anchors/product-vision.md) does this research concern?_
-
-### Limitations
-
-- [Limitation 1]
-- [Limitation 2]
-
----
-
-## Jobs Discovered / Validated
-
-_What jobs did this research reveal or validate? Fill this in for customer-facing research (interviews, usability, feedback). For analytics-only studies, write "N/A" and move to Findings._
-
-> **When** [situation], **customers want to** [motivation], **so they can** [outcome].
-
-### Struggling Moments
-
-What triggers customers to seek a solution?
-
-> **Trigger:** [Describe common struggling moments identified]
-
-### Forces Identified
-
-| Force | Type | Evidence |
-|-------|------|----------|
-| | Push toward | |
-| | Push away | |
-| | Pull toward | |
-
----
+**Method** · [Approach, dates, sample size, personas, inclusion and exclusions. Link raw data and any relevant job.]
 
 ## Findings
 
-### Finding 1: [Title]
+Repeat for each pattern that affects the decision.
 
-[Detailed description of the finding]
+- **Finding** · [What happened, how often and for whom?]
+- **Evidence** · [Link the observation, query or customer call. What contradicted it?]
+- **Implication** · [Which belief changes? For interviews, what triggered the struggle and what helped or held people back?]
 
-**Evidence:**
-- [Data point or quote]
-- [Data point or quote]
+## What we’ll do
 
-### Finding 2: [Title]
+[Compare the result with the prediction. What can’t this sample tell us? Which job or decision changes, if any?]
 
-[Detailed description of the finding]
-
-**Evidence:**
-- [Data point or quote]
-
----
-
-## Key Takeaways
-
-Top insights from this research:
-
-1. **[Takeaway 1]**
-2. **[Takeaway 2]**
-3. **[Takeaway 3]**
-
----
-
-## Recommendations
-
-What should we do based on this research?
-
-### High Priority
-
-- [Recommendation 1]
-- [Recommendation 2]
-
-### Consider
-
-- [Recommendation 3]
-
-### Jobs to Prioritize
-
-Based on this research, we should prioritize:
-
-1. [Job 1]
-2. [Job 2]
-
----
-
-## What This Research Doesn't Tell Us
-
-Be explicit about the gaps:
-
-- [Gap 1]
-- [Gap 2]
-
-### Suggested Follow-up Research
-
-- [ ] [Follow-up study 1]
-- [ ] [Follow-up study 2]
-
----
-
-## Appendix
-
-### Raw Data
-
-[Link to raw data, spreadsheet, or detailed analysis]
-
----
-
-## Related
-
-- **Projects:** [Link to related projects]
-- **Specs:** [Link to related specs]
-- **Other Research:** [Link to related research]
-
----
-
-**Last Updated:** YYYY-MM-DD
+- [ ] Next action, owner and date. Update the relevant part of the [customer model](../../templates/product-spec.md#the-customer-model) if the evidence warrants it.

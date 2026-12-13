@@ -3,34 +3,6 @@ title: "Job Links Example: Tempo"
 description: "A worked Job Links file for Tempo's see-everyones-free-time-at-once job: the accounts that have it, the ARR riding on them, and the renewal dates that money is tied to, all kept out of the durable Job Spec."
 sidebar:
   order: 6
----
-
-# Job Links Example: Tempo
-
-This is a worked [Job Links](../../templates/job-links.md) file for the Tempo job
-`see-everyones-free-time-at-once`. It is the churny half of the pair: the durable
-outcome contract lives in the [Job Spec](./job-spec.md), and everything
-that drifts (accounts, ARR, renewal dates, demand) lives here, pointing up to the
-spec via `serves:`.
-
-Read it alongside the blank [template](../../templates/job-links.md). The accounts,
-numbers, and dates are illustrative; this snapshot is dated deliberately, because
-a Job Links file ages and is meant to be re-run.
-
----
-
-## The join, in one line
-
-Three multi-location accounts carry this job. The one thing feedback, support,
-CRM, and finance all agree on is the **account**, so that is what we join on,
-reconciling on account name and falling back to email domain where a name is not
-yet resolved.
-
----
-
-## Frontmatter
-
-```yaml
 serves: see-everyones-free-time-at-once    # the Job Spec this links to
 
 reconcile_on: account_name                 # primary join key. fallback: email_domain
@@ -72,58 +44,21 @@ contributing_accounts:
 source_systems: [feedback, support, slack, crm, finance]
 captured: 2026-05-06                          # snapshot date. it ages; re-run before you rely on it.
 ---
-```
 
-> The frontmatter is the machine-readable join. Everything below is the human read
-> of the same thing.
+# Job Links Example: Tempo
 
----
+These fictional accounts share a [job](./job-spec.md). The account fields above show what we knew when we made the call. Refresh the snapshot before using it again.
 
 ## Contributing accounts
 
-| Account | ARR | Opportunity | Renewal | Stage | Demand | Priority | Sentiment |
-|---|---|---|---|---|---|---|---|
-| FitClub | $120K | Renewal | 2026-09-30 | Renewal | 24 | P1 | Improving |
-| BrightSmile | $60K | Expansion | 2026-11-15 | Meeting Set | 11 | P1 | At risk |
-| CityCare | $0 | New ($35K potential) | n/a | Discovery | 6 | P2 | Neutral |
-
-> **Demand** is the count of feedback tickets clustered under this job: the size
-> of the ask. **Priority** is where the job sits on the roadmap. The two together
-> are the argument: a big, well-evidenced problem with money and a date attached.
-
----
+Match feedback, support and sales records by account name. Check the email domain when names differ. Count feedback tickets under `demand_size`. Keep potential revenue separate until the customer signs.
 
 ## What the join returns
 
-FitClub and BrightSmile account for $180K in annual recurring revenue. CityCare could add $35K if it signs. Its third site has slipped to Q4 2026.
-
-Check the next roster with FitClub before the 30 September renewal. Then ask BrightSmile which integration would change its decision. Its 11 requests hide a risk we heard on the call. CityCare can wait until we know when the third site opens.
-
----
+Check the next roster with FitClub before renewal. Then ask BrightSmile which integration would change its decision. We could miss the risk there if we simply counted requests. CityCare can wait until we know when the third site opens.
 
 ## Reconciliation notes
 
-- Matched on account name against the existing customer corpus. Accounts seen in
-  support or feedback with **no profile yet** were flagged, not silently dropped.
-- BrightSmile's feedback arrived under two spellings ("Bright Smile" and
-  "BrightSmile"); reconciled on the shared **email domain** rather than
-  force-matching the name.
-- `captured: 2026-05-06` is a snapshot on purpose. FitClub's sentiment was
-  `at_risk` in the March pull and is `improving` here; that is exactly the kind of
-  value that drifts, which is why it lives in this file and never in the Job Spec.
+BrightSmile’s feedback arrived under two spellings. The shared email domain confirmed the match. We flagged accounts without a profile for someone to check.
 
----
-
-> **Wiring:** this file `serves:` exactly one [Job Spec](./job-spec.md).
-> Keep one Job Links file per job, named for the job, beside the spec it serves.
-> The Job Spec is the durable contract; this is the evidence that proves the job
-> is worth doing now.
-
----
-
-## Related
-
-- [Job Links Template](../../templates/job-links.md) -- the blank shape this fills in
-- [Job Spec Example: Tempo](./job-spec.md) -- the durable outcome contract this file points up to
-- [Product Spec Example: Tempo](./product-spec.md) -- the `cross-location-visibility` outcome this job ladders to
-- [Tempo Strategy (worked example)](./strategy/STRATEGY.md) -- the strategy that funds this job
+[Blank Job Links](../../templates/job-links.md) · [Product Spec](./product-spec.md) · [Tempo strategy](./strategy/STRATEGY.md)

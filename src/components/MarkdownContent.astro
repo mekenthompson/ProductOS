@@ -43,7 +43,15 @@ const base = import.meta.env.BASE_URL;
 const file = entry.filePath?.replace(/^.*src\/content\/docs\//, '') ?? '';
 const template = /^(?:product-playbook\/)?templates\/[^/]+\.md$/.test(file);
 const copyable = template || /^skills\/[^/]+\/SKILL\.md$/.test(file);
-const markdown = copyable ? readFileSync(entry.filePath!, 'utf8') : '';
+const accountExample = entry.id === 'examples/tempo/job-links';
+const markdown = copyable || accountExample ? readFileSync(entry.filePath!, 'utf8') : '';
+// Starlight hides frontmatter. Show the fields a team actually fills in
+// from the same source as the clipboard, including the worked account data.
+const fields = (template || accountExample)
+  ? markdown.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/)?.[1]
+      .replace(/^(?:title|description|icon|last_reviewed):.*(?:\r?\n|$)|^sidebar:\r?\n  order:.*\r?\n/gm, '')
+      .trim()
+  : undefined;
 // The exercise and the clipboard share the numbered lines in guides/try-it.md.
 const exercise = entry.id === 'guides/try-it' ? entry.body?.match(/^[1-4]\. .+$/gm)?.join('\n') : undefined;
 ---
@@ -66,6 +74,14 @@ const exercise = entry.id === 'guides/try-it' ? entry.body?.match(/^[1-4]\. .+$/
       <a href={base + 'guides/templates/'}>{template ? 'Other templates' : 'Choose a template'}</a>
       {diagram === 'review' && <a href="#blank-record">Jump to the blank record ↓</a>}
     </div>
+  )
+}
+{
+  fields && (
+    <details class="fields" open={accountExample}>
+      <summary>{accountExample ? 'Account fields' : 'Fields included in the Markdown'}</summary>
+      <pre><code>{fields}</code></pre>
+    </details>
   )
 }
 {
@@ -92,6 +108,21 @@ const exercise = entry.id === 'guides/try-it' ? entry.body?.match(/^[1-4]\. .+$/
     line-height: 1.5;
     color: var(--mut);
     text-wrap: pretty;
+  }
+  .fields {
+    margin-block: 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.65rem;
+    padding: 0.75rem 1rem;
+  }
+  .fields summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .fields pre {
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .journey {
     justify-content: space-between;

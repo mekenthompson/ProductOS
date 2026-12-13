@@ -90,7 +90,7 @@ The view gives you a grounded starting order. It is not the finished roadmap. A 
 
 The API existing was never the hard part. The hard part is proving this ticket author, this support contact, and this CRM account are the **same customer**.
 
-Start with the heuristic above: reconcile on account name, fall back to shared domain and email. The Job Spec carries the identifiers that make most matches automatic. Where systems disagree, the agent reconciles on shared signal and **flags the rest for a human rather than force-matching**. Accounts seen without a profile get flagged for one, not silently dropped.
+Start with the heuristic above: reconcile on account name, fall back to shared domain and email. The job’s [Job Links file](../templates/job-links.md) carries the identifiers for matching accounts across systems. Where systems disagree, the agent reconciles on shared signal and **flags the rest for a human rather than force-matching**. Accounts seen without a profile get flagged for one, not silently dropped.
 
 The join is only as good as that hygiene, and that hygiene is the job. How you make this layer reliable is its own guide later in the series. Don't pretend it's solved by a single query.
 
@@ -129,7 +129,7 @@ If any answer is "no," the join isn't wired yet. That's the work.
 
 ## For agents
 
-When asked to "join the org" for a job: locate the Job Spec, read its identifiers, query each readiness-passing system around the account (name, domain fallback), and write the result to the job's Job Links file with a `captured:` date. Flag unresolved matches for a human. Never force a match. Never write account or revenue data into the Job Spec itself.
+When asked to "join the org" for a job: locate the Job Spec, use its slug to find or create the Job Links file, read any identifiers there, query each readiness-passing system around the account (name, domain fallback), and write the result to the job's Job Links file with a `captured:` date. Flag unresolved matches for a human. Never force a match. Never write account or revenue data into the Job Spec itself.
 
 ---
 

@@ -119,8 +119,10 @@ Bets & Risks (the key assumptions check, [LB]/[S] marked), Rollout, Open Questio
 
 Rules that hold while writing:
 
-- Every evidence bullet links out; nothing is pasted in or paraphrased from
-  memory.
+- Link each source once under Evidence. Cite its ID beside each observed failure.
+- Link the dated Product Spec target. Record the prediction for this initiative
+  in User Success Modes and preserve the approved version for scoring. Link
+  each release record for the actual exposure and two-week decision.
 - Every number in the document traces to something the user gave you or a
   linked source. No number appears because it sounded right.
 - The Solution Space stays an envelope. If a MUST names a component, lift it

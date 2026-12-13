@@ -4,13 +4,13 @@ description: Propose one substantial change taking more than two weeks. For a sm
 # Doc-class keys (use exactly one):
 #   serves: <job-spec-slug>     # ship-coupled RFC delivering a job; archives when shipped
 #   backs: <invariant-slug>     # design record elaborating/defending an invariant; stays current
-last_reviewed: 2026-07-10
+last_reviewed: 2026-12-13
 icon: "📄"
 ---
 
-# RFC: [Name]
+# RFC · [Change]
 
-For a smaller change, [check the size](../product-playbook/decision-framework.md) or use the [one-page brief](../product-playbook/templates/lightweight-brief.md). For a full proposal, link the standing [Job Spec](./job-spec.md) and set `serves` in the frontmatter. For a design record that defends an invariant, use `backs` instead. The proposal archives when shipped. The design record stays current.
+For delivery set `serves` above and archive on shipment. A standing design record uses `backs` instead and stays current. [Smaller change?](../product-playbook/decision-framework.md)
 
 ## Status
 
@@ -21,126 +21,85 @@ For a smaller change, [check the size](../product-playbook/decision-framework.md
 | **Approver** | [Name, role] |
 | **Approval date** | YYYY-MM-DD |
 | **Advances outcome** | [which named vision outcome this RFC moves] |
-| **Serves job spec** | [link to the Job Spec it delivers against] |
 | **Tracker** | [Link to project in your issue tracker] |
-
----
 
 ## TL;DR
 
-[Three sentences. What job are we helping with? What will change for the customer and our headline measure? Which constraint matters most?]
+[Three sentences. What changes for the customer? Which measure moves? Which constraint matters most?]
 
 ## The Job
 
-[Link to the agreed job. If you still need to frame it, describe the situation, person, progress and reason before proposing a build.]
-
-- **Primary persona** · [Who does the work?]
-- **Secondary personas** · [Who else feels the impact?]
+[Link the agreed Job Spec. Who does the work and who else is affected?]
 
 ## How Users Fail Today
 
-Describe two or three moments when someone got stuck. If you have fewer than two with evidence, do more discovery.
+Give at least two evidenced moments. If you can’t, return to [discovery](../product-playbook/discovery.md). Cite the source IDs in Evidence below.
 
-- [Situation] · [What they tried, where it broke, what they did instead and the evidence.]
-- [Situation] · [What they tried, where it broke, what they did instead and the evidence.]
+- [Situation · attempt · failure · workaround · source ID]
+- [Situation · attempt · failure · workaround · source ID]
 
 ## Competing Solutions
 
-| Alternative | Why would someone keep using it? | Where does it fail? |
-|---|---|---|
-| [Competitor] | | |
-| [Workaround] | | |
-| Do nothing | | |
+[Link today’s alternatives. Why might a customer prefer a competitor, a workaround or doing nothing? Where does each fall short?]
 
 ## User Success Modes
 
-- **Behavioural signal** · [What do we expect someone to do? How will we observe it?]
-- **Felt experience** · [How would they describe it? Where will we hear that?]
-- **Headline metric** · [Measure, change, group and time window.]
-- **Commercial mechanism** · [What changes in buying, renewal or expansion, by when and why? Required for Full Spec, optional for Lightweight. Score at the 90-day review.]
-- **Leading indicators** · [What should we see within two weeks?]
+- **Behaviour and experience** · [What will people do and say? How will we check?]
+- **Headline metric** · [Link the dated Product Spec target. Specify this change’s cohort, window and expected movement.]
+- **Two weeks** · [Earliest observable change and threshold.]
+- **Commercial mechanism** · [What will change in buying, renewal or expansion, by how much, by when and why? Score this exact prediction at 90 days.]
 
 ## User Failure Modes
 
-| Failure | What would the user experience? | Suspected cause | How will we know? |
+| Failure | What would a person experience? | Suspected cause | Detection |
 |---|---|---|---|
-| Hard | They can’t finish. | | |
-| Soft | They finish but are worse off. | | |
-| Silent | It looks successful and they’re still stuck. | | |
-| Adoption | They never find or try it. | | |
+| Hard | Can’t finish | | |
+| Soft | Finishes worse off | | |
+| Silent | Looks successful, still stuck | | |
+| Adoption | Never finds or tries it | | |
 
-- **Anti-patterns** · [What looks like success but isn’t? What looks like failure but isn’t?]
-- **Pivot trigger** · [Which result, by when, would change the approach?]
-- **Stop trigger** · [Which result would make us stop?]
+[What might fool us in either direction? Which result by when means pivot? Which means stop?]
 
 ## Guardrails
 
-- **Quality** · [For each principle, what question must we be able to answer yes to?]
-- **Performance and reliability** · [Limits and how to check them.]
-- **Trust and safety** · [Permissions, data and reversibility.]
-- **Invariants** · [Named limit and the test that proves it holds. Repeat for each.]
-- **Out of scope** · [What have we ruled out?]
+[Each principle and its yes/no check. Each invariant and its test. Performance, reliability, permissions, data and rollback limits. What’s out of scope?]
 
 ## Solution Space
 
-- **Must** · [Required behaviour.]
-- **Must not** · [Unacceptable behaviour and why.]
-- **Free to vary** · [Which design and engineering decisions are open?]
+[What must this change do? What must it never do? Where are design and engineering free to choose? Link existing job requirements.]
 
 ## Evidence
 
-[Up to three links, strongest first. Say what each shows and what’s missing.]
-
-**Confidence** · [1–4 on the RICE scale. Why?]
+Up to three bullets with source IDs and links, strongest first. What’s missing? Link the [RICE assessment](../product-playbook/rice.md) and explain the Confidence score.
 
 ## Bets & Risks
 
-Link assumptions back to the [customer model](./product-spec.md#the-customer-model). At the [90-day review](../product-playbook/templates/post-launch-review.md), score the approved commercial prediction against what happened.
-
-- **[LB]** · [If this belief is wrong the proposal fails. What would disprove it within 90 days? Repeat for each critical assumption.]
+- **[LB]** · Critical [customer assumption](./product-spec.md#the-customer-model). What would disprove it within 90 days? Repeat for each.
 - **[S]** · [Supporting assumption and evidence.]
-
-| Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|
-| [Top risk] | | | |
+- **Risk** · [Likelihood, impact and mitigation.]
 
 ## Rollout
 
-Choose the [rollout](../guides/writing-an-rfc.md#rollout). Keep customer-visible changes behind a flag. Adapt the table to the release path and record evidence at each step.
+[Choose a rollout](../guides/writing-an-rfc.md#rollout). Keep customer-visible changes behind a flag. Plan here. Keep actual approvals, exposure and results in each phase’s [release record](../product-playbook/templates/release-record.md).
 
 | Phase | Audience | Flag state | Commitments | Exit criteria | Rollback |
 |---|---|---|---|---|---|
 | Private preview | 5–10 trusted accounts | ON for opted-in | No SLA, no price shown, Preview label | `[leading indicator]` moving, guardrails quiet, two-week read says widen | Flag OFF same day, no data left behind |
-| Public preview | Opted-in customers | ON for self-selected | No SLA, indicative price shown, Preview label | Adoption ≥ X, no critical issues, pricing evidence in | Flag OFF with notice to opted-in |
+| Public preview | Opted-in customers | ON for self-selected | No SLA, indicative price shown, Preview label | Adoption ≥ [target], no critical issues, pricing evidence in | Flag OFF with notice to opted-in |
 | GA | All customers | ON by default | Standard SLA, price locked, label removed | Maintained for 30 days post-GA | Incident response only, then review |
 
-The commitments column is the per-phase default from [Release Phases](../product-playbook/release-phases.md#what-each-phase-commits-us-to); change it here only with a reason. The [Launch Readiness Check](../product-playbook/gates.md#gate-2-launch-readiness-check) runs before each row.
+Explain any change to [phase commitments](../product-playbook/release-phases.md#what-each-phase-commits-us-to). Run the [readiness check](../product-playbook/gates.md#gate-2-launch-readiness-check) before each phase.
 
-**Instrumentation required before private preview:** the events here are the bottom rung of the [Measurement Chain](../anchors/measurement-chain.md), the layer that computes the Signal every rung above it depends on.
-- [ ] Event: `[event name]` -- measures `[which success signal]`
-- [ ] Dashboard: `[link]` -- covers headline + guardrails
-- [ ] Guardrail alert: `[metric]` triggers if it crosses `[threshold]`
-- [ ] Pricing hypothesis: `[price point]` on `[metric / model]`, paid by `[role]` -- indicative price shown in public preview, evidence read before GA
+Before private preview:
 
----
+- [ ] [Events → measures, baseline and dashboard.]
+- [ ] [Guardrail alert, threshold and action.]
+- [ ] [Price, unit, model and buyer. Test indicative pricing in public preview and review evidence before GA.]
 
 ## Open Questions
 
-- [Question] · [Owner, next action and date. Tag engineering, leadership, data, customer validation or team confirmation.]
+[Question · owner · next action · date]
 
 ## Related
 
-- [RFC guide](../guides/writing-an-rfc.md) -- how to write this document
-- [Product Vision](../anchors/product-vision.md) -- the anchor every RFC ties back to
-- [Product Principles](../anchors/product-principles.md) -- the standards the solution must meet
-- [Invariants](../anchors/invariants.md) -- the by-construction lines this work must not cross
-- [Job Spec Template](./job-spec.md) -- the durable per-job outcome doc an RFC references
-- [JTBD Guide](../guides/jtbd-guide.md) -- framing the job
-- [Agentic Delivery](../guides/agentic-delivery.md) -- the verdict rule and the gates this RFC clears
-- [Discovery](../product-playbook/discovery.md) -- the craft of gathering the evidence this RFC links out to
-- [Post-Launch Review](../product-playbook/templates/post-launch-review.md) -- where this RFC's mechanism prediction and load-bearing assumptions get scored
-- [Product Spec: the customer model](./product-spec.md#the-customer-model) -- the product-level model the assumptions trace to
-
----
-
-**Last Updated:** YYYY-MM-DD
+[RFC guide](../guides/writing-an-rfc.md) · [90-day review](../product-playbook/templates/post-launch-review.md)

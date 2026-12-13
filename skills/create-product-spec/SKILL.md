@@ -87,7 +87,7 @@ until every item is settled and confirmed.
   [create-job-spec](../create-job-spec/SKILL.md), not fabricated.
 - **Evidence and confidence.** What evidence backs the bet that these
   outcomes, moved, deliver the North Star? Link it and score Confidence
-  honestly on the RICE scale; thin evidence is low confidence, not a
+  on the Product Spec’s 1–4 scale; thin evidence is low confidence, not a
   blocker.
 
 ## Step 2: Write the Product Spec from the template
