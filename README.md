@@ -27,6 +27,20 @@ The [Job Spec](./examples/tempo/job-spec.md) records the bet. The [release recor
 
 [What I’d ask the team](./examples/tempo/README.md#what-id-ask-the-team) · [What we funded and what got less time](./examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move.md)
 
+## What do I need to write?
+
+If the team already agreed the job, link to it. Pick **one** way to scope the change with your Tech Lead.
+
+| How much work? | Where the decision goes |
+| --- | --- |
+| Up to half a day | A tracker item. |
+| More than half a day, up to two weeks | A [one-page brief](./product-playbook/templates/lightweight-brief.md). |
+| More than two weeks | An [RFC](./templates/rfc.md) for approval and delivery. |
+
+[Check the stakes](./product-playbook/decision-framework.md) before settling on a path. Every path still needs proof the job works and approval before customers get access.
+
+The [13 templates](./guides/templates.md) cover different decisions. A call can stand on its own. Write up [research](./product-playbook/templates/research.md) when you have a question to test across the evidence. Keep the original prediction with the change so you can check it later.
+
 ## Use it in your repo
 
 There’s nothing to install. [Adopt the method](./guides/adopting.md) at the depth your work warrants.

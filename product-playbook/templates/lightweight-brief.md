@@ -4,31 +4,28 @@ description: Use the Lightweight path for more than half a day and up to two wee
 last_reviewed: 2026-12-13
 ---
 
-# [Title]
+# [Change] · [Estimated days]
 
-**Persona:** User / Admin / Sponsor
-
-**Job Spec:** [Link to the customer job and its checks]
-
-**Size:** [estimated days]
-
-**Approved by:** [PM name] + [Tech Lead name]
+**For** [persona] · **Job** [link to agreed job and checks] · **Approved by** [PM and Tech Lead, date]
 
 ## Problem
-[2-3 sentences. Who has this problem? When? What's the evidence?]
+
+[What got in the way this time? Link the evidence.]
 
 ## Solution
-[What we're building. Keep it concrete.]
+
+[What changes? What stays out?]
 
 ## Acceptance Criteria
-- [ ] [Criterion 1]
-- [ ] [Criterion 2]
-- [ ] [Criterion 3]
+
+- [ ] [Show the changed behaviour. Include the failure you want the reviewer to try.]
 
 ## Metrics
-[How we'll know it worked. 1-2 metrics with baselines.]
+
+[Link the dated baseline and target. What change do you expect by when, and how will you check it?]
 
 ## Vision Check
-How does this move a named outcome (and its signal) from the [product vision](../../anchors/product-vision.md)?
 
-[Check the release path](../decision-framework.md#three-paths). If the steps of the customer’s job change, start with a private preview. Use a [release record](./release-record.md) for each phase.
+[Which named outcome and Signal does this move?]
+
+If the customer’s steps change, start with private preview. Use a [release record](./release-record.md) for each phase.

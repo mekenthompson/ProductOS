@@ -8,6 +8,8 @@ last_reviewed: 2026-12-13
 
 Got a request? [Start with four lines](./try-it.md). If you already know the job, look for an existing [Job Spec](../templates/job-spec.md) before writing one.
 
+If you’ve already written the answer, link to it. Keep a dated copy of the prediction you’re going to check, even if the target changes later.
+
 ## Give the team a job
 
 <details>

@@ -1,154 +1,60 @@
 ---
 title: Post-Launch Review Template
 description: Use this for the 30- and 90-day investment decisions after general availability. Keep the two-week decision in the release record.
-last_reviewed: 2026-10-05
+last_reviewed: 2026-12-13
 icon: "📋"
 ---
 
-# Post-Launch Review: [Feature/Project Name]
+# [Change] · [30-day / 90-day review]
 
-**RFC:** [Project name and link to the RFC]
-
-**Shipped:** [Date]
-
-**Review type:** 30-day / 90-day
-
-**Reviewer:** [Reviewer name]
-
----
+[Reviewer and date · approved RFC revision · GA date and changelog]
 
 ## The two-week read (per phase)
 
-Link the [release record](./release-record.md#two-week-read-ddmmyyyy) for each phase, including general availability. It holds the two-week evidence and the decision to widen, hold or pull. Bring the decision forward here if it changed what you expected to see.
-
----
+Link each [release record](./release-record.md#two-week-read-ddmmyyyy). Which early result changed the expectation?
 
 ## What We Shipped
 
-[1-2 sentences. What went live? Link to changelog, announcement, or PR.]
-
-**Persona(s) served:** User / Admin / Sponsor
-
----
+[Link what changed. Name the affected personas and any departure from the plan.]
 
 ## What We Predicted vs What Happened
 
-_Pull metrics from the RFC Success section. Fill in actuals._
+Use the original dated prediction even if the current target has changed.
 
-| Metric | Predicted | Actual | Delta |
-|--------|-----------|--------|-------|
-| | | | |
-| | | | |
-
-**Guardrails:** _Did anything degrade that shouldn't have?_
-
----
+| Measure and cohort | Approved prediction | Actual and source | Difference |
+|---|---|---|---|
+| [Metric and window] | [Value] | [Result] | [Delta] |
 
 ## Vision Check
 
-**Did this move a named outcome and its Signal from the [product vision](../../anchors/product-vision.md)?** (Where one number captures the whole product, that Signal is the single headline metric.)
-
-> How the reading is built: see the [Product Analytics guide](../../guides/product-analytics.md).
-
-- [ ] **Direct movement?** [Evidence: the outcome's Signal itself shifted, in the right direction, by a measurable amount]
-- [ ] **Leading indicator?** [Evidence: a known leading indicator of the Signal moved]
-- [ ] **Persona-specific check?** [Each affected persona's vision-lens question improved?]
-
-If none of these improved, why not? What would need to change?
-
-
----
+[Which named outcome moved? Distinguish its Signal from an early indicator. Check each affected persona and guardrail. What failed to improve?]
 
 ## Mechanism Check *(90-day review)*
 
-_The RFC made a commercial mechanism prediction. Score it against what actually happened._
+**Original commercial prediction** · [Quote the approved RFC verbatim.]
 
-**Predicted mechanism (from RFC):** [paste verbatim]
+**Score** · [Fired, Partial, Missed or Unscoreable. Write down the evidence, attribution and outside factors.]
 
-| Score | Pick one |
-|---|---|
-| **Fired** | Mechanism happened, predicted direction, attributably |
-| **Partial** | Moved materially less than predicted, or via a different path |
-| **Missed** | Didn't fire, or fired the wrong way |
-| **Unscoreable** | Too vague to score, or attribution impossible. _Worse than Missed: it means the bet was never testable._ |
+Fired means the predicted mechanism worked. Partial means a weaker effect or a different path. Missed means no effect or the reverse. Use Unscoreable if the prediction was too vague or you can’t attribute the result.
 
-**Score:** [Fired / Partial / Missed / Unscoreable]
-
-**Which load-bearing assumption broke?** _(Partial/Missed only. This line is where the learning is; feed it back into the [customer model](../../templates/product-spec.md#the-customer-model) in the Product Spec.)_
-
-**Attribution note:** _(external factors, seasonality, confounders that qualify the read)_
-
-- [ ] **Prediction scored.** The review is not complete until the score is written.
-
----
+For a partial result or miss, which assumption failed? Link the change to the [customer model](../../templates/product-spec.md#the-customer-model).
 
 ## Adoption
 
-**Who is using it?**
-
-- Number of accounts / users actively using the feature
-- Adoption curve: growing, flat, or declining?
-- Which persona(s) adopted? Which didn't?
-
-**Who isn't using it, and why?**
-
-- Discovery problem? (They don't know it exists)
-- Onboarding problem? (They tried and got stuck)
-- Value problem? (They tried and it didn't help)
-- Trust problem? (They don't believe the signal)
-
----
+[Active accounts or users, trend and missing groups. Is the barrier discovery, onboarding, value or trust?]
 
 ## What We Heard
 
-_Customer feedback, support tickets, sales conversations since launch._
-
-| Source | Signal | Persona |
-|--------|--------|---------|
-| | | |
-| | | |
-
----
+[Link the customer, support or sales evidence that explains or contradicts the numbers. Name the persona.]
 
 ## Recommendation
 
-| Option | Criteria | When to choose |
-|--------|----------|----------------|
-| **Accelerate** | Exceeding targets + positive feedback | Double down: more investment, broader rollout |
-| **Iterate** | On track + minor friction | Continue with targeted adjustments |
-| **Pivot** | Below targets + feedback explains why | Change approach based on what we learned |
-| **Investigate** | Below targets + unclear why | Dig deeper before deciding; more data needed |
-| **Stop** | Flat adoption + no pull | Wind down. Redirect engineering time. |
-
-**Our recommendation:** [Accelerate / Iterate / Pivot / Investigate / Stop]
-
-**Reasoning:** [2-3 sentences. What evidence drives this recommendation?]
-
-**Next actions:**
-- [ ] [Action 1]
-- [ ] [Action 2]
-- [ ] [Action 3]
-
----
+[Accelerate / Iterate / Pivot / Investigate / Stop. What evidence led to that choice? Next action, owner and date.]
 
 ## Review Cadence
 
-| Review | When | Focus |
-|--------|------|-------|
-| **2-week read** | Two weeks after each phase, including GA | Record early usage, issues and the decision to widen, hold or pull in the [release record](./release-record.md#two-week-read-ddmmyyyy). |
-| **30-day** | 30 days post-launch | Trend check. Adoption trajectory. Feedback patterns emerging. |
-| **90-day** | 60-90 days post-launch | Full review. Data meets decision. Accelerate/Iterate/Pivot/Investigate/Stop. |
-
-_Schedule all three reviews when you ship, not after. Add calendar invites at launch time._
-
----
-
-**Stopping is not failure.** Failure is continuing to invest in something the data says isn't working.
-
----
+Book the reviews when you ship. Check adoption at 30 days. At 60–90 days, assess the full bet and decide what to fund.
 
 ## Related
 
-- [Release Record](./release-record.md) -- where the per-phase two-week read is recorded
-- [Craft](../craft.md) -- the build loop the Mechanism Check closes
-- [Product Spec: the customer model](../../templates/product-spec.md#the-customer-model) -- where broken assumptions get fed back
+[Launch review checks](../gates.md#gate-3-launch-retro-check) · [Scoring predictions](../craft.md)

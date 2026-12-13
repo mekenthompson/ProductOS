@@ -5,66 +5,52 @@ status: draft
 anchors: [product-vision.md, product-principles.md, invariants.md]
 ---
 
-# [Product name] product spec
-
-Use one Product Spec for the whole product. It owns the job index. If a change serves none of the outcomes below, go back to the decision about scope.
+# [Product]
 
 ## The product, in one line
 
-[Who uses this? What does it let them do?]
+[Who uses it and what can they do?]
 
 ## North Star
 
-Which single measure would tell us the [vision](../anchors/product-vision.md) is coming true?
-
-- **Metric** · [Name.]
-- **Definition** · [Who counts, what counts, what’s excluded and over what period?]
-- **Now → target** · [Baseline] → [target] by [date].
-- **Why this one** · [How does this reflect customer progress? Can we explain the relationship with retention and revenue?]
+[Name one measure of customer progress. Define who counts, exclusions and window. Baseline → target by date. Why should this matter for retention or revenue?]
 
 ## Outcomes
 
-Repeat this block for each outcome, up to four. If you can’t name a measurable Signal yet, keep the idea separate until you can.
+Up to four. Only include outcomes with a measurable Signal.
 
 ### [outcome-slug]
 
-[What can the customer now do? Why does it matter? Use a stable slug for the Job Spec’s `serves` field.]
+[What changes for the customer? Why does it matter? Keep this slug stable for the Job Spec’s `serves` field.]
 
-- **Signal** · [Measure, baseline → target and date, or a binary rule with evidence of enforcement. How does it move the North Star?]
-- **Guardrail** · [What must stay true while this improves?]
+- **Signal** · [Metric, baseline → target by date, or binary rule with proof. How does it move the North Star?]
+- **Guardrail** · [What must stay true?]
 
 ## The customer model
 
-**Last revised** · [Date, what changed and the evidence that changed our minds.] **Confidence** · [1–4 and why.]
+**Last revised** · [Date, changed belief, evidence and confidence out of four.]
 
-Product, design, marketing and research each contribute. Research grades the evidence. Mark guesses with `[GUESS]` and flag critical claims that rely on a single source.
+Link the calls and studies. Record the pattern here. Mark guesses `[GUESS]` and flag critical claims with only one source. Research grades evidence.
 
-- **Who hires the job** · [When does it happen? Who does the work? Who pays?]
-- **Forces** · [What pushes them away from the old way, attracts them, worries them or keeps them in the habit? Give evidence for each.]
-- **Workaround** · [What do they do now? Why is it hard to give up?]
-- **Behaviour** · [What have we watched them do? Where do they stall? What won’t they tolerate?]
-- **Language and buying** · [Their words. Who champions, evaluates, signs or vetoes? What objections have we heard?]
-- **Economics** · [How do they make money? What costs them most? What does a bad month look like?]
-- **What must be true** · [Three to five critical assumptions. For each, link the evidence and say what would change our minds.]
-- **Known unknowns** · [How will we find out? Who will do it and by when?]
+- **PM** · [Who does the job, who pays, what triggers it and what does the workaround cost?]
+- **Design** · [What have we watched them do? What pushes or attracts them, worries them or keeps them in a habit? Where do they give up?]
+- **Marketing** · [Their words. Who champions, signs or vetoes? What objections matter?]
+- **Research** · [Three to five critical assumptions. For each, link evidence and what would change our minds. Who checks the gaps and when?]
 
 ## How it functions, at a high level
 
-[Use three to six sentences. Explain how the parts work together so a new team member understands the scope.]
+[In three to six sentences, how do the parts work together?]
 
 ## The job index
 
-Group active jobs by outcome. Link each [Job Spec](./job-spec.md) once. Its leading indicator becomes a number here.
+- **Outcome slug** · Link the confirmed [Job Spec](./job-spec.md). What metric counts its leading behaviour? If it’s the Signal above, reference it by name.
 
-- **Outcome** · [Stable slug from above.]
-- **Active job** · [Link to the agreed Job Spec.] **Metric** · [How do we count the behaviour? Which Signal does it move?]
-
-**Pending jobs** · [List ideas without specs separately. Leave the active index empty until the first job is confirmed.]
+Group by outcome. Link each active job once. Keep pending jobs without specs separate. An empty active index is fine at setup.
 
 ## Evidence & confidence
 
-[Link evidence for the connection between outcomes and the North Star. How confident are we on the 1–4 scale? What would change that assessment?]
+[How sure are we, out of four, that the outcomes drive the North Star? Link the evidence and name what would change the score.]
 
 ## Related
 
-[Principles](../anchors/product-principles.md) · [Invariants](../anchors/invariants.md) · [Measurement chain](../anchors/measurement-chain.md) · [Discovery](../product-playbook/discovery.md)
+[Measurement chain](../anchors/measurement-chain.md) · [Discovery](../product-playbook/discovery.md)

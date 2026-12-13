@@ -71,6 +71,11 @@ of stakes. An RFC with fewer than two evidenced struggling moments, or fewer
 than the four named user-failure modes, fails. A strategy with untagged
 Situation claims or an empty Deferrals table fails.
 
+Follow cited evidence to the specific answer. Flag broken or irrelevant
+references. Keep the decision, prediction and required checks explicit in
+the record that owns them. For a retrospective, check the prediction against
+the approved revision.
+
 ### 2. Altitude
 
 Each layer has a working altitude, and leakage is the most common defect:

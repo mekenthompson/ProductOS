@@ -1,7 +1,7 @@
 ---
 title: Agent Guidance
 description: "The operating contract for agents working in ProductOS: the artefact hierarchy, verdict rule, triggers, and reviewer checklist."
-last_reviewed: 2026-07-06
+last_reviewed: 2026-12-13
 ---
 
 # ProductOS: Agent Guidance
@@ -64,76 +64,31 @@ Else: out of scope, however clever.
 
 ## Repo structure
 
-The whole repo reads as the OS: anchors, the OS method guides, the OS
-templates, and skills. The human product craft is a separate, human-owned layer,
-out of scope here.
-
-```
-productos/
-├── README.md  AGENTS.md            # orientation + the operating contract
-├── anchors/                        # the three anchors (human-owned)
-│   ├── product-vision.md           # How to write the product vision (guide + template)
-│   ├── product-principles.md       # How to write the standards your product is built to
-│   ├── invariants.md               # The lines you won't cross by construction
-│   └── measurement-chain.md        # How measurement ladders through the framework, and which artefact owns each rung
-├── guides/                         # the OS method
-│   ├── agentic-delivery.md         # The four-part method (anchors, Job Specs, design loops, outcome UAT)
-│   ├── jtbd-guide.md               # Jobs to be Done in ProductOS (Christensen/Moesta/Klement, applied)
-│   ├── worked-example.md           # One job run through the whole loop with a gate firing
-│   ├── headline-metric.md          # The Anchor Signal: what a Signal is and how it drives the North Star
-│   ├── org-as-an-api.md            # Sequence the roadmap by joining feedback/support/CRM/finance around the job
-│   ├── adopting.md                 # How to bring ProductOS onto an existing product
-│   ├── writing-an-rfc.md           # RFC how-to (lifecycle, approval, delivery)
-│   ├── strategy-as-code.md         # Strategy as a versioned, diffable artefact with decision records
-│   ├── positioning-and-messaging.md # Positioning and messaging derived from the specs you already have
-│   ├── product-analytics.md        # Instrumenting and reading a Signal
-│   └── what-is-productos.md        # The two-minute explainer
-├── templates/                      # the OS blank shapes
-│   ├── product-spec.md             # The product-level layer: North Star, outcomes with Signals, the job index
-│   ├── job-spec.md                 # The durable per-job outcome doc (job/outcome/stakes; same spine, depth scales to stakes; outlives any RFC)
-│   ├── job-links.md                # The churny per-job join (accounts/ARR/renewals); serves: a Job Spec
-│   ├── rfc.md                      # The ship-coupled, per-initiative delivery doc (JTBD-led)
-│   ├── strategy.md                 # The STRATEGY.md spine (situation/thesis/pillars/deferrals/data-gaps)
-│   ├── decision-record.md          # Dated record of why a strategy change was made; links to its commit
-│   └── copy-kit.md                 # The COPY-KIT.md a product keeps next to its specs
-├── examples/tempo/                 # the single worked set: one fictional company (Tempo) in every layer
-│   ├── README.md                   # short overview: what Tempo is, the set in doc order
-│   ├── strategy/                   # Tempo strategy: README (front door), STRATEGY.md, decisions/
-│   ├── product-spec.md             # Tempo product spec (North Star, outcomes, job index)
-│   ├── job-spec.md                 # Tempo Job Spec, full-stakes depth, gate fires on an invariant
-│   ├── job-links.md                # Tempo Job Links for the free-time job (accounts/ARR/renewals)
-│   └── rfc.md                      # Tempo RFC: the unified availability view, ship-coupled
-├── product-playbook/                    # the human product craft layer (all four crafts), published as a top-level site section
-│   ├── README.md                   # section landing page
-│   └── ...                         # the six-phase loop, discovery, RICE, personas, templates
-└── skills/                         # agent-executable skills
-    ├── create-job-spec/SKILL.md    # interview to alignment, then write the Job Spec
-    ├── create-rfc/SKILL.md         # interview to alignment, then write the ship-coupled RFC
-    ├── create-product-spec/SKILL.md # interview to the North Star, outcomes, and job index
-    ├── create-strategy/SKILL.md    # interview through the kernel, then write STRATEGY.md
-    ├── review-doc/SKILL.md         # the fresh-process document reviewer (APPROVE / REQUEST_CHANGES / BLOCK)
-    ├── amend-durable-doc/SKILL.md  # the guarded path for changing diff-protected lines
-    ├── feedback-to-jobs/SKILL.md   # turn raw feedback into jobs and unratified spec drafts
-    └── uat-ux-debug/SKILL.md       # debug a shipped failure from the user outcome
-```
-
-The site machinery (`astro.config.mjs`, `src/`, `public/`) builds the live Starlight site from these same files; it adds no content of its own.
+- Start with [one request](./guides/try-it.md), [how the pieces fit](./guides/what-is-productos.md) or [adoption in an existing repo](./guides/adopting.md).
+- `anchors/` holds guides to vision, principles, invariants and the measurement chain. The team owns its anchors.
+- `guides/` explains the method. [Tempo](./examples/tempo/README.md) illustrates it. Its evidence is fictional.
+- [Skills](./skills/README.md) are executable instructions. The [Product Playbook](./product-playbook/README.md) is the separate, human-owned craft layer.
+- Edit the source Markdown. Starlight uses symlinks in `src/content/docs/` except for the homepage. The interactive diagrams live in `src/components/decisions.ts`. Check both the custom domain and project path builds described in `README.md`.
 
 ## Template Strategy
 
-**The OS templates live in `templates/` (`product-spec.md`, `job-spec.md`, `job-links.md`, `rfc.md`, `strategy.md`, `decision-record.md`)**: the
-single source of truth for each. (The human PM templates, customer call,
-research, post-launch review, ritual review, belong to the separate
-human-craft layer, out of scope here.)
+[Choose by decision](./guides/templates.md). Look for the team's existing record first. Follow the evidence before asking the team to supply it again. Link to the specific answer and explain what changes here.
 
-| Template | File | Notes |
-| -------- | ---- | ----- |
-| Product Spec | `product-spec.md` | The product-level layer between the anchors and the Job Specs. Names the North Star, the outcomes (each with a Signal), how the product functions, and owns the job index. A Job Spec `serves:` one outcome slug named here |
-| RFC | `rfc.md` | Single ship-coupled doc that does approval + delivery. JTBD-led; explicit user success/failure modes; guardrails; open solution space. References a Job Spec; not a named spec tier of its own |
-| Job Spec | `job-spec.md` | The durable, per-job outcome doc (job/outcome/stakes). Same spine every job (The job, Today's alternatives, The bet, Measures of success, Good/bad, What the job requires, Prove it, Verdict, Abandon signal), depth scaling to the stakes. Outlives any single RFC; an RFC's "The Job" links to it. Distinct from the job-story *sentence* in the JTBD Guide |
-| Job Links | `job-links.md` | The churny per-job join artefact: accounts, ARR, renewals, demand. `serves:` a Job Spec and carries the evidence that drifts, keeping the Job Spec clean. Not a named spec tier of its own |
-| Strategy | `strategy.md` | The STRATEGY.md spine: situation (evidenced/hypothesis/to-validate claims), thesis, investment allocation, pillars, explicit deferrals, data gaps, and the coherent-action argument. Sibling to the anchors; changes as market dynamics shift |
-| Decision Record | `decision-record.md` | Dated record of a material strategy change: context (what changed in the world), decision (what we now do differently), consequences (commits/gives up/blind spots). One per change; lives in `decisions/`; links to the STRATEGY.md commit it accompanies |
+| Where to write | What belongs there |
+| --- | --- |
+| `templates/product-spec.md` | Current outcomes, measures, targets, customer model and job index. |
+| `templates/job-spec.md` | The durable job, failure modes and runnable proof. Its `serves` names an outcome. |
+| `templates/job-links.md` | Dated account evidence, identifiers, revenue and renewals. Its `serves` names a job. Update the structured fields once. |
+| `templates/strategy.md` | Funded jobs, allocation, deferrals and what might change the choice. |
+| `templates/decision-record.md` | Why a material change was made and the commit that records it. |
+| `templates/rfc.md` | One Full Spec initiative from proposal to delivery, including its original prediction. |
+| `templates/copy-kit.md` | Claims the product can support, their proof and wording for the surfaces in use. |
+
+The six human-owned templates live in `product-playbook/templates/`.
+
+- **Evidence** · `customer-call.md` for one conversation, `research.md` for a study or synthesis, `ritual-review.md` for a recurring walkthrough.
+- **Scope** · Use the tracker for a Quick Win, `lightweight-brief.md` for Lightweight work or the RFC above for Full Spec. Choose one path with the Tech Lead.
+- **Release** · `release-record.md` holds readiness, approval, actual exposure and the two-week decision for one phase. Use `post-launch-review.md` for the later investment decision. Score against the approved revision even if the live target has moved.
 
 **Key decisions:**
 

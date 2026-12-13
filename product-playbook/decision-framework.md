@@ -135,7 +135,7 @@ Each bucket gets a capacity allocation (e.g., 40% Growth, 30% Enterprise, 20% Pl
 
 ## RICE Scoring
 
-RICE = (Reach + Impact + Confidence) / Effort. Score 1–4 for value dimensions, 1–5 for effort. Grades A through D. See [RICE Assessment](./rice.md) for scoring details.
+RICE = (Reach + Impact + Confidence) / Effort. Use the [RICE Assessment](./rice.md) for the scoring scales and grades.
 
 **Key rules:**
 - **Update RICE after scoping**: effort estimates change. Re-score.

@@ -97,7 +97,7 @@ the serves/invariants up-anchor. When in doubt, ask; never assume.
 
 ## Step 2: Write the Job Spec from the template
 
-Fill the template. Keep it to **one screen**; the frontmatter carries ~80%.
+Fill the template. Aim for **one screen** when the stakes allow it. Link existing evidence.
 
 - Frontmatter: `job` / `outcome` / `stakes` (user-voiced, durable) +
   `serves:` + `invariants:`.
@@ -115,7 +115,8 @@ Fill the template. Keep it to **one screen**; the frontmatter carries ~80%.
   target; one line, always.
 - `## Measures of success`: *mechanism* + *leading indicator* only -- how this
   job moves the Signal of the `serves:` outcome. No numbers, dates, or targets;
-  those drift to the RFC and Job Links.
+  link to the Product Spec for current targets. The brief or RFC carries the
+  change’s prediction. Keep account evidence in Job Links.
 - `## What the job requires`: **Must** (verb-first capabilities, no proper
   nouns) and **Won't** (durable non-goals) only, no "Should". ~3–5 bullets
   each. Distinct from Good / bad and from the RFC's Solution Space.
