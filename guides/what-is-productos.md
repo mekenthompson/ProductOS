@@ -1,141 +1,47 @@
 ---
-title: What is ProductOS
-description: "The two-minute explainer: what ProductOS is, the problem it solves, the shape it takes, and the one rule that decides what ships."
-last_reviewed: 2026-07-10
-icon: "🧭"
+title: How ProductOS fits together
+description: Follow one product decision from a customer request through delivery to the point where the team changes its mind.
+last_reviewed: 2026-12-13
 ---
 
-# What is ProductOS
+# How ProductOS fits together
 
-![ProductOS: layered markdown next to your code. Each layer carries its decision down the chain, into the verdict rule that ships the change or sends it back.](/img/hero-productos.png)
+An agent can give me a working calendar before I've figured out why people are ringing each other. That bothers me more than how long the build takes.
 
-ProductOS is a product operating system written in markdown and kept next to
-your code. Layered documents that carry each decision down the chain, so
-judgement stays in the loop while agents do the building. There is nothing to
-install: you adopt it by copying the shapes into your own repo.
+ProductOS is the method I use to keep the reason for the work in front of everyone doing it. We write down what we think will change, turn it into something we can test, then go back to the customer. The same Markdown files work for people and agents.
 
-This page is the front door. Read it end to end and you will understand what
-ProductOS is and why it exists, before you read a single how-to.
+## Follow the diagrams
 
----
+Start anywhere. Each view follows a decision at [Tempo](../examples/tempo/README.md), a fictional scheduling company. The coloured panels show what the team would do with the evidence.
 
-## The problem: building got cheap, judgement got scarce
+| Question | Explore | Keep the decision in |
+|---|---|---|
+| Whose problem comes first? | [Compare three accounts](./org-as-an-api.md) | [Job Links](../templates/job-links.md) |
+| What gets less time? | [Compare the two plans](../examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move.md) | [Decision record](../templates/decision-record.md) |
+| How much work is justified? | [Change the stakes](../product-playbook/decision-framework.md) | [Strategy](../templates/strategy.md) and the [proposal](../templates/rfc.md) |
+| Can two sites book the same person? | [Compare both builds](./agentic-delivery.md) | [Job Spec](../templates/job-spec.md) |
+| What can we actually measure? | [Follow a booking](../anchors/measurement-chain.md) | [Product Spec](../templates/product-spec.md) |
+| Does a single pilot count as a release? | [Change who has access](../product-playbook/gates.md) | [Release record](../product-playbook/templates/release-record.md) |
+| What can sales promise? | [Compare release phases](../product-playbook/release-phases.md) | [Copy kit](../templates/copy-kit.md) |
+| Do we invite more customers? | [Review the evidence](../product-playbook/templates/release-record.md) | [Tempo’s two-week decision](../examples/tempo/release-record.md) |
+| What do we do next? | [Go round the Product Loop](../product-playbook/product-loop.md) | [Customer model](../templates/product-spec.md#the-customer-model) |
 
-An agent can draft the spec, write the code, and run the tests before the
-kickoff is even booked. Capacity used to be the constraint. It isn't any more.
+## When the team disagrees
 
-The bottleneck moved to judgement. Does everyone touching the work, human or
-agent, have the context to make the right call? And does someone catch it when
-they don't? When building is nearly free, the scarce thing is deciding what is
-worth building and knowing when the work has drifted off the point.
+I’d give the designer who watched the call the floor before we looked at the dashboard. Both can be right. We can see more bookings start in the new calendar and still have no idea why someone picked up the phone.
 
-ProductOS exists to keep that judgement in the loop at agent speed, rather than
-losing it the moment the machine starts producing faster than a person can
-review.
+[See the decision from each seat at the table](../examples/tempo/README.md#what-id-ask-the-team). If you’re trying this in your own team, [decide who owns the call](../product-playbook/working-together.md) before you bring in an agent.
 
----
+## What I keep in the repo
 
-## What ProductOS is
+**The decisions people own.** The [vision](../anchors/product-vision.md) says who we serve. [Principles](../anchors/product-principles.md) tell the team what good work looks like. [Invariants](../anchors/invariants.md) rule out things the product must never allow. Our strategy can change without changing any of those.
 
-ProductOS is a set of layered markdown documents kept next to your code. Each
-layer carries its own decision down the chain: the strategy says which jobs are
-funded, the anchors say what the product is and won't cross, the Job Spec says
-what a single job must achieve, the RFC says how this change ships. Every layer
-inherits the context of the one above it, so the decision made at the top is
-still visible at the point where the code gets written.
+**The job we agree on.** The Product Spec names the outcomes and lists the jobs. Each Job Spec describes one job in the customer's words. If we throw the calendar away tomorrow, a scheduler still has a shift to fill.
 
-It is reference-only. There is no installer, no CLI, no service to run. You copy
-the shapes into your own repo and fill them in with your product's real vision,
-principles, and jobs. The method is the value, not any tooling around it.
+**The change we're making.** A request for comments (RFC) sets out a substantial proposal. Pull requests carry the implementation. An independent reviewer checks the work against the job. Before release, a person walks through the customer path.
 
----
+**What we learnt.** The [Product Playbook](../product-playbook/README.md) covers research, product management, design and marketing. Each discipline makes a prediction it can check. Write the miss down where the next decision will happen.
 
-## The shape
+## Start with one
 
-The documents form a hierarchy, each one narrower and closer to the code than
-the last:
-
-```
-STRATEGY.md            which jobs are funded now, which are deferred
-anchors/               the why, the built-well, the never-cross
-  product-vision.md
-  product-principles.md
-  invariants.md
-product-spec.md        names the outcomes, owns the job list
-jobs/<job>/job-spec.md durable, outcome-focused, UAT-verifiable
-rfcs/<change>.md       ship-coupled delivery, references a Job Spec
-```
-
-Strategy sits beside the anchors as a sibling: the anchors stay stable while
-strategy shifts with the market. Beneath them, the product spec names the
-outcomes and owns the job list. Each Job Spec is the durable contract for a
-single job, and each RFC is the ship-coupled delivery doc that points back up to
-its Job Spec. Read top to bottom, the chain answers: why, built how well, for
-which job, shipped as what.
-
----
-
-## The one rule
-
-Everything comes down to a single verdict rule. A change ships only when it:
-
-1. advances a named vision outcome (it's in scope at all);
-2. satisfies its Job Spec (it does the user's job), proven by its outcome UAT;
-3. passes every principle check, product and engineering standards both;
-4. crosses no invariant (the lines you won't cross by construction).
-
-Anything else is out of scope, however clever. Agents build fast inside these
-gates; humans own the gates. The rule scales to the stakes: a quick win ships on
-a Tech Lead's nod, a payments change runs every gate at full depth.
-
----
-
-## Two layers, one direction
-
-ProductOS is two layers, both live now.
-
-- **The delivery OS** -- the anchors, Job Specs, the verdict rule, design loops,
-  outcome UAT, and the agent-executable skills that carry the method end to end.
-- **The Product Playbook** -- the human craft layer for the whole product
-  function (product management, product design, product marketing,
-  research/analytics): the six-phase operating loop, discovery, the decision
-  framework, RICE, personas, and the judgement system: the build loop in
-  [Craft](../product-playbook/craft.md), with every craft's predictions
-  written and scored inside the working artefacts, and the shared
-  [customer model](../templates/product-spec.md#the-customer-model) each
-  craft contributes to.
-
-The dependency runs one way. The craft layer may reference the OS; the OS
-crosses back only over a handful of named bridges (path-tiering, evidence,
-measurement: see the layering note in [AGENTS.md](../AGENTS.md)). You can run
-the delivery OS on its own, and reach for the Playbook when you want the human
-craft that feeds it.
-
----
-
-## The Product Loop
-
-The craft layer runs on a single operating model: a six-phase loop that carries
-an idea from evidence to revenue and back. Learn (evidence, not assumptions),
-Decide (Signal, Standard, Speed), Shape (align scope before build), Build (build
-to the standard), Launch (measure what shipped), Sell (built isn't sold yet).
-Each phase feeds the next, and the loop closes back to the start: everything you
-ship generates the evidence the next cycle learns from.
-
-Read the [Product Loop](../product-playbook/product-loop.md) for the full model:
-what each phase believes, does, and produces, and how the loop closes back to
-learning.
-
----
-
-## Where to next
-
-Understanding first, then the paths onward.
-
-- **Ready to see it run?** Read the [Worked example](./worked-example.md): one
-  job carried from a half-formed request through a ratified Job Spec, a design
-  loop, and an outcome UAT, with the gate turning the work back once before it
-  lets it through.
-- **Ready to adopt?** Read the [Adopting guide](./adopting.md): read the method,
-  copy the shapes into your own repo, write your anchors and first Job Spec, and
-  wire up your agent, in roughly an afternoon.
+[Try it on a request](./try-it.md), [choose a template](./templates.md) or [bring it into your repo](./adopting.md).

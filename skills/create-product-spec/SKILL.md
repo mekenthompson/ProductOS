@@ -71,16 +71,19 @@ until every item is settled and confirmed.
   slogan; it goes to a parking list with the honest note that it is not yet
   an outcome, it is an aspiration. Ask for the **guardrail** too: what must
   this outcome not regress while chasing its Signal?
+- **Customer model.** Ask who was stuck last time and what they did.
+  Cover the workaround, forces, economics, buyer, observed behaviour and
+  remaining unknowns in the template. Date the model. Mark guesses and ask
+  what evidence would change each critical assumption.
 - **How it functions, at altitude.** Three to six sentences a new team
   member needs for scope: the moving parts and how they relate. If the user
   descends into architecture, lift it: runtime detail lives in docs/, not
   here.
-- **The job index.** Which jobs (existing Job Specs, or known jobs awaiting
-  specs) ladder to which outcome? Each carries its job metric: the
+- **The job index.** Which outcome does each existing Job Spec serve? Each carries its job metric: the
   quantified form of the leading indicator its Job Spec names, rolling up to
   the outcome's Signal. A job that cannot name a metric rolling into its
   outcome's Signal is a job you cannot tell is working; flag it rather than
-  inventing a number. Jobs without specs are listed as gaps for
+  inventing a number. Jobs without specs stay in a separate pending list for
   [create-job-spec](../create-job-spec/SKILL.md), not fabricated.
 - **Evidence and confidence.** What evidence backs the bet that these
   outcomes, moved, deliver the North Star? Link it and score Confidence
@@ -92,7 +95,7 @@ until every item is settled and confirmed.
 Fill [templates/product-spec.md](../../templates/product-spec.md): the
 one-liner, North Star (metric, definition, now → target, why this one),
 outcomes (each `[outcome-slug]` with description, Signal, optional
-guardrail), how it functions, the job index grouped by outcome, and
+guardrail), the customer model, how it functions, the job index grouped by outcome, and
 Evidence & confidence.
 
 Rules that hold while writing:
@@ -108,7 +111,7 @@ Rules that hold while writing:
 
 Hand the draft to [review-doc](../review-doc/SKILL.md) as a fresh process and
 give the user the verdict. The reviewer will check the ladder and the slugs;
-iterate to APPROVE before Job Specs start pointing at this document.
+iterate to APPROVE before Job Specs start pointing at this document. An empty active index is valid at setup. Review a new Job Spec and its index entry together.
 
 ## Output
 
@@ -116,7 +119,7 @@ iterate to APPROVE before Job Specs start pointing at this document.
    the path with the user).
 2. The outcome slugs listed: the stable names Job Specs will `serves:`.
 3. The parking list: proposed outcomes refused for want of a Signal, and
-   jobs indexed without specs, as an honest backlog.
+   pending jobs without specs, as an honest backlog.
 4. The review-doc verdict.
 
 ## The self-teaching check (dogfood this skill)

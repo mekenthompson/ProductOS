@@ -1,55 +1,36 @@
 ---
-title: "Using the skills in Claude"
+title: "Working with an agent"
 slug: skills
 description: "Where the skills live, how to install them in Claude Code (or any agent harness), how they trigger, and which skill to reach for at each point in the loop."
 sidebar:
   order: 0
 ---
 
-# Using the skills in Claude
+# Working with an agent
 
-The `skills/` directory is the executable layer of ProductOS: eight
-agent-executable skills that carry the method's documents from creation
-through review to guarded amendment. Each skill is a folder containing a
-`SKILL.md` in the [Anthropic Agent Skills](https://code.claude.com/docs/en/skills)
-format: plain markdown with `name` and `description` frontmatter, readable by
-a human and loadable by an agent. The pages in this section *are* those
-files, rendered.
+I use an agent to ask the next question, write the draft and check the work. I still want to know which parts of the answer came from a customer and which parts we guessed.
 
-## Install them
+## Keep the references together
 
-Skills are copy-and-fill, like the rest of ProductOS. Copy the skill folders
-from [`skills/`](https://github.com/mekenthompson/ProductOS/tree/main/skills)
-into wherever your agent discovers skills:
+Each of the eight folders contains a Markdown file called `SKILL.md`. Use **Copy Markdown** on a skill page or keep the [whole reference tree](../guides/adopting.md) together. To try one, point your agent directly at `product/method/skills/create-job-spec/SKILL.md` and ask it to interview you.
 
-- **Claude Code, per project:** `.claude/skills/` in your repo, so the whole
-  team and any agent working in the repo gets them. This is the recommended
-  home: the skills assume they sit next to your anchors, templates, and
-  specs, and Step 0 of every skill grounds itself in those documents.
-- **Claude Code, personal:** `~/.claude/skills/`, follows you across every
-  project on your machine.
-- **Other harnesses:** any agent that can read a directory of markdown can
-  use them; each `SKILL.md` is self-contained instructions. Point your
-  agent's operating contract (your `AGENTS.md`) at them, the way
-  [this repo's contract](/agents/) does.
+If you want automatic discovery, use your agent's supported skills directory. In Claude Code that can be `.claude/skills/`. Moving only the skill folders changes where their relative links point. From `.claude/skills/create-job-spec/SKILL.md`, for example, a template kept in the reference tree lives at `../../../product/method/templates/job-spec.md`. Copy any references inside the skill folder too.
 
-Adapt the internal links as you copy: the skills reference the templates and
-guides by relative path, so keep the folder shape or re-point the links at
-your own copies.
+Check the setup by asking the agent to show you the actual template, your product's anchors and the job index before it drafts anything.
 
 ## Invoke them
 
 You rarely need to name a skill. Each one declares the natural phrasings it
 triggers on, and Claude matches your ask against them:
 
-- *"Write a job spec for this"* → [create-job-spec](/skills/create-job-spec/)
-- *"Write this up as an RFC"* / *"spec this initiative"* → [create-rfc](/skills/create-rfc/)
-- *"Define our outcomes and North Star"* → [create-product-spec](/skills/create-product-spec/)
-- *"Draft the H2 strategy"* / *"which jobs get capacity?"* → [create-strategy](/skills/create-strategy/)
-- *"Review this spec before we ratify it"* → [review-doc](/skills/review-doc/)
-- *"Update the job spec, the outcome changed"* → [amend-durable-doc](/skills/amend-durable-doc/)
-- *"Here's a pile of feedback, what jobs is it about?"* → [feedback-to-jobs](/skills/feedback-to-jobs/)
-- *"This works but the user's job didn't get done"* → [uat-ux-debug](/skills/uat-ux-debug/)
+- *"Write a job spec for this"* → [create-job-spec](./create-job-spec/SKILL.md)
+- *"Write this up as an RFC"* / *"spec this initiative"* → [create-rfc](./create-rfc/SKILL.md)
+- *"Define our outcomes and North Star"* → [create-product-spec](./create-product-spec/SKILL.md)
+- *"Draft the H2 strategy"* / *"which jobs get capacity?"* → [create-strategy](./create-strategy/SKILL.md)
+- *"Review this spec before we ratify it"* → [review-doc](./review-doc/SKILL.md)
+- *"Update the job spec, the outcome changed"* → [amend-durable-doc](./amend-durable-doc/SKILL.md)
+- *"Here's a pile of feedback, what jobs is it about?"* → [feedback-to-jobs](./feedback-to-jobs/SKILL.md)
+- *"This works but the user's job didn't get done"* → [uat-ux-debug](./uat-ux-debug/SKILL.md)
 
 In Claude Code you can also invoke one explicitly by name
 (`/create-job-spec`, `/review-doc`, …).
@@ -61,10 +42,10 @@ Two behaviours to expect, by design:
   everything is agreed. A spec written from assumptions is worse than no
   spec, because the whole fleet anchors to it. Budget a conversation, not a
   one-shot prompt.
-- **The gates say no.** [review-doc](/skills/review-doc/) runs as
+- **Ask for a second opinion.** [review-doc](./review-doc/SKILL.md) runs as
   a *separate fresh process* (never the author) and returns APPROVE /
   REQUEST_CHANGES / BLOCK with file:line citations;
-  [amend-durable-doc](/skills/amend-durable-doc/) refuses silent
+  [amend-durable-doc](./amend-durable-doc/SKILL.md) refuses silent
   edits to ratified `job` / `outcome` / `stakes` lines and walks you through
   the decision record instead. That friction is the feature.
 
@@ -72,18 +53,17 @@ Two behaviours to expect, by design:
 
 | You are… | Reach for |
 |---|---|
-| Turning raw feedback into jobs | [feedback-to-jobs](/skills/feedback-to-jobs/) → drafts land unratified |
-| Pinning down a job before any build | [create-job-spec](/skills/create-job-spec/) |
-| Naming the North Star, outcomes, and job index | [create-product-spec](/skills/create-product-spec/) |
-| Deciding which jobs get funded this period | [create-strategy](/skills/create-strategy/) |
-| Starting a ship-coupled initiative (> 2 weeks) | [create-rfc](/skills/create-rfc/) |
-| Gating any document before it's treated as ratified | [review-doc](/skills/review-doc/) |
-| Changing a ratified spec or an active strategy | [amend-durable-doc](/skills/amend-durable-doc/) |
-| Debugging a shipped miss from the user outcome | [uat-ux-debug](/skills/uat-ux-debug/) |
+| Turning raw feedback into jobs | [feedback-to-jobs](./feedback-to-jobs/SKILL.md) → drafts land unratified |
+| Pinning down a job before any build | [create-job-spec](./create-job-spec/SKILL.md) |
+| Naming the North Star, outcomes, and job index | [create-product-spec](./create-product-spec/SKILL.md) |
+| Deciding which jobs get funded this period | [create-strategy](./create-strategy/SKILL.md) |
+| Starting a ship-coupled initiative (> 2 weeks) | [create-rfc](./create-rfc/SKILL.md) |
+| Gating any document before it's treated as ratified | [review-doc](./review-doc/SKILL.md) |
+| Changing a ratified spec or an active strategy | [amend-durable-doc](./amend-durable-doc/SKILL.md) |
+| Debugging a shipped miss from the user outcome | [uat-ux-debug](./uat-ux-debug/SKILL.md) |
 
 Every creation skill exits through
-[review-doc](/skills/review-doc/), and durable-document edits route
-through [amend-durable-doc](/skills/amend-durable-doc/), so the
-whole document lifecycle has no unguarded entrance. How that maps onto the
-method's gates is the [operating contract](/agents/)'s job; how to
-adopt the whole system is the [adopting guide](/guides/adopting/)'s.
+[review-doc](./review-doc/SKILL.md), and durable-document edits route
+through [amend-durable-doc](./amend-durable-doc/SKILL.md), but instructions alone do not enforce a merge block. Verify that your own review and merge controls are active. How that maps onto the
+method's gates is the [operating contract](../AGENTS.md)'s job; how to
+adopt the whole system is the [adopting guide](../guides/adopting.md)'s.

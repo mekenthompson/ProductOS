@@ -112,8 +112,9 @@ The hierarchy only works if the pointers hold:
   Spec; `serves:` on an RFC names a real Job Spec; `backs:` names a real
   invariant.
 - Named invariants exist in the invariants anchor, verbatim.
-- The job index and the Job Specs agree (every indexed job exists; every job
-  ladders to exactly one outcome).
+- Every active index entry links to a real Job Spec for exactly one outcome.
+  Review new entries alongside their specs. Pending jobs are separate and may
+  lack specs. An empty active index is valid before the first job.
 - A change to a Job Spec's `job` / `outcome` / `stakes` lines, or a material
   STRATEGY.md change, cites its decision record. Those lines are
   diff-protected by the operating contract; a silent rewrite is a **BLOCK**.

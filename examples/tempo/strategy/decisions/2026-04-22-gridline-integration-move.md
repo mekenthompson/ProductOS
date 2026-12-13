@@ -1,49 +1,41 @@
 ---
-title: "Decision: Gridline integration move"
-description: "Mid-period reprioritisation after a competitor shipped integration depth."
+title: "Where we put the next week of work"
+description: "Tempo moves ten percentage points of capacity to integrations. What gives, and what would change the decision?"
 sidebar:
   order: 9
 date: 2026-04-22
 commit: 7d1b84f3a09e2c56f71038b2e9d4c8aa503e614f
 ---
 
-# Decision Record: Gridline ships integration depth; reprioritise pillar 2
+# Where we put the next week of work
 
----
+This is a fictional decision at [Tempo](../../README.md). Compare it with the [January plan](../STRATEGY.md). The figures are shares of team capacity for the rest of the half.
 
 ## Context
 
-In late March 2026, Gridline announced a native integration with a major HR and payroll platform, the same one BrightSmile uses. Their integration is narrower than ours (scheduling-only, no leave-sync or contracted-hours surfacing), but it is real and it shipped faster than we expected.
+Gridline shipped an integration with the payroll system BrightSmile uses. BrightSmile asked what ours could do that theirs couldn’t. We’d just lost a deal to Gridline. The buyer mentioned price and the cost of switching. We’d be guessing if we said we lost on integrations.
 
-Two signals followed within three weeks. First, BrightSmile's account lead asked in a check-in call whether our integration "did anything that Gridline's didn't." Second, a pipeline deal we had been leading, a 300-person healthcare operator, selected Gridline, citing "good enough integrations and a better price." Win/loss noted "integrations were not the reason we lost; price and switching cost were." However, the deal was the first we had lost directly to Gridline.
-
-Separately, the cross-location visibility work shipped its first milestone at the end of March: unified availability view for up to four locations. FitClub's scheduler tested it and called it "exactly what we needed." FitClub's renewal is now tracking green.
-
-The integration differentiation hypothesis is under pressure. Gridline is not sitting still, and "we have deeper integrations" is only a defensible claim if we make that depth visible in the scheduling workflow. The initial strategy assumed we had more time to do this.
-
----
+FitClub had tried the first version of the calendar. It covered four of their five sites. They liked it, and we’d also seen problems keeping calendars in sync. CityCare told us in April that its third site had slipped to Q4.
 
 ## Decision
 
-We are accelerating pillar 2 (integration-enriched scheduling) by re-allocating 10% of capacity from pillar 3 (account expansion support) for the remainder of H1. The `see-approved-leave-in-availability` job is moved from "next on the list" to active funding alongside `schedule-within-contracted-hours`. The `add-a-new-location-without-starting-over` job remains funded but at reduced intensity: CityCare's expansion timeline has slipped (they confirmed in their April QBR that the third location is now a Q4 2026 target, not Q3).
+Show approved leave while someone is filling a shift. We’ll bring that work forward to May alongside the work on contracted hours. Put less time into extending the calendar and setting up new sites. Protect time to fix sync problems.
 
-The updated investment allocation for the remainder of H1:
-
-| Pillar | Capacity (revised) |
-|---|---|
-| Cross-location visibility | 40% (core milestone shipped; focus narrows to polish and edge cases) |
-| Integration-enriched scheduling | 35% (accelerated) |
-| Account expansion support | 10% (reduced; CityCare timeline slipped) |
-| Debt / resilience | 15% (increased; calendar sync issues surfaced in FitClub's testing) |
-
-The BrightSmile "does our integration do anything theirs doesn't" question needs a direct answer, not a roadmap. We are shipping the leave-sync surfacing in May as the answer.
-
----
+| Share of capacity | January | 22 April | Change |
+|---|---|---|---|
+| Cross-site visibility | 50% | 40% | −10 points |
+| Integrations | 25% | 35% | +10 points |
+| Setting up sites | 15% | 10% | −5 points |
+| Reliability | 10% | 15% | +5 points |
 
 ## Consequences
 
-**Commits us to:** shipping integration depth that is visibly differentiated from Gridline's offering before BrightSmile's renewal conversation in Q3. That is now the delivery constraint for pillar 2.
+**Commits us to** showing BrightSmile how approved leave affects a real booking before its Q3 renewal conversation. The contract renews on 15 November.
 
-**Gives up:** the account expansion support work running at its original intensity. CityCare's slip gives us cover on the timeline, but if another account hits a location-addition friction point in Q2 we have less capacity to respond quickly.
+**Gives up** some capacity to help operators open new sites. We’re still funding that work. A customer adding sites sooner than expected will feel the difference.
 
-**Blind spots:** we are now racing Gridline on a front we thought we owned. The assumption that integration depth was a slow-building moat has been revised: they are building faster than the January assessment suggested. We are watching for their next integration announcement; a second major HR platform would require another allocation review. We are also not yet certain that BrightSmile's "does it do anything different" question is about features or about confidence: it may be a pricing negotiation signal we are misreading as a product question.
+**Blind spots** include the possibility that BrightSmile wants a better price. Ask which booking they couldn’t make last week. If leave data wouldn’t have changed the decision, revisit the investment. A second payroll platform from Gridline would also trigger a review.
+
+The next day’s [pilot review](../../release-record.md) is a separate decision. Funding work on integrations gives us no permission to widen the calendar pilot.
+
+[Record a change to your own strategy](../../../../templates/decision-record.md).

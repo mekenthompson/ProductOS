@@ -9,9 +9,9 @@ sidebar:
 # Strategy: Tempo
 
 **Period:** H1 2026
-**Status:** active
+**Status:** January baseline. See the [22 April decision](./decisions/2026-04-22-gridline-integration-move.md) for the revised allocation and CityCare timeline.
 
-> This is a STRATEGY.md file. It holds the current strategic view for Tempo, the team-scheduling product whose customers include FitClub, BrightSmile, and CityCare. Its git history is the record of *what* changed; the `decisions/` folder holds the *why*. Read them together.
+> This is a STRATEGY.md file. It shows the opening bet for Tempo, the scheduling product used by FitClub and BrightSmile. Its git history is the record of *what* changed; the `decisions/` folder holds the *why*. Read them together.
 >
 > Tags: **[evidenced]** = data you can point to · **[hypothesis]** = reasoned belief, not yet confirmed · **[to-validate]** = open question
 
@@ -21,7 +21,7 @@ sidebar:
 
 **Multi-location operators are outgrowing their current scheduling tools at the point they pass three locations.** [evidenced]
 
-FitClub (5 locations), BrightSmile (4 locations), and CityCare (3 locations and growing) all raised this directly in renewal conversations. The common failure mode: at two locations, a single calendar view was adequate. At three or more, the coordination overhead of seeing who is free across the whole team becomes the scheduler's primary daily friction. Support ticket volume for "can't see across locations" has grown 40% in the last two quarters.
+FitClub (five locations) and BrightSmile (four) raised this at renewal. CityCare raised the same concern in a sales call about opening its third site. The common failure mode: at two locations, a single calendar view was adequate. At three or more, the coordination overhead of seeing who is free across the whole team becomes the scheduler's primary daily friction. Support ticket volume for "can't see across locations" has grown 40% in the last two quarters.
 
 **Schedulers don't want a better calendar. They want to stop making phone calls.** [evidenced]
 
@@ -41,7 +41,7 @@ We have deeper integrations than Gridline: payroll, HR, and practice management 
 
 **CityCare is on a growth trajectory that will make them a significant account within 12 months.** [to-validate]
 
-CityCare is currently $35K ARR and in early expansion talks as they open a third location. Their CEO mentioned a fourth location as an 18-month goal. If that trajectory holds, they become a $60–80K account. We have not validated the expansion timeline or whether the trajectory is funded.
+CityCare is a prospect worth a potential $35K a year. They are planning a third location. Their CEO mentioned a fourth location as an 18-month goal. If that trajectory holds, they could become a $60–80K account. We have not validated the expansion timeline or whether the trajectory is funded.
 
 ---
 
@@ -96,9 +96,9 @@ An initiative is funded only if it:
 
 ### Pillar 3: Account expansion support
 
-**Thesis:** CityCare and accounts like them are at the inflection point: growing into multi-location scheduling complexity, willing to expand, but at risk of churn if onboarding the new location is painful. Smooth location-addition is the job that keeps expansion revenue.
+**Thesis:** Teams like CityCare are taking on more sites. A difficult setup could cost us the sale or put an existing customer at risk. Smooth location-addition is the job that keeps expansion revenue.
 
-**Outcome / measure:** A customer adding a new location can have it fully operational in the scheduling product within one working day. Measured by: CityCare expansion health; time-to-operational for new locations across all expansion accounts.
+**Outcome / measure:** A customer adding a new location can have it fully operational in the scheduling product within one working day. Measured by: CityCare sales progress; time-to-operational for new locations across all expansion accounts.
 
 **Job Specs funded:**
 - `add-a-new-location-without-starting-over`: location addition flow that carries over existing configuration and staff
@@ -128,9 +128,9 @@ An initiative is funded only if it:
 - How to get it: add integration-specific questions to win/loss calls for the next two quarters; instrument adoption of the enriched view post-launch
 
 **CityCare expansion timeline** [to-validate]
-- What would confirm it: CityCare signs an expansion order for a third location by Q3 2026; the CEO re-confirms the fourth-location plan in a call
+- What would confirm it: CityCare signs a first order for a third location by Q3 2026; the CEO re-confirms the fourth-location plan in a call
 - What would falsify it: CityCare delays expansion beyond 12 months, or the funding context changes materially
-- How to get it: quarterly check-in call with CityCare account lead; ask directly about timeline and funding in the next QBR
+- How to get it: ask about timeline and funding on the next sales call
 
 ---
 
@@ -140,7 +140,7 @@ The allocation bets on the segment where we have the strongest relationships and
 
 The 50% allocation to cross-location visibility is large because it has to be. The job is the one Gridline is directly targeting, and the customer interviews are unambiguous about its priority. A smaller allocation risks shipping a half-measure that satisfies neither the customers nor the competitive moment.
 
-The account expansion pillar is the compounding bet. CityCare is the archetype of a customer who will grow into significant ARR if onboarding is not the reason they stall. The investment is modest (15%) because the job is scoped (location addition, not a full re-architecture) and the return is concentrated in accounts already in motion.
+The account expansion pillar is the compounding bet. CityCare is the example of a prospect who will grow into significant ARR if onboarding is not the reason they stall. The investment is modest (15%) because the job is scoped (location addition, not a full re-architecture) and the return is concentrated in accounts already in motion.
 
 > [!CAUTION]
 >

@@ -134,6 +134,8 @@ Fill the template. Keep it to **one screen**; the frontmatter carries ~80%.
   `serves:` frontmatter), if one exists. Implementation never goes in the
   Job Spec body.
 
+Include the proposed Product Spec index entry in the same review. Name its outcome and metric. Move a pending job into the active index only with a confirmed Job Spec.
+
 ## Step 3: Self-check before handing it over
 
 - **Outcome-oriented?** Re-read every line. If any names a flag, a file, a

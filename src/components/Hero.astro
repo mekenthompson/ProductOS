@@ -1,0 +1,143 @@
+---
+import Default from '@astrojs/starlight/components/Hero.astro';
+import Decision from './Decision.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+{
+  Astro.locals.starlightRoute.entry.id === '404' ? (
+    <Default />
+  ) : (
+    <div class="pos-hero">
+      <div>
+        <span class="pos-label">Ken Thompson &nbsp;/&nbsp; ProductOS</span>
+        <h1 id="_top" data-page-title>
+          What will your customer <span>do differently?</span>
+        </h1>
+        <p>
+          That’s the first thing I want to know when someone asks me to build something. It’s also the
+          question I come back to once we’ve shipped it.
+        </p>
+        <p>
+          ProductOS is how I run product with AI agents. I write down what I expect to change. We give the
+          agent a job it can test. Then we check what customers actually did.
+        </p>
+        <div class="pos-tools">
+          <a class="pos-primary" href="#try-it">
+            Try it on one request <span aria-hidden="true">↓</span>
+          </a>
+          <a href={base + 'guides/what-is-productos/'}>See how it works</a>
+          <a href={base + 'guides/templates/'}>Templates</a>
+        </div>
+      </div>
+      <div class="deck">
+        <Decision name="pilot" />{' '}
+        <p class="note">
+          <a href={base + 'examples/tempo/#what-id-ask-the-team'}>What I’d ask the team →</a>
+        </p>
+      </div>
+    </div>
+  )
+}
+<style>
+  :global(html[data-has-hero]) {
+    --sl-content-width: 76rem;
+  }
+  :global(html[data-has-hero] main) {
+    background:
+      radial-gradient(
+        ellipse 48% 29rem at 78% 24rem,
+        color-mix(in srgb, var(--blue) 14%, transparent),
+        transparent
+      ),
+      linear-gradient(160deg, var(--paper), var(--bg));
+    color: var(--ink);
+  }
+  .pos-hero {
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: 6%;
+    align-items: center;
+    padding: clamp(2rem, 4vw, 4rem) 0;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 5.2vw, 4.58rem);
+    margin: 1.25rem 0;
+    line-height: 1.04;
+    letter-spacing: -0.052em;
+    font-weight: 900;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  h1 span {
+    display: block;
+    color: var(--accent);
+  }
+  p {
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    color: var(--mut);
+    margin-top: 1rem;
+    max-width: 47ch;
+    text-wrap: pretty;
+  }
+  .note a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+  }
+  .note {
+    text-align: center;
+    font-size: 1rem;
+  }
+  .pos-tools {
+    margin: 1.75rem 0 1rem;
+    gap: 1rem;
+  }
+  .deck {
+    isolation: isolate;
+    position: relative;
+    margin-top: 2.6rem;
+    min-width: 0;
+  }
+  .deck:before,
+  .deck:after {
+    content: '';
+    position: absolute;
+    inset: -18px 14px 115px;
+    z-index: -1;
+    border-radius: 18px;
+    border: 1px solid #95b5fe;
+    background: linear-gradient(115deg, #dce8ff, #87b1ff);
+    box-shadow: var(--lift);
+    transform: rotate(-3deg);
+  }
+  .deck:before {
+    inset: -34px 28px 100px 26px;
+    transform: rotate(3deg);
+    background: linear-gradient(160deg, #4088ff, #0b2b6b);
+    border-color: #5a98ff;
+    z-index: -2;
+  }
+  @media (max-width: 31rem) {
+    .pos-tools {
+      gap: 0.9rem 1.5rem;
+    }
+    .pos-primary {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+  @media (max-width: 57rem) {
+    .pos-hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      max-width: 42rem;
+      margin: auto;
+      padding: 1.2rem 0;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 10vw, 3.6rem);
+      max-width: 15ch;
+    }
+  }
+</style>

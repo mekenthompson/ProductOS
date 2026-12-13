@@ -5,17 +5,7 @@ description: The per-job join artefact that ties a Job Spec to contributing acco
 
 # Job Links: [the job, in plain words]
 
-> A **per-job join artefact** for B2B SaaS. It ties one [Job Spec](./job-spec.md) to the accounts that have the job, the revenue riding on them, and where that revenue sits in the calendar. The Job Spec stays durable; this file is allowed to churn. Re-run it and it answers with current data.
-
-> [!TIP]
->
-> The Job Spec is the durable outcome contract: `job` / `outcome` / `stakes` that outlive any implementation. The moment you write account names, ARR, and renewal dates next to a job, you've coupled a stable thing to a moving one. So the moving half lives here, pointing up to the job via `serves:`. The Job Spec never gets polluted with numbers that are stale by next quarter.
-
-> [!NOTE]
->
-> Decide from the frontmatter key alone: `job:` means a durable [Job Spec](./job-spec.md), keep it stable. `serves:` means this file: a churny join artefact that points up to a Job Spec and carries the evidence that drifts.
-
----
+Which accounts have this problem? What’s at stake, and when? Keep the changing figures here. Link back to the [Job Spec](./job-spec.md) and date every snapshot. Store sensitive records only where the intended team can access them.
 
 ## The join, in one line
 
@@ -57,6 +47,15 @@ contributing_accounts:                    # who has this job, and what's riding 
     roadmap_priority: P1
     sentiment: neutral
 
+  - account: CityCare
+    arr: 0
+    potential_arr: 35000                  # unsigned, keep separate from ARR
+    opportunity_type: New
+    renewal_date: null
+    stage: Discovery
+    demand_size: 6
+    roadmap_priority: P2
+
 source_systems: [feedback, support, slack, crm, finance]   # provenance
 captured: 2026-03-11                       # when this snapshot was pulled. it ages.
 ---
@@ -74,7 +73,7 @@ captured: 2026-03-11                       # when this snapshot was pulled. it a
 |---|---|---|---|---|---|---|
 | FitClub | $120K | Renewal | 2026-09-30 | Negotiation | 24 | P1 |
 | BrightSmile | $60K | Expansion | 2026-11-15 | Meeting Set | 11 | P1 |
-| CityCare | $35K | New | n/a | Discovery | 6 | P2 |
+| CityCare | $0 | New ($35K potential) | n/a | Discovery | 6 | P2 |
 
 > **Demand** is the count of feedback tickets clustered under this job: the size of the ask. **Priority** is where the job sits on the roadmap. The two together are the argument: a big, well-evidenced problem with money and a date attached.
 
@@ -84,7 +83,7 @@ captured: 2026-03-11                       # when this snapshot was pulled. it a
 
 > One to three short paragraphs reading the table back as a decision. Size of demand, names behind it, money riding on it, the dates that money is tied to.
 
-Three accounts carry this job, with a combined value in the low hundreds of thousands. One is in active renewal inside the quarter, one is an open expansion, one is new pipeline. The same problem shows up in support as a steady drip, which is sentiment the feedback count alone doesn't capture. That is what you sequence against: not the loudest request, the best-evidenced one with the stakes attached.
+FitClub and BrightSmile bring in $180K a year between them. Check the next roster with FitClub before the September renewal. Ask BrightSmile what’s holding up expansion. Count CityCare’s $35K separately until it signs.
 
 ---
 

@@ -1,208 +1,70 @@
 ---
 title: Product Spec Template
-description: The product-level layer between the anchors and the job specs. Names the product, its North Star, the outcomes it delivers, and the jobs it serves. Job Specs serve the outcomes named here.
-status: active; the product-level layer; owns the job index
+description: Explain who the product serves, what changes for them, how to measure it and which jobs make it happen.
+status: draft
 anchors: [product-vision.md, product-principles.md, invariants.md]
 ---
 
-# [Product Name] product spec
+# [Product name] product spec
 
-> The product-level layer between the anchors (vision / principles /
-> invariants) and the individual Job Specs. It says what the product is,
-> the **North Star** it is judged on, the **outcomes** it delivers, how it
-> **functions** at a high level, and it **owns the list of jobs** the product
-> serves. Job Specs `serves:` one of the outcome slugs named here.
->
-> One rung, two forms: the Job Spec names the outcome's *leading indicator* in
-> words; the job index below carries its quantified form, the *job metric*;
-> that rolls up into the outcome *Signal*; the Signals drive the *North Star*.
-> Ladder: **leading indicator (named) → job metric (quantified) → outcome
-> Signal → North Star.** The [Measurement Chain](../anchors/measurement-chain.md)
-> is the anchor that owns that full leading-indicator to North-Star map. A job
-> that can't name a metric rolling into its outcome's Signal is a job you can't
-> tell is working.
+Use one Product Spec for the whole product. It owns the job index. If a change serves none of the outcomes below, go back to the decision about scope.
 
 ## The product, in one line
 
-[One sentence: what the product is, who it's for, and what it enables them to do.]
+[Who uses this? What does it let them do?]
 
 ## North Star
 
-> The single measurable metric the whole product is judged on. If it moves,
-> the product is winning; if it stalls, nothing else matters. Derive it from
-> the vision: the North Star is the vision made countable, not a number
-> bolted on afterwards. It should decompose into the outcome Signals below:
-> they are its drivers. Where an industry-standard metric fits (DORA, SPACE,
-> retention, activation, NPS), anchor to it so the number reads as credible
-> rather than invented. One rung above it sits the **Commercial Frame**
-> ([Measurement Chain](../anchors/measurement-chain.md)): the North Star must
-> be able to explain movement in revenue quality (NRR, GRR, logo retention).
-> If it can rise while gross retention falls, it is misnamed.
+Which single measure would tell us the [vision](../anchors/product-vision.md) is coming true?
 
-- **Metric:** [one crisply named number]
-- **Definition:** [what is counted, over what window, for whom (tight enough
-  that two people compute the same figure)]
-- **Now → Target:** [baseline] → [target] by [date]
-- **Why this one:** [the line from the vision to this number]
+- **Metric** · [Name.]
+- **Definition** · [Who counts, what counts, what’s excluded and over what period?]
+- **Now → target** · [Baseline] → [target] by [date].
+- **Why this one** · [How does this reflect customer progress? Can we explain the relationship with retention and revenue?]
 
 ## Outcomes
 
-Every job the product serves ladders up to exactly one of these. A change
-that advances none of them is out of scope. Each outcome carries one
-**Signal**: a measurable driver of the North Star. These outcomes also feed
-the messaging pillars: see [Positioning and Messaging](../guides/positioning-and-messaging.md).
+Repeat this block for each outcome, up to four. If you can’t name a measurable Signal yet, keep the idea separate until you can.
 
-> [!CAUTION]
->
-> Keep outcomes to four or fewer: more than four means the product hasn't
-> made hard choices yet. Each outcome must carry a Signal; an outcome without
-> a measurable signal is a slogan.
+### [outcome-slug]
 
-### `[outcome-slug]` -- [short outcome name]
+[What can the customer now do? Why does it matter? Use a stable slug for the Job Spec’s `serves` field.]
 
-[2–4 sentences: what this outcome is, who it matters to, and why it's worth
-pursuing. Write from the user's perspective: what does their world look like
-when this outcome is realised?]
-
-**Signal:** [a hard number with a direction and a target, the measurable
-driver this outcome contributes to the North Star: "[metric], [now] →
-[target] by [date]." Name it precisely enough that an engineer could
-instrument it. A CI-enforced invariant ("zero X, enforced in CI") is a valid
-Signal where the bar is binary.]
-**Guardrail:** [optional; the counter-metric this outcome must not regress
-while it chases its Signal.]
-
-### `[outcome-slug]` -- [short outcome name]
-
-[Description.]
-
-**Signal:** [measurable driver, now → target.]
-
-### `[outcome-slug]` -- [short outcome name]
-
-[Description.]
-
-**Signal:** [measurable driver, now → target.]
-
-### `[outcome-slug]` -- [short outcome name]
-
-[Description.]
-
-**Signal:** [measurable driver, now → target.]
+- **Signal** · [Measure, baseline → target and date, or a binary rule with evidence of enforcement. How does it move the North Star?]
+- **Guardrail** · [What must stay true while this improves?]
 
 ## The customer model
 
-> The product's working model of who hires its jobs and why: dated, explicitly
-> provisional, revised on evidence. This is a hypothesis, not a finding; it
-> exists to be attacked and revised. It is multi-author by craft where the team
-> has the coverage: PM owns jobs, forces, and economics; design owns behaviour
-> and the acceptance edge; PMM owns language and the buying committee; research
-> grades the evidence across all of it. A claim without evidence is labelled
-> `[GUESS]`; a load-bearing claim on a single source is flagged. RFC
-> load-bearing assumptions trace back to this section.
+**Last revised** · [Date, what changed and the evidence that changed our minds.] **Confidence** · [1–4 and why.]
 
-**Last revised:** YYYY-MM-DD -- [one line: what changed, and what evidence forced it]
-**Confidence:** [1-4, RICE scale] -- how much evidence sits under this version
+Product, design, marketing and research each contribute. Research grades the evidence. Mark guesses with `[GUESS]` and flag critical claims that rely on a single source.
 
-**Who hires the job, in what situation.** Motivation not title, accountability
-named, trigger stated (see the [JTBD Guide](../guides/jtbd-guide.md)):
-
-> **When** [situation/trigger], **[persona: role + what they're judged on]**
-> **wants to** [progress they're making], **so they can** [outcome they care
-> about]. *Relationship to the money:* [chooses it / is handed it / signs the cheque].
-
-**The forces.** Evidence beside each; a force without evidence is a `[GUESS]`.
-
-| Force | Type | Evidence |
-|---|---|---|
-| | Push (pain with status quo) | |
-| | Pull (attraction of new) | |
-| | Anxiety (fear of switching) | |
-| | Habit (inertia of current way) | |
-
-**The workaround.** How the job is done today, what created it, and what
-perpetuates it (switching cost, incentive, org structure, trust); the
-perpetuating factors predict adoption resistance better than any feature gap.
-
-**Behaviour and the acceptance edge.** What they actually do (observed, not
-reported), where they stall, and how much novelty this persona tolerates and
-where (e.g. "tolerates new workflow patterns; zero tolerance for change in the
-numbers they report upward").
-
-**Language and the buying committee.** Their words for the problem and the
-value (verbatim); who champions, evaluates, signs, and vetoes; the top
-objections and what actually answers each.
-
-**Their economics.** How they make money, main costs and margin pressure, the
-number their operator is judged on, what a bad month looks like, and where
-this product touches all of that. Sketchable from memory or you don't know
-the customer yet.
-
-**What must be true for us to win.** The load-bearing assumptions, 3-5
-maximum; each with its evidence and what would show it's wrong. RFC Bets &
-Risks in this product trace here.
-
-1. [Assumption] -- *evidence for:* ... · *what would show it's wrong:* ...
-2. ...
-
-**Known unknowns.** What this model can't yet say, and how each gets closed
-(interview / data pull / debrief), by when.
+- **Who hires the job** · [When does it happen? Who does the work? Who pays?]
+- **Forces** · [What pushes them away from the old way, attracts them, worries them or keeps them in the habit? Give evidence for each.]
+- **Workaround** · [What do they do now? Why is it hard to give up?]
+- **Behaviour** · [What have we watched them do? Where do they stall? What won’t they tolerate?]
+- **Language and buying** · [Their words. Who champions, evaluates, signs or vetoes? What objections have we heard?]
+- **Economics** · [How do they make money? What costs them most? What does a bad month look like?]
+- **What must be true** · [Three to five critical assumptions. For each, link the evidence and say what would change our minds.]
+- **Known unknowns** · [How will we find out? Who will do it and by when?]
 
 ## How it functions, at a high level
 
-[3–6 sentences describing how the product works at the level a new team
-member needs to understand scope, not a feature list, not architecture.
-What are the main moving parts and how do they relate? Runtime and
-implementation detail lives in docs/; this section stays at outcome altitude.]
+[Use three to six sentences. Explain how the parts work together so a new team member understands the scope.]
 
 ## The job index
 
-The jobs this product serves, grouped by the outcome they ladder up to.
-Each links its job spec and names the metric it moves: the job metric, the
-quantified form of the **leading indicator named in that Job Spec**, which
-rolls up to its outcome's Signal.
+Group active jobs by outcome. Link each [Job Spec](./job-spec.md) once. Its leading indicator becomes a number here.
 
-### [outcome-slug]
+- **Outcome** · [Stable slug from above.]
+- **Active job** · [Link to the agreed Job Spec.] **Metric** · [How do we count the behaviour? Which Signal does it move?]
 
-- [`[job-slug].md`]([path/to/job-slug.md]) -- [the metric this job moves]
-- [`[job-slug].md`]([path/to/job-slug.md]) -- [the metric this job moves]
-
-### [outcome-slug]
-
-- [`[job-slug].md`]([path/to/job-slug.md]) -- [the metric this job moves]
-- [`[job-slug].md`]([path/to/job-slug.md]) -- [the metric this job moves]
-
-### [outcome-slug]
-
-- [`[job-slug].md`]([path/to/job-slug.md]) -- [the metric this job moves]
-
-### [outcome-slug]
-
-- [`[job-slug].md`]([path/to/job-slug.md]) -- [the metric this job moves]
-
----
+**Pending jobs** · [List ideas without specs separately. Leave the active index empty until the first job is confirmed.]
 
 ## Evidence & confidence
 
-> *Optional. Scale to the stakes.* The evidence behind the outcomes and their
-> Signals, and how much you trust it. This is the product-level bet: that these
-> outcomes, once moved, deliver the North Star. Thin evidence is not a blocker,
-> it just means low confidence, carried honestly into RICE. Link out, don't
-> restate: see [Discovery](../product-playbook/discovery.md), and the
-> [Research](../product-playbook/templates/research.md) and [Customer Call](../product-playbook/templates/customer-call.md)
-> templates.
-
-- **Evidence:** <source -- what it shows>; <source -- what it shows>. Strongest
-  first.
-- **Confidence:** <1-4> on the [RICE Confidence scale](../product-playbook/rice.md).
-  More evidence raises it.
-
----
+[Link evidence for the connection between outcomes and the North Star. How confident are we on the 1–4 scale? What would change that assessment?]
 
 ## Related
 
-- [Product Vision](../anchors/product-vision.md) -- the anchor this spec elaborates
-- [Product Principles](../anchors/product-principles.md) -- the standards each job is built to
-- [Invariants](../anchors/invariants.md) -- the by-construction lines no job may cross
-- [Job Spec Template](./job-spec.md) -- the durable per-job outcome contract whose `serves:` points back at an outcome here
-- [Discovery](../product-playbook/discovery.md) -- the craft of grounding a job in evidence before it earns a place in the index
+[Principles](../anchors/product-principles.md) · [Invariants](../anchors/invariants.md) · [Measurement chain](../anchors/measurement-chain.md) · [Discovery](../product-playbook/discovery.md)

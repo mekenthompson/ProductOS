@@ -111,12 +111,13 @@ framing behind this.
 - **Behavioural signal** -- the scheduler completes a cross-location booking from
   the unified view without leaving it to confirm availability. Observable in
   product analytics as a booking that originates in the view with no intervening
-  "left to reconcile" event.
+  "left to reconcile" event. Treat that as a proxy. Confirm phone use by observation before counting a booking as reconciliation-free.
 - **Felt experience** -- when asked, the scheduler describes the view as one they
   trust enough to stop making confirmation calls.
 - **Headline-metric movement** -- moves the reconciliation-free cross-location
   booking rate toward 80%, and the `cross-location-visibility` Signal (bookings
   originating in the unified view) from 30% toward 75%.
+- **Commercial mechanism** · By 90 days after general availability, fewer renewal conversations with multi-site operators should cite missing availability as a reason to leave. Compare the share with the preceding 90 days and record attribution in the review.
 - **Leading indicators (≤ 2 weeks post-launch)** -- share of cross-location
   bookings starting in the view is rising; "can't see across locations" support
   contacts are falling at multi-location accounts.
@@ -215,12 +216,11 @@ framing behind this.
 
 ## Bets & Risks
 
-**We're betting that:**
-1. A trusted in-product view beats the control of gathering availability by phone.
-   If wrong, this RFC is wrong.
-2. We can keep the view current enough that schedulers stop making confirmation
-   calls.
-3. Integration depth will let us differentiate this view from Gridline's over time.
+**[LB]** Schedulers call to find out who's free. If they keep ringing to negotiate cover after using an accurate view, visibility only solves part of the job. Check the [customer model](./product-spec.md#the-customer-model) against observed shifts within 90 days.
+
+**[LB]** We can keep the view current. One confirmed stale booking during the pilot disproves that claim. Stop and investigate immediately.
+
+**[S]** Showing leave and contracted hours could help us compete with Gridline. Check that in renewal conversations.
 
 **Top risks:**
 
@@ -238,11 +238,13 @@ Release shape: staged rollout on real data, because the risk is trust and the on
 honest test is whether schedulers stop phoning. See
 [Writing an RFC](../../guides/writing-an-rfc.md#rollout) for the shapes.
 
-| Phase | Audience | State | Exit criteria | Rollback |
-|---|---|---|---|---|
-| Private preview | FitClub + BrightSmile | ON for opted-in | Zero stale-slot bookings observed; schedulers report they stopped confirming by phone | Flag OFF, no data left behind |
-| Public preview | Opted-in multi-location accounts | ON for self-selected | View-origin booking share rising; no critical conflicts | Flag OFF, notify opted-in |
-| GA | All multi-location accounts | ON by default | Held 30 days; reconciliation-free rate moving | Flag OFF, post-mortem |
+| Phase | Audience | State | Commitments | Exit criteria | Rollback |
+|---|---|---|---|---|---|
+| Private preview | Five named accounts including FitClub and BrightSmile | ON for opted-in | Preview label, no price shown or service guarantee | Zero stale-slot bookings observed; schedulers report they stopped confirming by phone | Flag OFF, no data left behind |
+| Public preview | Opted-in multi-location accounts | ON for self-selected | Preview label, indicative price, no service guarantee | View-origin booking share rising; no critical conflicts | Flag OFF, notify opted-in |
+| GA | All multi-location accounts | ON by default | Standard service agreement, price confirmed, label removed | Held 30 days; reconciliation-free rate moving | Incident process only, then review |
+
+See the [two-week decision](./release-record.md) for the fictional result.
 
 **Instrumentation required before private preview:**
 - [ ] Event: `booking_originated_in_unified_view` -- measures the view-origin share

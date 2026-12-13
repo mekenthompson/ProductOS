@@ -7,7 +7,7 @@ icon: "📋"
 
 # Post-Launch Review: [Feature/Project Name]
 
-**RFC:** [PRJ-XXX Project Name](<paste RFC link>)
+**RFC:** [Project name and link to the RFC]
 **Shipped:** [Date]
 **Review type:** 2-week / 30-day / 90-day
 **Reviewer:** [Reviewer name]

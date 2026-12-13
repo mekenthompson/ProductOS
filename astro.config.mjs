@@ -9,9 +9,7 @@ import { repository, site, base, baseNoSlash } from './src/site-config.mjs';
 // Prefix the active base onto every redirect destination (sources get the
 // base from Astro itself).
 function withBase(redirects) {
-  return Object.fromEntries(
-    Object.entries(redirects).map(([from, to]) => [from, baseNoSlash + to])
-  );
+  return Object.fromEntries(Object.entries(redirects).map(([from, to]) => [from, baseNoSlash + to]));
 }
 
 export default defineConfig({
@@ -57,14 +55,16 @@ export default defineConfig({
     '/examples/tempo-job-spec/': '/examples/tempo/job-spec/',
     '/examples/tempo-job-links/': '/examples/tempo/job-links/',
     '/examples/tempo-rfc/': '/examples/tempo/rfc/',
-    '/examples/tempo-decision-2026-01/': '/examples/tempo/strategy/decisions/2026-01-15-initial-h1-strategy/',
-    '/examples/tempo-decision-2026-04/': '/examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move/',
+    '/examples/tempo-decision-2026-01/':
+      '/examples/tempo/strategy/decisions/2026-01-15-initial-h1-strategy/',
+    '/examples/tempo-decision-2026-04/':
+      '/examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move/',
   }),
   integrations: [
     sitemap(),
     starlight({
       title: 'ProductOS',
-      description: 'ProductOS, a product operating system: anchors, Job Specs, guides, templates, and agent-executable skills.',
+      description: 'ProductOS by Ken Thompson. Give your team and its agents a job they can test.',
       plugins: [
         starlightLinksValidator({
           errorOnRelativeLinks: false,
@@ -78,68 +78,95 @@ export default defineConfig({
         replacesTitle: true,
       },
       favicon: '/favicon.svg',
-      social: [
-        { icon: 'github', label: 'ProductOS on GitHub', href: `https://github.com/${repository}` },
-      ],
+      social: [{ icon: 'github', label: 'ProductOS on GitHub', href: `https://github.com/${repository}` }],
       lastUpdated: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ['./src/styles/custom.css'],
       components: {
         Head: './src/components/Head.astro',
+        Hero: './src/components/Hero.astro',
+        MarkdownContent: './src/components/MarkdownContent.astro',
       },
       sidebar: [
         {
           label: 'Start here',
           items: [
-            { label: 'What is ProductOS', link: '/guides/what-is-productos/' },
-            { label: 'The method: Agentic Delivery', link: '/guides/agentic-delivery/' },
-            { label: 'Worked example', link: '/guides/worked-example/' },
+            { label: 'Try one request', link: '/guides/try-it/' },
+            { label: 'How ProductOS fits together', link: '/guides/what-is-productos/' },
+            { label: 'Choose a template', link: '/guides/templates/' },
+            { label: 'Adopt ProductOS', link: '/guides/adopting/' },
+            { label: 'Follow one job at Tempo', link: '/examples/tempo/' },
           ],
         },
         {
-          label: 'Go deeper',
+          label: 'Decide what to build',
+          collapsed: true,
           items: [
             { label: 'Jobs to be Done', link: '/guides/jtbd-guide/' },
-            { label: 'The Anchor Signal', link: '/guides/headline-metric/' },
-            { label: 'Product Analytics', link: '/guides/product-analytics/' },
-            { label: 'Positioning and Messaging', link: '/guides/positioning-and-messaging/' },
-            { label: 'Org as an API', link: '/guides/org-as-an-api/' },
+            { label: 'Connect customer evidence', link: '/guides/org-as-an-api/' },
             { label: 'Strategy as Code', link: '/guides/strategy-as-code/' },
-            { label: 'Writing an RFC', link: '/guides/writing-an-rfc/' },
+            { label: 'Product vision', link: '/anchors/product-vision/' },
+            { label: 'Product principles', link: '/anchors/product-principles/' },
+            { label: 'Invariants', link: '/anchors/invariants/' },
           ],
         },
         {
-          label: 'The shapes',
+          label: 'Build and release',
+          collapsed: true,
           items: [
-            {
-              label: 'Anchors',
-              collapsed: true,
-              items: [
-                { label: 'Anchors: Product Vision', link: '/anchors/product-vision/' },
-                { label: 'Anchors: Product Principles', link: '/anchors/product-principles/' },
-                { label: 'Anchors: Invariants', link: '/anchors/invariants/' },
-                { label: 'Anchors: Measurement Chain', link: '/anchors/measurement-chain/' },
-              ],
-            },
-            {
-              label: 'Templates',
-              collapsed: true,
-              items: [
-                { label: 'Product Spec', link: '/templates/product-spec/' },
-                { label: 'Job Spec', link: '/templates/job-spec/' },
-                { label: 'Job Links', link: '/templates/job-links/' },
-                { label: 'RFC', link: '/templates/rfc/' },
-                { label: 'Strategy', link: '/templates/strategy/' },
-                { label: 'Copy Kit', link: '/templates/copy-kit/' },
-                { label: 'Decision Record', link: '/templates/decision-record/' },
-              ],
-            },
+            { label: 'Working with agents', link: '/guides/agentic-delivery/' },
+            { label: 'A change that failed review', link: '/guides/worked-example/' },
+            { label: 'Writing an RFC', link: '/guides/writing-an-rfc/' },
+            { label: 'How much process?', link: '/product-playbook/decision-framework/' },
+            { label: 'Approvals', link: '/product-playbook/gates/' },
+            { label: 'Release phases', link: '/product-playbook/release-phases/' },
           ],
         },
-        { label: 'Examples', autogenerate: { directory: 'examples', collapsed: true } },
+        {
+          label: 'Check the result',
+          collapsed: true,
+          items: [
+            { label: 'Measurement chain', link: '/anchors/measurement-chain/' },
+            { label: 'Choose a signal', link: '/guides/headline-metric/' },
+            { label: 'Product analytics', link: '/guides/product-analytics/' },
+            { label: 'Positioning and messaging', link: '/guides/positioning-and-messaging/' },
+          ],
+        },
+        {
+          label: 'Templates',
+          collapsed: true,
+          items: [
+            { label: 'Product Spec', link: '/templates/product-spec/' },
+            { label: 'Job Spec', link: '/templates/job-spec/' },
+            { label: 'Job Links', link: '/templates/job-links/' },
+            { label: 'RFC', link: '/templates/rfc/' },
+            { label: 'Strategy', link: '/templates/strategy/' },
+            { label: 'Copy Kit', link: '/templates/copy-kit/' },
+            { label: 'Decision Record', link: '/templates/decision-record/' },
+          ],
+        },
+        {
+          label: 'Tempo examples',
+          collapsed: true,
+          items: [
+            { label: 'Company', link: '/examples/tempo/strategy/' },
+            { label: 'Strategy', link: '/examples/tempo/strategy/plan/' },
+            {
+              label: 'First decision',
+              link: '/examples/tempo/strategy/decisions/2026-01-15-initial-h1-strategy/',
+            },
+            {
+              label: 'Revised decision',
+              link: '/examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move/',
+            },
+            ...['product-spec', 'job-spec', 'job-links', 'rfc', 'release-record'].map((id) => ({
+              slug: 'examples/tempo/' + id,
+            })),
+          ],
+        },
         {
           label: 'Product Playbook',
-          collapsed: false,
+          collapsed: true,
           items: [
             {
               label: 'Operating model',
@@ -163,11 +190,8 @@ export default defineConfig({
               label: 'Disciplines',
               collapsed: true,
               items: [
-                { label: 'Decision Framework', link: '/product-playbook/decision-framework/' },
                 { label: 'Delivery Standards', link: '/product-playbook/delivery-standards/' },
                 { label: 'Lifecycle', link: '/product-playbook/lifecycle/' },
-                { label: 'Gates and Approvals', link: '/product-playbook/gates/' },
-                { label: 'Release Phases', link: '/product-playbook/release-phases/' },
                 { label: 'Project Standards', link: '/product-playbook/project-standards/' },
                 { label: 'Discovery', link: '/product-playbook/discovery/' },
                 { label: 'Product Analytics', link: '/product-playbook/product-analytics/' },
@@ -186,15 +210,18 @@ export default defineConfig({
                 { label: 'Template: Research', link: '/product-playbook/templates/research/' },
                 { label: 'Template: Ritual Review', link: '/product-playbook/templates/ritual-review/' },
                 { label: 'Template: Release Record', link: '/product-playbook/templates/release-record/' },
-                { label: 'Template: Post-Launch Review', link: '/product-playbook/templates/post-launch-review/' },
+                {
+                  label: 'Template: Post-Launch Review',
+                  link: '/product-playbook/templates/post-launch-review/',
+                },
               ],
             },
           ],
         },
         {
-          label: 'Adopt it',
+          label: 'Agent skills and rules',
+          collapsed: true,
           items: [
-            { label: 'Adopting guide', link: '/guides/adopting/' },
             { label: 'Skills', collapsed: true, autogenerate: { directory: 'skills' } },
             { label: 'Operating contract (AGENTS.md)', link: '/agents/' },
           ],

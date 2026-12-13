@@ -10,7 +10,7 @@ sidebar:
 This is a worked [Job Spec](../../templates/job-spec.md), filled in at full-stakes
 depth, for one of the jobs funded in the [Tempo strategy example](./strategy/STRATEGY.md):
 `see-everyones-free-time-at-once`. Tempo is a fictional team-scheduling product;
-its customers (FitClub, BrightSmile, CityCare) and its competitor (Gridline) are
+its customers (FitClub and BrightSmile), its prospect (CityCare) and its competitor (Gridline) are
 illustrative. Read it alongside the blank [template](../../templates/job-spec.md) to
 see what each section looks like when it is actually answered, and alongside the
 [JTBD guide](../../guides/jtbd-guide.md) to see the four forces do real work: they
@@ -100,9 +100,7 @@ sure." That trust, not the feature, is the switching cost.
   bookings originate, and "can't see across locations" support contacts fall
   among multi-location accounts.
 - *Where the number lives:* the `cross-location-visibility` outcome Signal in the
-  Product Spec carries the quantified target (ticket reduction, renewal health at
-  FitClub and BrightSmile); the RFC carries the events and dashboards that
-  instrument the two indicators above.
+  Product Spec carries the target for bookings started in the view. The [Job Links](./job-links.md) file tracks renewals. The RFC defines the events and dashboards.
 
 ## Good / bad
 
@@ -150,6 +148,8 @@ sure." That trust, not the feature, is the switching cost.
   invariant).
 
 ## Prove it
+
+These are illustrative scenarios. There is no runnable Tempo system or test evidence attached to this example.
 
 - **Book across locations, availability screen.** A scheduler at a three-location
   account opens the unified view and fills a gap using a staff member from another

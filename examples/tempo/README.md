@@ -6,29 +6,32 @@ sidebar:
   order: 1
 ---
 
-# Tempo: the Worked Example
+# Tempo: the worked example
 
-**Tempo** is a fictional team-scheduling product for multi-location service
-operators (gyms, dental groups, care providers). It exists to give every
-ProductOS template a filled-in example next to the blank shape, one company,
-carried through the whole method. Everything about Tempo, its customers, and
-its numbers is invented.
+A scheduler needs someone to cover Saturday. We think that if she can see who's free across all the sites, she'll stop ringing around. Then we watch her use it.
 
-## The set, in doc order
+Tempo, the companies and every result here are fictional. Start with the [two-week review](./release-record.md) if you want to know what we got wrong.
 
-| Layer | Doc |
-|---|---|
-| Strategy | [Tempo strategy](./strategy/README.md) |
-| Product Spec | [Tempo product spec](./product-spec.md) |
-| Job Spec | [Tempo job spec](./job-spec.md) |
-| Job Links | [Tempo job links](./job-links.md) |
-| RFC | [Tempo RFC](./rfc.md) |
+## What I'd ask the team
 
-Read top to bottom to follow one decision down the whole chain: the bet the
-strategy makes, the outcome it funds, the durable job, the accounts riding on
-it, and the effort that ships it.
+**Would you give this to the next customer?** I’d keep the five pilot accounts and hold there. Eight of the ten bookings we watched started in the new view. On five of those eight the scheduler still made a call. One was about trading shifts. We know what happened on that call. We don’t know about the other four.
 
-## Related
+- **Founder and product lead** · What loses a week if we keep working on this? [Compare the January and April plans](./strategy/decisions/2026-04-22-gridline-integration-move.md). We’ve funded work on leave data. We still need to find out if that matters to the buyer.
+- **Product manager** · Sit with the people arranging the next five swaps. Ask what they needed from the call. Write down what would change your mind in the [release record](./release-record.md).
+- **Designer** · A slot can say “free” and the person can still say no. Before you draw a swap button, watch how two people agree on Saturday. Where does the scheduler know it’s safe to stop looking? [Capture the last time it happened](../../product-playbook/templates/customer-call.md).
+- **Engineer** · Two sites take the same slot. Show us what the second scheduler sees and how they recover. [Try the competing bookings](../../guides/agentic-delivery.md). The Tech Lead signs off on production readiness.
+- **Research and analytics** · Which calls could the event log miss? Pair observation with the [booking measures](../../anchors/measurement-chain.md). Keep unknowns visible.
+- **Sales, marketing and support** · We can show how to check availability. We can’t say the calls will stop. [Check the commitments for this phase](../../product-playbook/release-phases.md) before making a promise.
 
-- [Agentic Delivery](../../guides/agentic-delivery.md) -- the method these layers belong to
-- [Templates](../../templates/strategy.md) -- the blank shapes each example fills in
+If you’ve just joined, tell me which part of that decision you’d challenge and what you’d check first. I want us to write down the miss while we can still learn from it. Scoring the prediction is separate from approving a release. Here’s [how we work together](../../product-playbook/working-together.md) and [what to expect in your first 90 days](../../product-playbook/product-handbook.md#first-90-days).
+
+## Follow one job
+
+1. [Strategy](./strategy/README.md) · Why fund cross-site scheduling now?
+2. [Product Spec](./product-spec.md) · What do we believe about schedulers and their buyers?
+3. [Job Spec](./job-spec.md) · Can someone fill a shift without chasing people?
+4. [Job Links](./job-links.md) · Which accounts have the problem, and what's at stake?
+5. [RFC](./rfc.md) · Which change will we try? What would stop us?
+6. [Release record](./release-record.md) · What did we see when we sat with a scheduler?
+
+[Choose a template for your own product](../../guides/templates.md).
