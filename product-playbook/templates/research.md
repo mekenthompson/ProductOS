@@ -1,6 +1,6 @@
 ---
 title: Research Template
-description: 'Competitive, analytics, surveys, usability testing'
+description: Use this to plan a study, test a design or compare evidence from several sources.
 last_reviewed: 2026-07-06
 icon: "🔬"
 ---

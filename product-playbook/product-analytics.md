@@ -64,7 +64,7 @@ The **PM owns the Signal and its reading**: what it means, whether it moved, wha
 Measurement rides on rhythms the playbook already runs, so it does not become a separate ceremony:
 
 - **[Ritual review](./templates/ritual-review.md)** (monthly): the standing look at how the product feels, where the Signal's health check and its trend get read at Signal altitude.
-- **[Post-launch review](./templates/post-launch-review.md)** (2-week / 30-day / 60-90 day): the per-launch loop that reads the leading indicator, then the Signal, then attributes the move and makes the call.
+- **[Release record](./templates/release-record.md#two-week-read-ddmmyyyy)** · Check the leading indicator after two weeks. At 30 and 60–90 days after general availability, use the [post-launch review](./templates/post-launch-review.md) to explain what moved the Signal and decide what to do next.
 
 Schedule all three post-launch reviews when you ship, not after. An unscheduled review is a review that does not happen.
 

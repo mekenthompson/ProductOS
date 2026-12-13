@@ -1,6 +1,6 @@
 ---
 title: Job Spec Template
-description: Name one job, what could fool you into thinking it worked and how another person can check.
+description: Use this for a customer job you need to test. If a spec already describes that job, reuse it when the solution changes.
 job: "[The job in the customer's words]"
 outcome: "[The change they can observe]"
 stakes: "[What goes wrong if we miss it]"

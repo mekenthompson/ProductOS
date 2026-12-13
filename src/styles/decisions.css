@@ -511,3 +511,13 @@
   background: linear-gradient(95deg, var(--blue), var(--accent));
   box-shadow: 0 4px 8px -4px #1466f884;
 }
+.pos-figure a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+.pos-figure .floated a {
+  display: inline-block;
+  margin-top: 0.55rem;
+  color: #fff;
+  font-weight: 700;
+}

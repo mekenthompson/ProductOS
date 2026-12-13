@@ -1,6 +1,6 @@
 ---
 title: Release Record Template
-description: One record per release per phase. The evidence for the Launch Readiness Check, the brief for Support and Sales, and the ledger the two-week read scores.
+description: Use one record per release phase. Start before anyone gets access. Come back in two weeks to decide whether to widen, hold or pull.
 last_reviewed: 2026-10-05
 icon: "📋"
 ---
@@ -101,5 +101,5 @@ _After GA, the 30-day and 90-day reviews run from the [Post-Launch Review Templa
 
 - [Gates and Approvals](../gates.md): the checklist this record carries
 - [Release Phases](../release-phases.md): what each phase commits us to
-- [Post-Launch Review](./post-launch-review.md): the two-week read and the post-GA reviews
+- [Post-Launch Review](./post-launch-review.md) for the 30- and 90-day investment decisions
 - [Job Spec](../../templates/job-spec.md): where the measures live

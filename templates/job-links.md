@@ -1,6 +1,6 @@
 ---
 title: Job Links Template
-description: The per-job join artefact that ties a Job Spec to contributing accounts, ARR, renewal dates, and demand signal, allowed to churn while the spec stays stable.
+description: Keep account names, demand, revenue and renewal dates here. Update them without rewriting the customer’s job.
 ---
 
 # Job Links: [the job, in plain words]

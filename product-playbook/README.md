@@ -50,6 +50,7 @@ I want to be able to ask anyone on the team what they expected a customer to do,
 |---|---|
 | [Customer call](./templates/customer-call.md) | Customer interview and call documentation. |
 | [Research](./templates/research.md) | Competitive, analytics, surveys, usability testing. |
+| [One-page brief](./templates/lightweight-brief.md) | Agree a Lightweight change with your Tech Lead. |
 | [Ritual review](./templates/ritual-review.md) | Monthly dogfooding, onboarding, and competitor reviews. |
 | [Release record](./templates/release-record.md) | One record per release per phase: the gate checklist, the evidence, the two-week score. |
 | [Post launch review](./templates/post-launch-review.md) | Measure outcomes, close the loop, decide what's next. |

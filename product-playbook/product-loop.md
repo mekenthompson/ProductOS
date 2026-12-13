@@ -13,7 +13,7 @@ I’d start a product review by asking what we learnt from the last thing we shi
 
 We learn what a customer does today, decide where to invest, shape a change, build it, launch it and sell it. What happens at the point of sale goes straight back into discovery. A buyer who walks away can tell you something a successful demo never will.
 
-An agent can shorten the build. We still have to find time with customers, choose what to fund and check what happened. The [two-week review](./templates/release-record.md) is where I’d start.
+An agent can shorten the build. We still have to find time with customers, choose what to fund and check what happened. The [two-week review](./templates/release-record.md#two-week-read-ddmmyyyy) is where I’d start.
 
 ## The Formula
 
@@ -183,7 +183,7 @@ At the 90-day review, the RFC's commercial mechanism prediction is also scored (
 Analytics tells you *what* (adoption is low). Customer feedback tells you *why* (onboarding is confusing). Together they tell you *what to do* (redesign onboarding, don't add features).
 
 ### Assets
-- [Post-Launch Review template](./templates/post-launch-review.md): structured review at 2 weeks / 30 days / 60–90 days
+- [Release record](./templates/release-record.md#two-week-read-ddmmyyyy) at two weeks, then [Post-Launch Review](./templates/post-launch-review.md) at 30 and 60–90 days after general availability.
 - Accelerate-or-pivot decision matrix (above)
 - Product analytics dashboards per feature
 - Review recommendations feeding back to Learn

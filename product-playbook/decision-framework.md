@@ -1,5 +1,5 @@
 ---
-title: "Decision Framework: Signal → Standard → Speed"
+title: How much should we write?
 description: How to decide the right path for any piece of work
 last_reviewed: 2026-10-05
 icon: "📖"
@@ -7,11 +7,7 @@ icon: "📖"
 
 # Decision Framework
 
-**"One path for everything is no path at all."**
-
-Every idea, request, or problem that reaches the product team needs an answer to one question: **what's the right path for this work?**
-
-Not everything needs an RFC. Not everything is a quick win. Match the path to the size and risk. Don't force everything through the same process.
+I’d start by checking the [Job Spec](../templates/job-spec.md). If the job is clear, choose the shortest path that fits the size and risk of the change. The delivery and release checks still apply.
 
 ---
 
@@ -20,7 +16,7 @@ Not everything needs an RFC. Not everything is a quick win. Match the path to th
 | | Quick Win | Lightweight | Full Spec |
 |---|---|---|---|
 | **Size** | ≤ half a day of engineering | Half a day – 2 weeks | > 2 weeks |
-| **Process** | Flag with Tech Lead/PM, then ship | 1-page brief | Full RFC |
+| **Process** | Flag with Tech Lead/PM, then ship | [One-page brief](./templates/lightweight-brief.md) | Full RFC |
 | **Approval** | Tech Lead/PM alignment | PM + Tech Lead | Head of Product sign-off |
 | **Documentation** | Changelog if UX. Support notification always. | Problem, Solution, Acceptance Criteria, Metrics, Persona | RFC ([template](../templates/rfc.md)), RICE score |
 | **Feature flag** | Required if customer-visible, otherwise optional | Yes | Yes |
@@ -59,7 +55,7 @@ How big is the work? This determines the path.
 Flag it with your Tech Lead or PM. If it aligns with the team's current priorities, get on with it. No RFC needed, but use judgement: each team has a limited budget for Quick Wins per sprint so we stay focused on strategic work. If a customer will see it, it is a [release](./release-phases.md#what-counts-as-a-release): ship it behind a flag and run the [Launch Readiness Check](./gates.md#gate-2-launch-readiness-check) once, at Quick Win depth. Changelog if it changes UX. Always notify support. Tag it `quick-win` in your tracker.
 
 **Half a day – 2 weeks → Lightweight**
-Write a 1-page brief (see template below). Get PM + Tech Lead sign-off. Ship behind a feature flag through one run of the [Launch Readiness Check](./gates.md#gate-2-launch-readiness-check), straight to GA unless the steps of the customer's job change, in which case Private Preview first. Two-week read after each phase.
+Write a [one-page brief](./templates/lightweight-brief.md). Get PM + Tech Lead sign-off. Ship behind a feature flag through one run of the [Launch Readiness Check](./gates.md#gate-2-launch-readiness-check), straight to GA unless the steps of the customer's job change, in which case Private Preview first. Two-week read after each phase.
 
 **> 2 weeks → Full Spec**
 Write a full [RFC](../templates/rfc.md) with a RICE score. Get Head of Product sign-off. Follow the full delivery process. The RFC references the relevant [Job Spec](../templates/job-spec.md), the durable outcome contract that outlives this initiative.
@@ -68,32 +64,7 @@ Write a full [RFC](../templates/rfc.md) with a RICE score. Get Head of Product s
 
 ## Lightweight Brief Template
 
-Use this for work between half a day and 2 weeks. One page. No fluff.
-
-```
-## [Title]
-
-**Persona:** User / Admin / Sponsor
-**Size:** [estimated days]
-**Approved by:** [PM name] + [Tech Lead name]
-
-### Problem
-[2-3 sentences. Who has this problem? When? What's the evidence?]
-
-### Solution
-[What we're building. Keep it concrete.]
-
-### Acceptance Criteria
-- [ ] [Criterion 1]
-- [ ] [Criterion 2]
-- [ ] [Criterion 3]
-
-### Metrics
-[How we'll know it worked. 1-2 metrics with baselines.]
-
-### Vision Check
-How does this move a named outcome (and its signal) from the [product vision](../anchors/product-vision.md)?
-```
+[Copy the one-page brief](./templates/lightweight-brief.md). Link the job, name the person, describe the change and agree how you’ll check it with the Tech Lead.
 
 ---
 

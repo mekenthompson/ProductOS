@@ -87,7 +87,7 @@ Each phase is a commercial commitment, not a technical label. Read your row befo
 - **Audience:** 5–10 trusted customer accounts (hand-picked, friendly).
 - **Flag:** ON for those specific accounts.
 - **Purpose:** real feedback from real users on the real path, with low blast radius. Fix critical bugs, watch production stability, and confirm the outcome holds outside the building.
-- **Move on when:** the customer path is proven live; named accounts use it to do the job; the leading indicator is moving and the guardrails are quiet; the [two-week read](./templates/post-launch-review.md#the-two-week-read-per-phase) says widen. Then the second run of the Launch Readiness Check.
+- **Move on when:** the customer path is proven live; named accounts use it to do the job; the leading indicator is moving and the guardrails are quiet; the [two-week read](./templates/release-record.md#two-week-read-ddmmyyyy) says widen. Then the second run of the Launch Readiness Check.
 
 ### 2. Public Preview
 
@@ -101,7 +101,7 @@ Each phase is a commercial commitment, not a technical label. Read your row befo
 - **Audience:** all customers (often via a gradual % ramp).
 - **Flag:** ON for all (still disable-able). Preview label removed.
 - **Purpose:** full rollout, announced. The feature is now the default.
-- **After GA:** maintain the flag for a stabilisation window; run the [post-launch reviews](./templates/post-launch-review.md) at 2 weeks / 30 days / 60–90 days and make the explicit call (accelerate / iterate / pivot / investigate / stop).
+- **After GA:** keep the flag while the release settles. Update the [release record at two weeks](./templates/release-record.md#two-week-read-ddmmyyyy). Use the [post-launch reviews](./templates/post-launch-review.md) at 30 and 60–90 days to decide whether to accelerate, iterate, pivot, investigate or stop.
 
 ---
 
@@ -131,7 +131,7 @@ Every phase is behind a flag, so the rollback is always the same: **turn the fla
 - [Lifecycle](./lifecycle.md): the delivery statuses each phase maps to.
 - [Delivery Standards](./delivery-standards.md): the front door to the workflow these phases sit inside.
 - [RFC Template → Rollout](../templates/rfc.md): the per-initiative rollout table.
-- [Post-Launch Review](./templates/post-launch-review.md): the two-week read per phase, and the 30 / 90-day reviews after GA.
+- [Post-Launch Review](./templates/post-launch-review.md) for the 30- and 90-day reviews after GA.
 - [Agentic Delivery](../guides/agentic-delivery.md): outcome UAT and production-readiness in full.
 - [Product Analytics](./product-analytics.md): the measurement discipline behind wiring up instrumentation before you widen the audience.
 - [Product Marketing](./product-marketing.md): the messaging that must be current before GA.

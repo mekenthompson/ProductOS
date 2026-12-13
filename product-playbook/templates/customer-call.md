@@ -1,6 +1,6 @@
 ---
 title: Customer Call Template
-description: Interview and call documentation
+description: Use this for one conversation. Ask about the last time the person tried to get the job done.
 last_reviewed: 2026-07-06
 icon: "📞"
 ---

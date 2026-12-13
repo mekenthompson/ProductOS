@@ -1,6 +1,6 @@
 ---
 title: Decision Record Template
-description: "Dated record of a material strategy change: context, decision, consequences. One per change; lives in decisions/."
+description: Write this when strategy changes. Record the evidence, the trade-off and what would change your mind.
 date: <YYYY-MM-DD>
 commit: <git SHA of the STRATEGY.md change this record accompanies>
 ---

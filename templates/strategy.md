@@ -1,6 +1,6 @@
 ---
 title: Strategy Template
-description: "The STRATEGY.md spine: which jobs are funded, which are deferred, and why. Sibling to the anchors; changes as the market shifts."
+description: Use this when you have more good ideas than time. Name what gets funded and what will wait.
 last_reviewed: 2026-07-06
 icon: "🧭"
 ---

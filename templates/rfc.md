@@ -1,6 +1,6 @@
 ---
-title: RFC
-description: "Propose one change. Explain why it is worth doing, what could go wrong and how the team will decide whether to keep it."
+title: Request for comments (RFC)
+description: Propose one substantial change taking more than two weeks. For a smaller change, check whether a one-page brief or tracker entry will do.
 # Doc-class keys (use exactly one):
 #   serves: <job-spec-slug>     # ship-coupled RFC delivering a job; archives when shipped
 #   backs: <invariant-slug>     # design record elaborating/defending an invariant; stays current
@@ -10,7 +10,7 @@ icon: "📄"
 
 # RFC: [Name]
 
-Use this for one substantial change. Link the standing [Job Spec](./job-spec.md) and set `serves` in the frontmatter. For a design record that defends an invariant, use `backs` instead. The proposal archives when shipped. The design record stays current.
+For a smaller change, [check the size](../product-playbook/decision-framework.md) or use the [one-page brief](../product-playbook/templates/lightweight-brief.md). For a full proposal, link the standing [Job Spec](./job-spec.md) and set `serves` in the frontmatter. For a design record that defends an invariant, use `backs` instead. The proposal archives when shipped. The design record stays current.
 
 ## Status
 

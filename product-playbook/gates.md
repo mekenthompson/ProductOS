@@ -126,7 +126,7 @@ Stopping is cheap at preview and expensive at GA. That is the whole reason the p
 
 > 🔄 **Did the bet pay off?** Two weeks after each phase, read the measures and decide whether to widen. After GA, run the full post-launch reviews and decide whether to keep investing.
 
-**The two-week read (every phase)**
+**The [two-week read](./templates/release-record.md#two-week-read-ddmmyyyy) for every phase**
 
 - [ ] **Working or not,** against the Job Spec's Measures of success: leading indicator vs target, guardrails, abandon signal
 - [ ] **Pricing evidence** recorded (previews)
@@ -143,7 +143,7 @@ Stopping is cheap at preview and expensive at GA. That is the whole reason the p
 
 **Who approves:** PM, as a performance review of the bet rather than a permission to proceed.
 
-Use the [Post-Launch Review Template](./templates/post-launch-review.md) at each interval; it carries the review cadence and the recommendation matrix. Stopping is not failure. Continuing to invest in something the data says isn't working, that's failure.
+Record the 30- and 90-day decisions in the [Post-Launch Review Template](./templates/post-launch-review.md). Stop investing if the evidence no longer supports the bet.
 
 ---
 
@@ -161,4 +161,4 @@ A gate that won't close is settled by the [escalation path](./project-standards.
 - [Decision Framework](./decision-framework.md): the path (Quick Win / Lightweight / Full Spec) that sets gate depth
 - [Writing an RFC → Approval](../guides/writing-an-rfc.md#approval): RFC approval depth and SLAs by path
 - [Agentic Delivery](../guides/agentic-delivery.md): the outcome-UAT and production-readiness gates in full
-- [Post-Launch Review Template](./templates/post-launch-review.md): the two-week read and the Launch Retro Check
+- [Post-Launch Review Template](./templates/post-launch-review.md) for the investment decision after general availability

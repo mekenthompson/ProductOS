@@ -6,6 +6,7 @@ interface Props {
   name: Diagram;
 }
 const { name } = Astro.props;
+const base = import.meta.env.BASE_URL;
 const { topic, question, context, steps, choices, conclusion } = figureFor(name);
 const budget = [
   { title: 'Cross-site visibility', from: 50, to: 40 },
@@ -34,14 +35,18 @@ const scale = [
       <div class="stage">
         <div>
           <>
-            <b>What stays true</b>
-            <p>People can book across sites. A taken slot must never look free.</p>
+            <b>
+              <a href={base + 'guides/adopting/#3-write-the-three-anchors'}>What stays true</a>
+            </b>
+            <p>The team sets the rules. A taken slot must never look free.</p>
           </>
         </div>
         <div>
           <>
-            <b>What we fund now</b>
-            <p>Prioritise cross-site booking. Defer the other calendar requests.</p>
+            <b>
+              <a href={base + 'templates/strategy/'}>Strategy</a>
+            </b>
+            <p>Fund cross-site booking. The mobile app can wait.</p>
           </>
         </div>
       </div>
@@ -80,13 +85,13 @@ const scale = [
   {
     steps && (
       <ol class:list={['trace', { cycle: name === 'review' || name === 'loop' }]}>
-        {steps.map(([title, body], i) => (
+        {steps.map(([title, body, path], i) => (
           <li class="step">
             <span aria-hidden="true" class="num">
               {i + 1}
             </span>
             <div>
-              <b>{title}</b>
+              <b>{path ? <a href={base + path}>{title}</a> : title}</b>
               <p>{body}</p>
             </div>
           </li>
@@ -100,6 +105,9 @@ const scale = [
         <>
           <b>{conclusion[0]}</b>
           <p>{conclusion[1]}</p>
+          {name === 'overview' && (
+            <a href={base + 'examples/tempo/release-record/'}>Read the two-week decision →</a>
+          )}
         </>
       </div>
     )
@@ -113,7 +121,7 @@ const scale = [
           ))}
         </div>
         <div aria-live="polite">
-          {choices.map(({ label, observation, facts, decision }, i) => (
+          {choices.map(({ label, observation, facts, decision, action }, i) => (
             <div class="scenario">
               <b class="scenario-title">{label}</b>
               {name === 'booking' && (
@@ -173,6 +181,7 @@ const scale = [
                 <small>{name === 'pilot' ? 'What I’d do' : 'Decision'}</small>
                 <b>{decision[0]}</b>
                 <p>{decision[1]}</p>
+                {action && <a href={base + action[1]}>{action[0]} →</a>}
               </div>
             </div>
           ))}
