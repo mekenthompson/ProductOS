@@ -60,4 +60,6 @@ For a real example, see [Switchroom's public jobs](https://github.com/switchroom
 
 Use Node 24 and run `npm ci`, then `npm run dev`. Check both builds with `CUSTOM_DOMAIN=theproductos.com npm run build` and `GITHUB_REPOSITORY=owner/ProductOS npm run build` with no custom domain set. The Pages workflow derives the project path for forks.
 
+The build uses Astro’s unified Markdown processor to keep the repository links and callouts working. The npm override for `css-what` keeps the SVG optimiser on a patched parser. Remove it when SVGO and its selector dependency accept the patched version directly, then check `npm audit` and both builds.
+
 [MIT licence](./LICENSE)

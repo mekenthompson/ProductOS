@@ -62,11 +62,17 @@ const icons: Record<string, string> = {
     ) {
       group.open = true;
     }
-    const link = current.getBoundingClientRect();
-    const bounds = pane.getBoundingClientRect();
-    if (link.top < bounds.top || link.bottom > bounds.bottom) {
-      pane.scrollTop += link.top - bounds.top - pane.clientHeight / 2;
-    }
+    // The mobile popover has no layout until it opens.
+    const revealCurrent = () => {
+      if (!pane.clientHeight) return;
+      const link = current.getBoundingClientRect();
+      const bounds = pane.getBoundingClientRect();
+      if (link.top < bounds.top || link.bottom > bounds.bottom) {
+        pane.scrollTop += link.top - bounds.top - pane.clientHeight / 2;
+      }
+    };
+    revealCurrent();
+    pane.addEventListener('toggle', revealCurrent);
   }
 </script>
 <style>

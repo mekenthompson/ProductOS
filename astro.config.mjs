@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import starlightLinksValidator from 'starlight-links-validator';
@@ -17,7 +18,7 @@ export default defineConfig({
   base,
   prefetch: true,
   markdown: {
-    remarkPlugins: [remarkProductosDocs],
+    processor: unified({ remarkPlugins: [remarkProductosDocs] }),
   },
   // Old site slugs redirected to their new home. Astro prefixes `base` on
   // the SOURCE side only; destinations are written root-relative here and
@@ -213,7 +214,11 @@ export default defineConfig({
           label: 'Agent skills and rules',
           collapsed: true,
           items: [
-            { label: 'Skills', collapsed: true, autogenerate: { directory: 'skills' } },
+            {
+              label: 'Skills',
+              collapsed: true,
+              items: [{ autogenerate: { directory: 'skills', collapsed: true } }],
+            },
             { label: 'Operating contract (AGENTS.md)', link: '/agents/' },
           ],
         },

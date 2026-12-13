@@ -8,6 +8,7 @@ import { Icon } from '@astrojs/starlight/components';
   class="md:sl-hidden"
   aria-controls="starlight__sidebar"
   aria-expanded="false"
+  popovertarget="starlight__sidebar"
 >
   <Icon name="bars" size="1.18rem" class="open" />
   <Icon name="close" size="1.18rem" class="close" />
@@ -15,29 +16,9 @@ import { Icon } from '@astrojs/starlight/components';
 </button>
 <script>
   const button = document.querySelector<HTMLButtonElement>('#site-menu');
-  const main = document.querySelector<HTMLElement>('.main-frame');
-  if (button && main) {
-    const setMenu = (open: boolean) => {
-      button.setAttribute('aria-expanded', String(open));
-      document.body.toggleAttribute('data-mobile-menu-expanded', open);
-      main.inert = open;
-    };
-    button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('keydown', (event) => {
-      if (
-        event.key === 'Escape' &&
-        button.getAttribute('aria-expanded') === 'true' &&
-        !document.querySelector('dialog[open]')
-      ) {
-        setMenu(false);
-        button.focus();
-      }
-    });
-    matchMedia('(min-width: 50rem)').addEventListener('change', () => setMenu(false));
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted) setMenu(false);
-    });
-  }
+  button?.popoverTargetElement?.addEventListener('toggle', (event) => {
+    button.setAttribute('aria-expanded', String((event as ToggleEvent).newState === 'open'));
+  });
 </script>
 <style>
   #site-menu {
@@ -62,19 +43,19 @@ import { Icon } from '@astrojs/starlight/components';
     #site-menu {
       display: flex;
     }
-    :global([data-mobile-menu-expanded]) {
+    :global(body:has(#starlight__sidebar:popover-open)) {
       overflow: hidden;
     }
     :global(.sidebar-pane) {
       overscroll-behavior: contain;
     }
   }
-  #site-menu[aria-expanded='true'] {
+  #site-menu:has(~ :global(:popover-open)) {
     background: var(--tint);
     color: var(--accent);
   }
-  [aria-expanded='false'] :global(.close),
-  [aria-expanded='true'] :global(.open) {
+  #site-menu:not(:has(~ :global(:popover-open))) :global(.close),
+  #site-menu:has(~ :global(:popover-open)) :global(.open) {
     display: none;
   }
 </style>
