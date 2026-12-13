@@ -83,21 +83,20 @@ export default defineConfig({
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ['./src/styles/custom.css'],
       components: {
+        Sidebar: './src/components/Sidebar.astro',
+        MobileMenuToggle: './src/components/MobileMenuToggle.astro',
         Head: './src/components/Head.astro',
         Hero: './src/components/Hero.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
       },
       sidebar: [
-        {
-          label: 'Start here',
-          items: [
-            { label: 'Try one request', link: '/guides/try-it/' },
-            { label: 'How ProductOS fits together', link: '/guides/what-is-productos/' },
-            { label: 'Choose a template', link: '/guides/templates/' },
-            { label: 'Adopt ProductOS', link: '/guides/adopting/' },
-            { label: 'Follow one job at Tempo', link: '/examples/tempo/' },
-          ],
-        },
+        // Direct links stay visible above the expandable reference groups.
+        { label: 'Home', link: '/' },
+        { label: 'How it works & diagrams', link: '/guides/what-is-productos/' },
+        { label: 'Try one request', link: '/guides/try-it/' },
+        { label: 'Choose a template', link: '/guides/templates/' },
+        { label: 'Follow a worked example', link: '/examples/tempo/' },
+        { label: 'Adopt ProductOS', link: '/guides/adopting/' },
         {
           label: 'Decide what to build',
           collapsed: true,
@@ -143,6 +142,11 @@ export default defineConfig({
             { label: 'Strategy', link: '/templates/strategy/' },
             { label: 'Copy Kit', link: '/templates/copy-kit/' },
             { label: 'Decision Record', link: '/templates/decision-record/' },
+            { label: 'Customer Call', link: '/product-playbook/templates/customer-call/' },
+            { label: 'Research', link: '/product-playbook/templates/research/' },
+            { label: 'Ritual Review', link: '/product-playbook/templates/ritual-review/' },
+            { label: 'Release Record', link: '/product-playbook/templates/release-record/' },
+            { label: 'Post-Launch Review', link: '/product-playbook/templates/post-launch-review/' },
           ],
         },
         {
@@ -168,11 +172,11 @@ export default defineConfig({
           label: 'Product Playbook',
           collapsed: true,
           items: [
+            { label: 'Overview', link: '/product-playbook/' },
             {
               label: 'Operating model',
               collapsed: true,
               items: [
-                { label: 'Overview', link: '/product-playbook/' },
                 { label: 'The Product Loop (six phases)', link: '/product-playbook/product-loop/' },
                 { label: 'Product Handbook', link: '/product-playbook/product-handbook/' },
                 { label: 'Working Together', link: '/product-playbook/working-together/' },
@@ -200,20 +204,6 @@ export default defineConfig({
                 { label: 'RICE', link: '/product-playbook/rice/' },
                 { label: 'Personas', link: '/product-playbook/personas/' },
                 { label: 'Tools We Use', link: '/product-playbook/tools-we-use/' },
-              ],
-            },
-            {
-              label: 'Templates',
-              collapsed: true,
-              items: [
-                { label: 'Template: Customer Call', link: '/product-playbook/templates/customer-call/' },
-                { label: 'Template: Research', link: '/product-playbook/templates/research/' },
-                { label: 'Template: Ritual Review', link: '/product-playbook/templates/ritual-review/' },
-                { label: 'Template: Release Record', link: '/product-playbook/templates/release-record/' },
-                {
-                  label: 'Template: Post-Launch Review',
-                  link: '/product-playbook/templates/post-launch-review/',
-                },
               ],
             },
           ],

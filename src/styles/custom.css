@@ -165,3 +165,28 @@ main h3 {
   background: var(--blue);
   box-shadow: 4px 4px 0 color-mix(in srgb, var(--blue) 28%, transparent);
 }
+
+/* Keep the navigation width consistent as readers move from home to a guide. */
+:root[data-has-sidebar] {
+  --sl-sidebar-width: 17.5rem;
+  --sl-menu-button-size: 5.25rem;
+  --sl-color-bg-sidebar: var(--fog);
+}
+.sidebar-pane {
+  background: var(--fog);
+  border-color: var(--line);
+  box-shadow: 4px 0 15px -10px #0b2b6b24;
+}
+.sidebar-content {
+  padding-bottom: 1rem;
+}
+@media (width < 50rem) {
+  :root[data-has-sidebar] {
+    --sl-nav-gap: 0.5rem;
+  }
+}
+@media (width < 23rem) {
+  :root[data-has-sidebar] {
+    --sl-nav-pad-x: 0.625rem;
+  }
+}
