@@ -40,7 +40,7 @@ const base = import.meta.env.BASE_URL;
   )
 }
 <style>
-  :global(html[data-has-hero]) {
+  :global(html[data-has-hero][data-has-sidebar]) {
     --sl-content-width: 76rem;
   }
   :global(html[data-has-hero] main) {
@@ -53,16 +53,19 @@ const base = import.meta.env.BASE_URL;
       linear-gradient(160deg, var(--paper), var(--bg));
     color: var(--ink);
   }
+  :global(html[data-has-hero] main .sl-container) {
+    container: home / inline-size;
+  }
   .pos-hero {
     display: grid;
     grid-template-columns: 1.04fr 1fr;
-    gap: 6%;
+    gap: 5%;
     align-items: center;
     padding: clamp(2rem, 4vw, 4rem) 0;
     line-height: 1.5;
   }
   h1 {
-    font-size: clamp(2.7rem, 5.2vw, 4.58rem);
+    font-size: clamp(2.7rem, 6.2cqi, 4.58rem);
     margin: 1.25rem 0;
     line-height: 1.04;
     letter-spacing: -0.052em;
@@ -75,7 +78,7 @@ const base = import.meta.env.BASE_URL;
     color: var(--accent);
   }
   p {
-    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    font-size: clamp(1.1rem, 1.85cqi, 1.3rem);
     color: var(--mut);
     margin-top: 1rem;
     max-width: 47ch;
@@ -118,7 +121,7 @@ const base = import.meta.env.BASE_URL;
     border-color: #5a98ff;
     z-index: -2;
   }
-  @media (max-width: 31rem) {
+  @container home (max-width: 31rem) {
     .pos-tools {
       gap: 0.9rem 1.5rem;
     }
@@ -127,7 +130,7 @@ const base = import.meta.env.BASE_URL;
       width: 100%;
     }
   }
-  @media (max-width: 57rem) {
+  @container home (max-width: 52rem) {
     .pos-hero {
       grid-template-columns: 1fr;
       gap: 2rem;
@@ -136,7 +139,7 @@ const base = import.meta.env.BASE_URL;
       padding: 1.2rem 0;
     }
     h1 {
-      font-size: clamp(2.3rem, 10vw, 3.6rem);
+      font-size: clamp(2.3rem, 11cqi, 3.6rem);
       max-width: 15ch;
     }
   }
