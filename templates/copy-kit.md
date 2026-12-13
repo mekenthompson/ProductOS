@@ -1,6 +1,6 @@
 ---
 title: Copy Kit Template
-description: "The COPY-KIT.md a product keeps next to its specs: positioning, pillars, wedge, proof, and boilerplate, every block traced to a product-spec outcome or a Job Spec Prove-it."
+description: Use this when sales, marketing and support need to agree what they can promise a buyer.
 last_reviewed: 2026-07-06
 icon: "📣"
 ---

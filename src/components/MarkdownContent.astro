@@ -41,17 +41,30 @@ const base = import.meta.env.BASE_URL;
 // Use the canonical file, including frontmatter. Rendered content omits the fields
 // agents need and has site URLs in place of the original Markdown links.
 const file = entry.filePath?.replace(/^.*src\/content\/docs\//, '') ?? '';
-const copyable = /^(?:product-playbook\/)?templates\/[^/]+\.md$|^skills\/[^/]+\/SKILL\.md$/.test(file);
+const template = /^(?:product-playbook\/)?templates\/[^/]+\.md$/.test(file);
+const copyable = template || /^skills\/[^/]+\/SKILL\.md$/.test(file);
 const markdown = copyable ? readFileSync(entry.filePath!, 'utf8') : '';
+// The exercise and the clipboard share the numbered lines in guides/try-it.md.
+const exercise = entry.id === 'guides/try-it' ? entry.body?.match(/^[1-4]\. .+$/gm)?.join('\n') : undefined;
 ---
 
+{
+  exercise && (
+    <div class="pos-tools" data-pagefind-ignore>
+      <Copy label="Copy the four lines" text={exercise} />
+      <a href="#what-happened-last-time">See an example</a>
+    </div>
+  )
+}
+{template && <p class="purpose">{entry.data.description}</p>}
 {
   copyable && (
     <div class="pos-tools" data-pagefind-ignore>
       <Copy label="Copy Markdown" text={markdown} />
       <a href={'https://github.com/' + repository + '/blob/main/' + file}>View source</a>
       {example && <a href={base + 'examples/tempo/' + example + '/'}>See it filled in</a>}
-      <a href={base + 'guides/templates/'}>Choose a template</a>
+      <a href={base + 'guides/templates/'}>{template ? 'Other templates' : 'Choose a template'}</a>
+      {diagram === 'review' && <a href="#blank-record">Jump to the blank record ↓</a>}
     </div>
   )
 }
@@ -66,8 +79,20 @@ const markdown = copyable ? readFileSync(entry.filePath!, 'utf8') : '';
     </>
   )
 }
-<Default><slot /></Default>
+<div
+  id={diagram === 'review' ? 'blank-record' : undefined}
+  class:list={{ 'template-chooser': entry.id === 'guides/templates' }}
+>
+  <Default><slot /></Default>
+</div>
 <style>
+  .purpose {
+    font-size: 1.12rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    color: var(--mut);
+    text-wrap: pretty;
+  }
   .journey {
     justify-content: space-between;
     margin-top: 1.25rem;

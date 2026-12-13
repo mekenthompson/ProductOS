@@ -172,7 +172,7 @@ Shipping is the beginning, not the end. A feature nobody uses isn't a success, i
 ### Deliverables
 
 - Launch materials (scaled to the stakes of the launch)
-- [Post-Launch Review](./templates/post-launch-review.md) at 2wk/30d/60-90d intervals
+- [Release record](./templates/release-record.md#two-week-read-ddmmyyyy) at two weeks, then [Post-Launch Review](./templates/post-launch-review.md) at 30 and 60–90 days after general availability.
 - Changelog updates
 
 **Exit:** the [Launch Retro Check](./gates.md#gate-3-launch-retro-check), run through the post-launch reviews.

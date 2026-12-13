@@ -4,54 +4,47 @@ const base = import.meta.env.BASE_URL;
 const prompt =
   'Take this request and interview me one question at a time. Who was trying to do what the last time this happened? What did they do instead? What do we expect them to do differently? What could look like success while leaving them stuck? How will we check, and when? Separate what we know from what we’re guessing. Read the job back to me before drafting anything. Leave gaps visible. Don’t start building.\n\nMy request is …';
 const paths = [
-  ['I’ve got a request', 'Work out what the customer is trying to do.', 'guides/try-it'],
-  ['I need a template', 'Choose the right document and copy the Markdown.', 'guides/templates'],
-  ['I’m bringing the team along', 'Set up the repo, the skills and the review.', 'guides/adopting'],
   [
-    'I’m deciding what to fund',
-    'See what loses time when priorities change.',
+    'What would we spend less time on?',
+    'Compare two plans and see where the time came from.',
     'examples/tempo/strategy/decisions/2026-04-22-gridline-integration-move',
   ],
   [
-    'We’re ready to release',
-    'Watch the real customer path and decide who gets access.',
-    'product-playbook/gates',
+    'Who makes which decision?',
+    'See what each person owns and where to challenge a decision.',
+    'product-playbook/working-together',
   ],
   [
-    'We shipped it. Did it work?',
-    'Compare the prediction with what happened.',
+    'What should we watch a customer do?',
+    'Capture their last attempt before sketching a solution.',
+    'product-playbook/templates/customer-call',
+  ],
+  [
+    'How do we know the change works?',
+    'Try to book the same person at two sites.',
+    'guides/agentic-delivery',
+  ],
+  [
+    'What can we promise customers?',
+    'Check sales and support commitments at each release phase.',
+    'product-playbook/release-phases',
+  ],
+  [
+    'Did it work in the pilot?',
+    'See why the team held the rollout after two weeks.',
     'examples/tempo/release-record',
   ],
 ];
 ---
 
 <div class="not-content home">
-  <section id="try-it">
-    <div>
-      <span class="pos-label">Try it</span>
-      <h2>Take the last thing someone asked you to build.</h2>
-      <p>
-        You can do this in the next conversation. Ask the questions yourself or hand them to an agent.
-        Nothing to install.
-      </p>
-      <a href={base + 'guides/try-it/'}>Walk through one request →</a>
-    </div>
-    <div class="prompt">
-      <p>{prompt}</p>
-      <div class="pos-tools">
-        <Copy label="Copy prompt" text={prompt} />
-        <a href={base + 'templates/job-spec/'}>Open the Job Spec</a>
-      </div>
-    </div>
-  </section>
   <section>
     <div>
-      <span class="pos-label">Find your way</span>
-      <h2>Where are you up to?</h2>
+      <span class="pos-label">One example · Tempo</span>
+      <h2>What would you ask next?</h2>
       <p>
-        The <a href={base + 'product-playbook/'}>Product Playbook</a> covers the work people own. The <a
-          href={base + 'skills/'}>skills</a
-        > give your agent a way to help.
+        In this fictional pilot, the calendar worked and the calls continued. Pick the question you’d bring
+        to the team.
       </p>
       <a href={base + 'examples/tempo/'}>Follow Tempo from request to release →</a>
       <p class="evidence">
@@ -72,6 +65,24 @@ const paths = [
           </a>
         ))
       }
+    </div>
+  </section>
+  <section id="try-it">
+    <div>
+      <span class="pos-label">Optional · With an agent</span>
+      <h2>Get your agent to interview you.</h2>
+      <p>
+        Paste this into a chat and add the request in the customer’s words. I’d stop at the first question I
+        couldn’t answer and go back to the customer.
+      </p>
+      <a href={base + 'skills/'}>See all eight agent skills →</a>
+    </div>
+    <div class="prompt">
+      <p>{prompt}</p>
+      <div class="pos-tools">
+        <Copy label="Copy prompt" text={prompt} />
+        <a href={base + 'templates/job-spec/'}>View the Job Spec</a>
+      </div>
     </div>
   </section>
 </div>

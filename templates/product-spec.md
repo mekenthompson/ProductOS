@@ -1,6 +1,6 @@
 ---
 title: Product Spec Template
-description: Explain who the product serves, what changes for them, how to measure it and which jobs make it happen.
+description: Keep one per product. Set outcomes and measures here, then link the jobs that contribute to each outcome.
 status: draft
 anchors: [product-vision.md, product-principles.md, invariants.md]
 ---

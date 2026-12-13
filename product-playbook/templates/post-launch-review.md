@@ -1,6 +1,6 @@
 ---
 title: Post-Launch Review Template
-description: Measure outcomes, close the loop, decide what's next
+description: Use this for the 30- and 90-day investment decisions after general availability. Keep the two-week decision in the release record.
 last_reviewed: 2026-10-05
 icon: "📋"
 ---
@@ -8,21 +8,18 @@ icon: "📋"
 # Post-Launch Review: [Feature/Project Name]
 
 **RFC:** [Project name and link to the RFC]
+
 **Shipped:** [Date]
-**Review type:** 2-week / 30-day / 90-day
+
+**Review type:** 30-day / 90-day
+
 **Reviewer:** [Reviewer name]
 
 ---
 
 ## The two-week read (per phase)
 
-_Every [release phase](../release-phases.md) ends with a two-week read, not only GA. It decides exposure, not investment: widen, hold or pull. Record it in the phase's [release record](./release-record.md); the sections below are for the post-GA reviews._
-
-- **Working metric:** the Job Spec's leading indicator, actual vs target
-- **Not-working signal:** guardrail or abandon signal, hit or not hit
-- **Pricing call** (previews): Right / Over / Under
-- **Call scored:** Fired / Partial / Missed / Unscoreable, with the reason
-- **Decision:** Widen · Hold · Pull
+Link the [release record](./release-record.md#two-week-read-ddmmyyyy) for each phase, including general availability. It holds the two-week evidence and the decision to widen, hold or pull. Bring the decision forward here if it changed what you expected to see.
 
 ---
 
@@ -138,8 +135,7 @@ _Customer feedback, support tickets, sales conversations since launch._
 
 | Review | When | Focus |
 |--------|------|-------|
-| **2-week read** | 2 weeks after *each* phase goes on | Working or not, against the Job Spec measures. Widen, hold or pull. |
-| **2-week** | 2 weeks post-GA | Early signal. Is it being used? Any red flags? Quick fixes needed? |
+| **2-week read** | Two weeks after each phase, including GA | Record early usage, issues and the decision to widen, hold or pull in the [release record](./release-record.md#two-week-read-ddmmyyyy). |
 | **30-day** | 30 days post-launch | Trend check. Adoption trajectory. Feedback patterns emerging. |
 | **90-day** | 60-90 days post-launch | Full review. Data meets decision. Accelerate/Iterate/Pivot/Investigate/Stop. |
 

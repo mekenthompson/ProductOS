@@ -5,13 +5,14 @@ interface Case {
   observation?: string;
   facts?: Row[];
   decision: Row;
+  action?: Row;
 }
 interface Figure {
   topic: string;
   question: string;
   context?: string;
   choices?: Case[];
-  steps?: Row[];
+  steps?: [string, string, string?][];
   conclusion?: Row;
 }
 
@@ -48,21 +49,34 @@ export const figures = {
     ],
   },
   overview: {
-    topic: 'The method',
-    question: 'Who makes which decision?',
+    topic: 'One job, start to finish',
+    question: 'Can we fill a shift without ringing around?',
     steps: [
-      ['Product Spec', 'The team agrees what should change. Schedulers can fill a shift across sites.'],
+      [
+        'Product Spec',
+        'One per product. Agree on the outcome and how to measure it across all sites.',
+        'templates/product-spec/',
+      ],
       [
         'Job Spec',
-        'A person confirms the job. A scheduler can book someone without ringing around to check availability.',
+        'One per job. Can a scheduler find and book someone who’s free on Saturday?',
+        'templates/job-spec/',
       ],
       [
-        'Delivery',
-        'Design tests what happens when a slot disappears. Engineering and an agent build the recovery. A fresh reviewer tries to book the same person twice.',
+        'Choose the size of the change',
+        'A label fix goes in the tracker. A filter might need a one-page brief. The shared calendar needs a full proposal (RFC).',
+        'product-playbook/decision-framework/',
       ],
-      ['Release', 'Product and engineering check the evidence. The approver decides who gets access.'],
+      [
+        'Release record',
+        'One per phase. Record who gets access, then check what they did two weeks later.',
+        'product-playbook/templates/release-record/',
+      ],
     ],
-    conclusion: ['Did the calls stop?', 'Let the answer change what you fund next.'],
+    conclusion: [
+      'The calls continued. Why?',
+      'One scheduler was negotiating a swap. We held the rollout and planned to watch the next five swaps.',
+    ],
   },
   accounts: {
     topic: 'Priority',
@@ -152,12 +166,13 @@ export const figures = {
   },
   scope: {
     topic: 'Size the work',
-    question: 'How much evidence do we need?',
+    question: 'Tracker, one-page brief or full proposal?',
     context: 'All four checks still apply. Test every hard limit in full.',
     choices: [
       {
         label: 'Quick Win',
-        observation: 'Clarify the label on the booking button.',
+        action: ['Check release readiness', 'product-playbook/gates/#gate-2-launch-readiness-check'],
+        observation: 'Up to half a day · Clarify the label on the booking button.',
         facts: [['Before build', 'Align with the tech lead or PM. Record the change and notify Support.']],
         decision: [
           'One launch check.',
@@ -166,7 +181,8 @@ export const figures = {
       },
       {
         label: 'Lightweight',
-        observation: 'Add a location filter.',
+        action: ['Open the one-page brief', 'product-playbook/templates/lightweight-brief/'],
+        observation: 'Over half a day to two weeks · Add a location filter.',
         facts: [
           [
             'Before build',
@@ -180,7 +196,8 @@ export const figures = {
       },
       {
         label: 'Full Spec',
-        observation: 'Book across several locations.',
+        action: ['Open the RFC template', 'templates/rfc/'],
+        observation: 'Over two weeks · Book across several locations.',
         facts: [
           ['Before build', 'Write the RFC, score the priority and agree the bet with the Head of Product.'],
         ],

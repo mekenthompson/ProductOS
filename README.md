@@ -13,7 +13,7 @@ I want to come back to a change six weeks later and be able to answer three ques
 
 I keep those decisions in Markdown alongside the code. The team and the agent work from the same files. A different person can pick up the job and check the result without having to find the chat where we agreed on it.
 
-**[Try one request](https://theproductos.com/guides/try-it/)** · [See the diagrams](https://theproductos.com/guides/what-is-productos/) · [Choose a template](./guides/templates.md)
+**[Start with one request](https://theproductos.com/guides/try-it/)** · [See the diagrams](https://theproductos.com/guides/what-is-productos/) · [Choose a template](./guides/templates.md)
 
 ## Start with the last thing someone asked you to build
 
@@ -34,7 +34,7 @@ There’s nothing to install. [Adopt the method](./guides/adopting.md) at the de
 1. **Decide what matters.** People own the [vision](./anchors/product-vision.md), [principles](./anchors/product-principles.md) and [invariants](./anchors/invariants.md). [Strategy](./templates/strategy.md) records what gets funded now and what waits.
 2. **Name the job.** The [Product Spec](./templates/product-spec.md) lists outcomes and jobs. A [Job Spec](./templates/job-spec.md) says what someone has to be able to do and how we'll know. An agent can interview you and draft it. You confirm the job.
 3. **Give the agent a test.** [Delivery](./guides/agentic-delivery.md) includes independent review. Check the change advances an outcome, does the job, meets every principle and crosses no invariant. [Match the effort to the stakes](./product-playbook/decision-framework.md).
-4. **Watch it in use.** [Release approval](./product-playbook/gates.md) is a separate decision. Check the prediction two weeks after each phase. [Use the result](./product-playbook/templates/post-launch-review.md) to decide what changes next.
+4. **Watch it in use.** [Release approval](./product-playbook/gates.md) is a separate decision. Use the [release record](./product-playbook/templates/release-record.md#two-week-read-ddmmyyyy) to check the prediction two weeks after each phase. The [post-launch review](./product-playbook/templates/post-launch-review.md) covers later investment decisions.
 
 The [Product Playbook](./product-playbook/README.md) covers discovery, design, commercial decisions and learning. The [skills](./skills/README.md) and [operating contract](./AGENTS.md) tell agents how to work within those decisions.
 

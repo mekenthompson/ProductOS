@@ -190,3 +190,40 @@ main h3 {
     --sl-nav-pad-x: 0.625rem;
   }
 }
+
+.template-chooser .sl-markdown-content details {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--paper);
+  box-shadow: var(--s);
+  margin: 0.85rem 0;
+  padding: 0 1.1rem;
+}
+.template-chooser .sl-markdown-content details[open] {
+  padding-bottom: 1rem;
+  border-color: color-mix(in srgb, var(--blue) 40%, var(--line));
+}
+.template-chooser .sl-markdown-content summary {
+  padding: 1rem 0;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.template-chooser .sl-markdown-content details[open] summary {
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+.template-chooser .sl-markdown-content h2 {
+  font-size: 1.55rem;
+  margin-top: 1.75rem;
+}
+.template-chooser .sl-markdown-content li + li {
+  margin-top: 0.8rem;
+}
+.template-chooser .sl-markdown-content summary small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--mut);
+}

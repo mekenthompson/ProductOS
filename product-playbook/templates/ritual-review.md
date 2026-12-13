@@ -1,6 +1,6 @@
 ---
 title: Ritual Review Template
-description: "Template for the monthly rituals: dogfooding, onboarding, and competitor reviews"
+description: Use this for regular walkthroughs of your product, onboarding or a competitor. Record the friction and what you’ll change.
 last_reviewed: 2026-07-20
 icon: "📋"
 ---

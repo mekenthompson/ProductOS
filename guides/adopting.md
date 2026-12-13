@@ -10,7 +10,7 @@ I'd start with the last change that passed every test and still left a customer 
 
 ## 1. Try it on one request
 
-[Write down the job](./try-it.md), what could fool you into thinking it worked and how you'd check. Ask someone else to try it. [Watch an export fail review](./worked-example.md) if you want an example.
+[Write down the job](./try-it.md), what could fool you into thinking it worked and how you'd check. Ask someone else to try it. Use a recent customer call or [try the shift example](../examples/tempo/README.md). If you’re evaluating the method with your team, stop here and compare answers before you change how you work.
 
 ## 2. Keep one reference copy
 
@@ -66,7 +66,7 @@ Name the customer outcome, the hard limits and how you will test them.
 Bring back the result of an independent review and the evidence from the real path.
 ```
 
-[Choose a path](../product-playbook/decision-framework.md). A small label change can skip the RFC. For substantial work use [create-rfc](../skills/create-rfc/SKILL.md). Run the [delivery checks](./agentic-delivery.md) at the depth the stakes warrant.
+[Choose a path](../product-playbook/decision-framework.md). A small label change can skip the RFC. A few days of work can use the [one-page brief](../product-playbook/templates/lightweight-brief.md). For substantial work use [create-rfc](../skills/create-rfc/SKILL.md). Run the [delivery checks](./agentic-delivery.md) at the depth the stakes warrant.
 
 Give [review-doc](../skills/review-doc/SKILL.md) to a separate reviewer. Wait for approval. Changing a ratified job, outcome or stakes needs a [recorded decision](../skills/amend-durable-doc/SKILL.md). Agent instructions alone cannot block a merge. Check what your own tooling enforces.
 

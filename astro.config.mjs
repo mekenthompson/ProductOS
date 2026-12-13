@@ -92,8 +92,8 @@ export default defineConfig({
       sidebar: [
         // Direct links stay visible above the expandable reference groups.
         { label: 'Home', link: '/' },
+        { label: 'Start with one request', link: '/guides/try-it/' },
         { label: 'How it works & diagrams', link: '/guides/what-is-productos/' },
-        { label: 'Try one request', link: '/guides/try-it/' },
         { label: 'Choose a template', link: '/guides/templates/' },
         { label: 'Follow a worked example', link: '/examples/tempo/' },
         { label: 'Adopt ProductOS', link: '/guides/adopting/' },
@@ -116,7 +116,7 @@ export default defineConfig({
             { label: 'Working with agents', link: '/guides/agentic-delivery/' },
             { label: 'A change that failed review', link: '/guides/worked-example/' },
             { label: 'Writing an RFC', link: '/guides/writing-an-rfc/' },
-            { label: 'How much process?', link: '/product-playbook/decision-framework/' },
+            { label: 'How much should we write?', link: '/product-playbook/decision-framework/' },
             { label: 'Approvals', link: '/product-playbook/gates/' },
             { label: 'Release phases', link: '/product-playbook/release-phases/' },
           ],
@@ -138,6 +138,7 @@ export default defineConfig({
             { label: 'Product Spec', link: '/templates/product-spec/' },
             { label: 'Job Spec', link: '/templates/job-spec/' },
             { label: 'Job Links', link: '/templates/job-links/' },
+            { label: 'One-page brief', link: '/product-playbook/templates/lightweight-brief/' },
             { label: 'RFC', link: '/templates/rfc/' },
             { label: 'Strategy', link: '/templates/strategy/' },
             { label: 'Copy Kit', link: '/templates/copy-kit/' },

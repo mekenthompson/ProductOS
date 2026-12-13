@@ -1,40 +1,23 @@
 ---
 title: Writing an RFC
-description: "How to write, approve, and deliver a JTBD-led RFC: the ship-coupled, per-initiative delivery document"
+description: Decide when to write a request for comments, how to frame it around a customer job and who approves it.
 last_reviewed: 2026-07-10
 icon: "📖"
 ---
 
 # Writing an RFC
 
-One document. Not two.
+I’d write a [request for comments (RFC)](../templates/rfc.md) when a team needs to agree on a substantial change. Start with the [Job Spec](../templates/job-spec.md). The job might last years. The RFC covers one attempt to do it better.
 
-> [!NOTE]
-> **An RFC is not a named tier of its own**
->
-> It's the ship-coupled, per-initiative delivery layer that sits beneath the anchors ([Vision](../anchors/product-vision.md), [Principles](../anchors/product-principles.md), [Invariants](../anchors/invariants.md)), the product-level **Product Spec** (which owns the job list), and the **[Job Specs](../templates/job-spec.md)**. It's your existing RFC/PR process for one piece of work; this guide is a reference shape for it, not a new gate.
->
-> **Two doc-class variants live under the RFC shape.** An artefact ladders via `serves: <job-spec-slug>` (a ship-coupled RFC delivering a job; it archives when shipped) or via `backs: <invariant-slug>` (a design record that elaborates or defends a named invariant rather than delivering a job; it stays current and does not archive). The doc-class is declared in frontmatter. Use the `serves:` path for normal delivery work; use `backs:` for standing architectural and security rationale that underpins an invariant.
+**Smaller change?** Check [how much to write](../product-playbook/decision-framework.md). An afternoon’s fix may only need a tracker entry. For a few days of work, use the [one-page brief](../product-playbook/templates/lightweight-brief.md).
 
-An **RFC** does the work that used to be split between a PRD ("should we build this?") and a separate delivery spec ("how do we build it?"). The shift matters: by combining them and framing the document around the **user's job to be done**, the RFC becomes useful at every phase (approval, design, build, launch, and post-ship review), and it stays useful for both humans and AI agents.
-
-> If you're looking for the document itself, the template is here: [RFC Template](../templates/rfc.md).
-
----
+[See a completed RFC](../examples/tempo/rfc.md) for the fictional scheduling example.
 
 ## What changed (and why)
 
-Previously the process had two documents:
+We used to approve a product requirements document, then write a delivery spec. When the design changed, the two drifted apart. Now the same proposal carries the decision through approval, delivery and review.
 
-- **PRD** -- the approval document. Answered "should we build this?"
-- **Delivery spec** -- the build document. Answered "how do we build this?"
-
-That separation produced three problems:
-1. The PRD became stale the moment the delivery spec started, but it was still the document everyone cited.
-2. Authors kept restating the PRD's "why" because the delivery spec was the doc people actually read during build.
-3. The PRD's "how" sections (Solution, Acceptance Criteria, Non-goals) overlapped with the delivery spec, and the two drifted.
-
-The RFC collapses both. It's a living document from approval through ship. It's framed around the **user's job**, not our launch. And it leaves the **how** open: solutions are the team's (and the AI's) creative work, not the RFC author's prescription.
+For delivery, set `serves:` to the Job Spec slug. Archive the RFC when the change ships. If you’re documenting a standing design decision that protects an [invariant](../anchors/invariants.md), use `backs:` with the invariant slug instead. Keep that record current.
 
 ---
 
@@ -78,11 +61,11 @@ An RFC is approved in draft and stays alive through ship. Decisions made during 
 
 | Path | Size | What you write | Who approves |
 |------|------|---------------|--------------|
-| **Quick Win** | ≤ half a day | Nothing. Flag with EM/PM, then ship. Changelog if UX, support notification always. | EM/PM alignment |
-| **Lightweight** | Half a day – 2 weeks | 1-page brief (Problem, Solution, Acceptance Criteria, Metrics, Persona) | PM + Tech Lead |
+| **Quick Win** | ≤ half a day | Tracker entry. Align and run the applicable checks. Changelog if UX, support notification always. | EM/PM alignment |
+| **Lightweight** | Half a day – 2 weeks | [One-page brief](../product-playbook/templates/lightweight-brief.md) | PM + Tech Lead |
 | **Full Spec** | > 2 weeks | Full RFC using the [template](../templates/rfc.md) | Head of Product sign-off |
 
-Pick the path by the size and stakes of the work.
+Pick the path by the size and stakes of the work. The [release checks](../product-playbook/gates.md) still apply.
 
 **Don't write a full RFC for:** bug fixes, internal tooling with no customer impact, prototypes (use research docs), or small/obvious fixes.
 
