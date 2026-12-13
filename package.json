@@ -12,13 +12,18 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/starlight": "^0.34.0",
-    "astro": "^5.7.0",
-    "astro-og-canvas": "^0.11.1",
-    "sharp": "^0.34.0"
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.5.1",
+    "astro-og-canvas": "^0.13.3",
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
-    "starlight-links-validator": "^0.16.0"
+    "starlight-links-validator": "^0.27.2"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
