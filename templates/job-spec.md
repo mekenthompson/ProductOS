@@ -51,6 +51,8 @@ For each job and surface, including the silent failure, give the reviewer a runn
 
 - [Scenario or steps] · [Observable result] · [Invariant protected] · [Evidence or explicit coverage gap]
 
+Keep these checks, their invariants and evidence or gaps here. Give each check a stable ID so the RFC’s [outcome UAT table](../guides/agentic-delivery.md#the-outcome-uat-table) can link to it and name the release phase.
+
 **Fuzz seed** · [Vary timing, order, retries or partial failure. For probabilistic results, test a distribution against an agreed threshold and real outcomes.]
 
 ## Verdict

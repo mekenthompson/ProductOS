@@ -1,7 +1,7 @@
 ---
 title: Writing an RFC
 description: Decide when to write a request for comments, how to frame it around a customer job and who approves it.
-last_reviewed: 2026-07-10
+last_reviewed: 2026-12-20
 icon: "📖"
 ---
 
@@ -108,13 +108,37 @@ The [template](../templates/rfc.md) has these sections. The order matters: it's 
 2. **TL;DR** -- Three sentences: the job, what success looks like, the biggest constraint.
 3. **The Job** -- JTBD statement and persona.
 4. **How Users Fail Today** -- Struggling moments with evidence.
-5. **User Success Modes** -- What success looks like *from the user's perspective*, plus (Full Spec) the commercial mechanism the bet claims.
-6. **User Failure Modes** -- Hard / soft / silent / adoption failure, with detection signals and pivot/stop triggers.
-7. **Guardrails** -- What cannot break (principles, performance, trust, invariants, out of scope).
-8. **Solution Space** -- Must do / must not do / free to vary.
-9. **Evidence** -- 3 bullets max, linked out.
-10. **Bets & Risks** -- The key assumptions check ([LB]/[S] marked, each load-bearing assumption with its 90-day disproof) and top risks.
-11. **Rollout** -- Phases, exit criteria, rollback, instrumentation.
+5. **Competing Solutions** -- Why might someone stick with an alternative?
+6. **User Success Modes** -- What success looks like *from the user's perspective*, plus (Full Spec) the commercial mechanism the bet claims.
+7. **User Failure Modes** -- Hard / soft / silent / adoption failure, with detection signals and pivot/stop triggers.
+8. **Guardrails** -- What cannot break (principles, performance, trust, invariants, out of scope).
+9. **Solution Space** -- Must do / must not do / free to vary.
+10. **Screens to review** (optional) -- Proposals for design to challenge.
+11. **Evidence** -- 3 bullets max, linked out.
+12. **Bets & Risks** -- The key assumptions check ([LB]/[S] marked, each load-bearing assumption with its 90-day disproof) and top risks.
+13. **Rollout** -- Phases, outcome checks, exit criteria, rollback, instrumentation.
+14. **Open Questions** -- Who will resolve each question, how and by when?
+15. **Related** -- Links to supporting records.
+
+### Can an RFC be a set of pages?
+
+Yes, when you built a working example with agents first (see [working example first](./agentic-delivery.md#working-example-first)). The RFC can be a set of linked pages instead of one markdown file. The sections stay the same. Only the container changes.
+
+Keep the Job Spec and an RFC index in the repo. Set `serves:` to the Job Spec slug in the index and link to the Job Spec from the Overview header. Use the same Status fields as the template on Overview.
+
+In the index, link directly to each section in template order. [Create the RFC](../skills/create-rfc/SKILL.md) and [review it](../skills/review-doc/SKILL.md) by following those links as one proposal. Group the pages for readers as follows.
+
+| Page | RFC sections it carries |
+|---|---|
+| Overview | Status, TL;DR, the change by person, acceptance criteria, timeline, next steps |
+| Customers | The Job, How Users Fail Today (cite source IDs from Evidence), Competing Solutions |
+| Design | User Failure Modes, Guardrails, Solution Space, Bets & Risks |
+| Screens (optional) | [Screens to review](#screens-to-review) |
+| Plan | Rollout, [dates](#dates-for-agent-built-work), preview phases, [outcome UAT](./agentic-delivery.md#the-outcome-uat-table) and links to phase release records |
+| Decisions | User Success Modes including the commercial prediction, Open Questions, who's told |
+| Evidence | Evidence with source links and RICE confidence, Related |
+
+At each approval, save a dated snapshot of the whole page set or permanent links to each approved revision alongside the live links in the index. Use the original approved prediction, assumptions and Confidence score at the [90-day review](../product-playbook/templates/post-launch-review.md).
 
 ---
 
@@ -202,6 +226,31 @@ Feature-flag on/off is one release shape, not the only one. Pick the shape that 
 - **Champion-challenger** -- the incumbent serves while one or more challengers run on a slice, and you promote a challenger only when it beats the champion on the Signal. Use for ranking, models, and any change where "better" is a measured verdict, not a guess.
 - **Artefact rollback** -- for a model or data change there is often no flag: rollback means redeploying the prior artefact (the previous model version, the prior dataset). Name the artefact you'd roll back to and confirm it's still deployable.
 - **Backfill considerations** -- a data write can't be "flagged off, no data left behind." If the change writes or transforms data, name how you'd correct or reprocess what was already written, and whether the backfill itself is reversible.
+
+### Screens to review
+
+Optional. Add it when design needs to see the change. Use one card per key screen:
+
+- **Job it does** · What the person came to do here.
+- **Today** · How the screen works now.
+- **Proposed** · What changes.
+- **Smart default** · What's pre-filled or chosen for them.
+- **Interaction guidance** · How it behaves: states, errors, edge cases.
+- **Worth challenging** · Where design should push back.
+
+These are proposals for design to test and challenge. Design owns the final layout. The acceptance criteria are what must hold.
+
+### Dates for agent-built work
+
+Estimate the build work and check what else determines the earliest realistic date for each phase.
+
+- Design and code review.
+- Checks that need real data or elapsed time.
+- Pilot accounts and clean weeks.
+- Notice periods.
+- Other launches and freezes.
+
+State the team you assumed, so a date still means something if the team changes.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Agentic Delivery
 description: "How to run delivery with an agentic workforce: the four working parts (anchors, Job Specs, design loops, outcome UAT) and who owns what when agents do much of the building"
-last_reviewed: 2026-07-06
+last_reviewed: 2026-12-20
 icon: "🤖"
 ---
 
@@ -60,6 +60,12 @@ Work starts from a Job Spec, not a blank page. The loop:
 
 **Engineering leads the loop for implementation.** Engineers *direct and oversee* the agentic workforce: they frame the task, set the technical bar, and own the fresh-process review as quality control, especially for agent-written code, where plausible-but-wrong is the failure mode to hunt. The agents do the typing; the engineering judgement stays human.
 
+### Working example first
+
+A product manager may build a working version on localhost with agents before writing the RFC. Try the job with it. Use what you learn to describe the outcome and the choices still open to design and engineering.
+
+The working example is evidence and a starting point. Engineering may keep, change or replace any part of it. It is never the implementation of record, and its sizes are indicative.
+
 ---
 
 ## 4. Outcome UAT: validate the job, not the diff
@@ -81,6 +87,32 @@ Three distinct gates, and **none implies the others**:
 | **Production-readiness** (engineering acceptance) | Is it secure, reliable, scalable, available, operable, to the level the stakes demand? | Engineering signs off |
 
 The loop is **build → validate the outcome → improve**. Not "ship when unit tests pass."
+
+### The outcome UAT table
+
+For an RFC, put the table in Rollout. Start from the [Job Spec checks](../templates/job-spec.md#prove-it) and write one row per scenario and surface. The delivery agent runs each check on the real path. Write it so a person can repeat it.
+
+For example, a preview might add a weekly summary.
+
+| # | Who | Does this | Sees this | Where to look | Ships |
+|---|---|---|---|---|---|
+| 1 | Preview member | Chooses Friday delivery | This week's summary arrives on Friday | Inbox | Private preview |
+| 2 | Member outside the preview | Opens notification settings | Existing choices stay the same and no weekly summary appears | Notification settings | Private preview |
+
+- **#** · A stable row number to cite in review. Link it to the relevant Job Spec check where one applies.
+- **Who** · The person or account type running it.
+- **Does this** · The steps, in the user's words.
+- **Sees this** · The outcome they should see.
+- **Where to look** · The screen, email or report that shows it.
+- **Ships** · The phase or release that row gates.
+
+Rules for the rows:
+
+- Describe outcomes, not implementation, so the rows hold whatever engineering changes underneath.
+- Always include a "nothing changes" row for users or accounts outside the change.
+- A row may name the failure mode it guards against.
+
+Record pass or fail and the evidence by row number in the phase’s [release record](../product-playbook/templates/release-record.md#launch-readiness-check). Also name the reviewer and record the result of the real-account walkthrough. The PM walks the path before private preview and someone outside the build team does it before GA.
 
 ---
 
