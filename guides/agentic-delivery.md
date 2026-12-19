@@ -62,7 +62,7 @@ Work starts from a Job Spec, not a blank page. The loop:
 
 ### Working example first
 
-A product manager may build a working version on localhost with agents before writing the RFC. The aim is to settle the UX and the outcome by using it. Write the RFC from what it does.
+A product manager may build a working version on localhost with agents before writing the RFC. Try the job with it. Use what you learn to describe the outcome and the choices still open to design and engineering.
 
 The working example is evidence and a starting point. Engineering may keep, change or replace any part of it. It is never the implementation of record, and its sizes are indicative.
 
@@ -90,12 +90,16 @@ The loop is **build → validate the outcome → improve**. Not "ship when unit 
 
 ### The outcome UAT table
 
-Write the checks as one standard table. Each row is one test a person runs on a test account, then records pass or fail.
+For an RFC, put the table in Rollout. Start from the [Job Spec checks](../templates/job-spec.md#prove-it) and write one row per scenario and surface. The delivery agent runs each check on the real path. Write it so a person can repeat it.
+
+For example, a preview might add a weekly summary.
 
 | # | Who | Does this | Sees this | Where to look | Ships |
 |---|---|---|---|---|---|
+| 1 | Preview member | Chooses Friday delivery | This week's summary arrives on Friday | Inbox | Private preview |
+| 2 | Member outside the preview | Opens notification settings | Existing choices stay the same and no weekly summary appears | Notification settings | Private preview |
 
-- **#** · A stable number to cite in review.
+- **#** · A stable row number to cite in review. Link it to the relevant Job Spec check where one applies.
 - **Who** · The person or account type running it.
 - **Does this** · The steps, in the user's words.
 - **Sees this** · The outcome they should see.
@@ -107,6 +111,8 @@ Rules for the rows:
 - Describe outcomes, not implementation, so the rows hold whatever engineering changes underneath.
 - Always include a "nothing changes" row for users or accounts outside the change.
 - A row may name the failure mode it guards against.
+
+Record pass or fail and the evidence by row number in the phase’s [release record](../product-playbook/templates/release-record.md#launch-readiness-check). Also name the reviewer and record the result of the real-account walkthrough. The PM walks the path before private preview and someone outside the build team does it before GA.
 
 ---
 

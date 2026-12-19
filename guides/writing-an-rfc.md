@@ -108,36 +108,37 @@ The [template](../templates/rfc.md) has these sections. The order matters: it's 
 2. **TL;DR** -- Three sentences: the job, what success looks like, the biggest constraint.
 3. **The Job** -- JTBD statement and persona.
 4. **How Users Fail Today** -- Struggling moments with evidence.
-5. **User Success Modes** -- What success looks like *from the user's perspective*, plus (Full Spec) the commercial mechanism the bet claims.
-6. **User Failure Modes** -- Hard / soft / silent / adoption failure, with detection signals and pivot/stop triggers.
-7. **Guardrails** -- What cannot break (principles, performance, trust, invariants, out of scope).
-8. **Solution Space** -- Must do / must not do / free to vary.
-9. **Evidence** -- 3 bullets max, linked out.
-10. **Bets & Risks** -- The key assumptions check ([LB]/[S] marked, each load-bearing assumption with its 90-day disproof) and top risks.
-11. **Rollout** -- Phases, exit criteria, rollback, instrumentation.
+5. **Competing Solutions** -- Why might someone stick with an alternative?
+6. **User Success Modes** -- What success looks like *from the user's perspective*, plus (Full Spec) the commercial mechanism the bet claims.
+7. **User Failure Modes** -- Hard / soft / silent / adoption failure, with detection signals and pivot/stop triggers.
+8. **Guardrails** -- What cannot break (principles, performance, trust, invariants, out of scope).
+9. **Solution Space** -- Must do / must not do / free to vary.
+10. **Screens to review** (optional) -- Proposals for design to challenge.
+11. **Evidence** -- 3 bullets max, linked out.
+12. **Bets & Risks** -- The key assumptions check ([LB]/[S] marked, each load-bearing assumption with its 90-day disproof) and top risks.
+13. **Rollout** -- Phases, outcome checks, exit criteria, rollback, instrumentation.
+14. **Open Questions** -- Who will resolve each question, how and by when?
+15. **Related** -- Links to supporting records.
 
 ### Can an RFC be a set of pages?
 
 Yes, when you built a working example with agents first (see [working example first](./agentic-delivery.md#working-example-first)). The RFC can be a set of linked pages instead of one markdown file. The sections stay the same. Only the container changes.
 
-The page set must carry:
+Keep the Job Spec and an RFC index in the repo. Set `serves:` to the Job Spec slug in the index and link to the Job Spec from the Overview header. Use the same Status fields as the template on Overview.
 
-- The same Status fields: status, owner, approver, approval date, advances outcome and tracker.
-- A `serves` link to its Job Spec in the page header.
-
-Map the sections to pages like this:
+In the index, link directly to each section in template order. [Create the RFC](../skills/create-rfc/SKILL.md) and [review it](../skills/review-doc/SKILL.md) by following those links as one proposal. Group the pages for readers as follows.
 
 | Page | RFC sections it carries |
 |---|---|
 | Overview | Status, TL;DR, the change by person, acceptance criteria, timeline, next steps |
-| Customers | The Job, How Users Fail Today, Evidence (who asked and how strongly) |
-| Design | Solution Space, Competing Solutions, Bets & Risks, User Failure Modes, Guardrails |
-| Screens | Screens to review (see [below](#screens-to-review)) |
-| Plan | Rollout: build weeks plus the preview phases table, Launch Readiness per phase |
-| Decisions | Open Questions, User Success Modes (measures: today, target, where read), who's told |
-| Evidence | Evidence, RICE confidence, assumptions to check |
+| Customers | The Job, How Users Fail Today (cite source IDs from Evidence), Competing Solutions |
+| Design | User Failure Modes, Guardrails, Solution Space, Bets & Risks |
+| Screens (optional) | [Screens to review](#screens-to-review) |
+| Plan | Rollout, [dates](#dates-for-agent-built-work), preview phases, [outcome UAT](./agentic-delivery.md#the-outcome-uat-table) and links to phase release records |
+| Decisions | User Success Modes including the commercial prediction, Open Questions, who's told |
+| Evidence | Evidence with source links and RICE confidence, Related |
 
-Job Specs and an RFC index still live in the repo. The index links to the page.
+At each approval, save a dated snapshot of the whole page set or permanent links to each approved revision alongside the live links in the index. Use the original approved prediction, assumptions and Confidence score at the [90-day review](../product-playbook/templates/post-launch-review.md).
 
 ---
 
@@ -241,7 +242,7 @@ These are proposals for design to test and challenge. Design owns the final layo
 
 ### Dates for agent-built work
 
-Set each date by the gate that holds it, not by a padded build estimate. Agents build fast. The gates don't move:
+Estimate the build work and check what else determines the earliest realistic date for each phase.
 
 - Design and code review.
 - Checks that need real data or elapsed time.

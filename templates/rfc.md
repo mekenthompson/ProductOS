@@ -84,6 +84,8 @@ Up to three bullets with source IDs and links, strongest first. What’s missing
 
 ## Rollout
 
+Add the [outcome UAT table](../guides/agentic-delivery.md#the-outcome-uat-table). Link rows to the Job Spec checks and include what stays unchanged for people outside the rollout.
+
 [Choose a rollout](../guides/writing-an-rfc.md#rollout). Keep customer-visible changes behind a flag. Plan here. Keep actual approvals, exposure and results in each phase’s [release record](../product-playbook/templates/release-record.md).
 
 | Phase | Audience | Flag state | Commitments | Exit criteria | Rollback |
