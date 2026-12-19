@@ -4,13 +4,13 @@ description: Propose one substantial change taking more than two weeks. For a sm
 # Doc-class keys (use exactly one):
 #   serves: <job-spec-slug>     # ship-coupled RFC delivering a job; archives when shipped
 #   backs: <invariant-slug>     # design record elaborating/defending an invariant; stays current
-last_reviewed: 2026-12-13
+last_reviewed: 2026-12-20
 icon: "📄"
 ---
 
 # RFC · [Change]
 
-For delivery set `serves` above and archive on shipment. A standing design record uses `backs` instead and stays current. [Smaller change?](../product-playbook/decision-framework.md)
+For delivery set `serves` above and archive on shipment. A standing design record uses `backs` instead and stays current. [Smaller change?](../product-playbook/decision-framework.md) Built a working example first? The RFC can be [a set of linked pages](../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages).
 
 ## Status
 
@@ -67,6 +67,10 @@ Give at least two evidenced moments. If you can’t, return to [discovery](../pr
 ## Solution Space
 
 [What must this change do? What must it never do? Where are design and engineering free to choose? Link existing job requirements.]
+
+## Screens to review
+
+Optional. One card per key screen for design to challenge. [How to write it](../guides/writing-an-rfc.md#screens-to-review)
 
 ## Evidence
 

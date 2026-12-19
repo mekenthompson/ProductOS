@@ -1,7 +1,7 @@
 ---
 title: Agentic Delivery
 description: "How to run delivery with an agentic workforce: the four working parts (anchors, Job Specs, design loops, outcome UAT) and who owns what when agents do much of the building"
-last_reviewed: 2026-07-06
+last_reviewed: 2026-12-20
 icon: "🤖"
 ---
 
@@ -60,6 +60,12 @@ Work starts from a Job Spec, not a blank page. The loop:
 
 **Engineering leads the loop for implementation.** Engineers *direct and oversee* the agentic workforce: they frame the task, set the technical bar, and own the fresh-process review as quality control, especially for agent-written code, where plausible-but-wrong is the failure mode to hunt. The agents do the typing; the engineering judgement stays human.
 
+### Working example first
+
+A product manager may build a working version on localhost with agents before writing the RFC. The aim is to settle the UX and the outcome by using it. Write the RFC from what it does.
+
+The working example is evidence and a starting point. Engineering may keep, change or replace any part of it. It is never the implementation of record, and its sizes are indicative.
+
 ---
 
 ## 4. Outcome UAT: validate the job, not the diff
@@ -81,6 +87,26 @@ Three distinct gates, and **none implies the others**:
 | **Production-readiness** (engineering acceptance) | Is it secure, reliable, scalable, available, operable, to the level the stakes demand? | Engineering signs off |
 
 The loop is **build → validate the outcome → improve**. Not "ship when unit tests pass."
+
+### The outcome UAT table
+
+Write the checks as one standard table. Each row is one test a person runs on a test account, then records pass or fail.
+
+| # | Who | Does this | Sees this | Where to look | Ships |
+|---|---|---|---|---|---|
+
+- **#** · A stable number to cite in review.
+- **Who** · The person or account type running it.
+- **Does this** · The steps, in the user's words.
+- **Sees this** · The outcome they should see.
+- **Where to look** · The screen, email or report that shows it.
+- **Ships** · The phase or release that row gates.
+
+Rules for the rows:
+
+- Describe outcomes, not implementation, so the rows hold whatever engineering changes underneath.
+- Always include a "nothing changes" row for users or accounts outside the change.
+- A row may name the failure mode it guards against.
 
 ---
 
