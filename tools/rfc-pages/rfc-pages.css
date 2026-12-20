@@ -210,3 +210,18 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
 .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 24px; }
 .fig-row figure { margin: 0; }
 figure img[src$=".svg"] { width: 100%; border: 0; }
+
+/* Click to enlarge */
+.zl-t{cursor:zoom-in}
+html.zl-lock, html.zl-lock body{overflow:hidden}
+.zl{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:56px 24px 24px;background:rgba(16,18,24,.86)}
+.zl.open{display:flex}
+.zl-in{max-width:min(1600px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:12px;padding:16px;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.zl-media img,.zl-media svg{display:block;margin:0 auto;border-radius:8px}
+.zl-media img{cursor:zoom-in}
+.zl-media.full img{cursor:zoom-out}
+.zl-cap{margin:10px 2px 0;font-size:13px;line-height:1.45;color:var(--muted);max-width:none}
+.zl-cap:empty{display:none}
+.zl-x{position:fixed;top:12px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;line-height:40px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (max-width:760px){.zl{padding:56px 8px 8px}.zl-in{padding:8px}}
+@media print{.zl{display:none!important}}

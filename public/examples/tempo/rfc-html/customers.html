@@ -217,6 +217,21 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
 .fig-row figure { margin: 0; }
 figure img[src$=".svg"] { width: 100%; border: 0; }
 
+/* Click to enlarge */
+.zl-t{cursor:zoom-in}
+html.zl-lock, html.zl-lock body{overflow:hidden}
+.zl{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:56px 24px 24px;background:rgba(16,18,24,.86)}
+.zl.open{display:flex}
+.zl-in{max-width:min(1600px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:12px;padding:16px;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.zl-media img,.zl-media svg{display:block;margin:0 auto;border-radius:8px}
+.zl-media img{cursor:zoom-in}
+.zl-media.full img{cursor:zoom-out}
+.zl-cap{margin:10px 2px 0;font-size:13px;line-height:1.45;color:var(--muted);max-width:none}
+.zl-cap:empty{display:none}
+.zl-x{position:fixed;top:12px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;line-height:40px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (max-width:760px){.zl{padding:56px 8px 8px}.zl-in{padding:8px}}
+@media print{.zl{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -286,6 +301,73 @@ figure img[src$=".svg"] { width: 100%; border: 0; }
   addEventListener('resize', function () { setVar(); onScroll(); });
   document.addEventListener('toggle', onScroll, true);
   spy();
+})();
+
+/* Click any screenshot or diagram to see it larger. Esc, the close button or the backdrop closes it. */
+(function () {
+  var main = document.querySelector('main') || document.body;
+  var hasOwnViewer = !!document.getElementById('lb');
+  function eligible(el) {
+    if (el.closest('nav, button, .zl, header .rfc-name')) return false;
+    if (hasOwnViewer && el.closest('.shot, .cv-shot, #lb')) return false;
+    var a = el.closest('a');
+    if (a && el.tagName === 'IMG' && a.getAttribute('href') && a.href.split('#')[0] !== el.currentSrc && a.getAttribute('href') !== el.getAttribute('src')) return false;
+    var r = el.getBoundingClientRect();
+    if (el.tagName === 'IMG') return (el.naturalWidth || r.width) >= 240;
+    return r.width >= 240 || (el.viewBox && el.viewBox.baseVal && el.viewBox.baseVal.width >= 240);
+  }
+  var box = document.createElement('div');
+  box.className = 'zl'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Enlarged image');
+  box.innerHTML = '<button type="button" class="zl-x" aria-label="Close">×</button><div class="zl-in"><div class="zl-media"></div><p class="zl-cap"></p></div>';
+  document.body.appendChild(box);
+  var media = box.querySelector('.zl-media'), cap = box.querySelector('.zl-cap'), last = null;
+  function close() { box.classList.remove('open'); media.innerHTML = ''; document.documentElement.classList.remove('zl-lock'); if (last) last.focus && last.focus(); }
+  function open(el) {
+    last = el;
+    var node;
+    if (el.tagName === 'IMG') { node = new Image(); node.src = el.currentSrc || el.src; node.alt = el.alt || ''; }
+    else { node = el.cloneNode(true); node.removeAttribute('width'); node.removeAttribute('height'); node.style.cssText = ''; }
+    media.innerHTML = ''; media.appendChild(node); media.classList.remove('full');
+    fit(node, el);
+    var fig = el.closest('figure'), fc = fig && fig.querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent.trim() : (el.getAttribute('alt') || el.getAttribute('aria-label') || '');
+    box.classList.add('open'); document.documentElement.classList.add('zl-lock');
+    box.querySelector('.zl-x').focus();
+  }
+  // Fit to the screen, scaling up to twice the original so small shots get bigger.
+  function fit(node, el) {
+    var w, h;
+    if (el.tagName === 'IMG') { w = el.naturalWidth || el.width; h = el.naturalHeight || el.height; }
+    else { var vb = el.viewBox && el.viewBox.baseVal; w = vb && vb.width || el.getBoundingClientRect().width; h = vb && vb.height || el.getBoundingClientRect().height; }
+    if (!w || !h) return;
+    var small = innerWidth <= 760, maxW = innerWidth - (small ? 32 : 96), maxH = innerHeight - (small ? 120 : 170);
+    var scale = Math.min(maxW / w, maxH / h, el.tagName === 'IMG' ? 2 : 2.5);
+    node.style.width = Math.round(w * scale) + 'px'; node.style.height = Math.round(h * scale) + 'px';
+    node.style.maxWidth = 'none'; node.style.maxHeight = 'none';
+    node.dataset.fitW = node.style.width; node.dataset.fitH = node.style.height; node.dataset.natW = w; node.dataset.natH = h;
+  }
+  function mark() {
+    main.querySelectorAll('img, figure svg, svg[role="img"]').forEach(function (el) {
+      if (el.dataset.zl) return;
+      if (!eligible(el)) return;
+      el.dataset.zl = '1'; el.classList.add('zl-t');
+      if (el.tagName === 'IMG') el.setAttribute('title', el.getAttribute('title') || 'Click to enlarge');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.zl-t');
+    if (t && !box.contains(t)) { e.preventDefault(); open(t); return; }
+    if (!box.classList.contains('open')) return;
+    if (e.target === box || e.target.closest('.zl-x')) { close(); return; }
+    var m = e.target.closest('.zl-media img');
+    if (m && +m.dataset.natW > parseFloat(m.dataset.fitW)) {
+      var full = media.classList.toggle('full');
+      m.style.width = full ? m.dataset.natW + 'px' : m.dataset.fitW; m.style.height = full ? m.dataset.natH + 'px' : m.dataset.fitH;
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+  if (document.readyState === 'complete') mark(); else addEventListener('load', mark);
+  document.addEventListener('toggle', function () { setTimeout(mark, 50); }, true);
 })();
 </script>
 </body>
