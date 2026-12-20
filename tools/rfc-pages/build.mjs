@@ -29,9 +29,15 @@
  *   - A table whose first header cell is "Tile" renders as summary tiles (Tile | Answer | Detail).
  *   - A table whose first header cell is "Timeline" renders as a timeline: cells reading
  *     exactly "build", "preview" or "live" become coloured bars.
+ *   - A table whose first header cell is "Flow" (Flow | Today | After) renders as the user flow,
+ *     today and after, side by side: one step per row, steps that change are highlighted. A last
+ *     row labelled "Result" becomes each side's outcome line.
+ *   - A table whose first header cell is "Stat" (Stat | Meaning) renders as number cards.
+ *   - A table whose first header cell is "Role" (Role | Confirm | Where) renders as cards, one
+ *     per role, saying what that reader confirms and where.
  *   - A status in square brackets at the start of a heading or table cell renders as a badge:
  *     [live] [in testing] [built, off] [working example] [mock-up] [proposed]
- *     [decided] [open] [waiting].
+ *     [decided] [open] [waiting] [one-way] [two-way].
  *   - GitHub callouts: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION].
  *   - An image on its own line becomes a figure; its title becomes the caption:
  *     ![Alt text](screen.png "Caption")
@@ -44,17 +50,18 @@ import path from 'node:path';
 // ---------------------------------------------------------------------------
 export const PAGES = [
   { file: 'index', label: 'Overview', required: true, headings: [
-    'Summary', 'The problem in one real example', 'What changes, by person',
-    'Acceptance criteria', 'Timeline', 'What happens next', 'Read next, by role'] },
+    'Summary', 'The job this serves', 'Today and after', 'What each step unlocks',
+    'What changes, by person', 'What changes underneath',
+    'Decisions we need', 'Doors and risks', 'Check it by role', 'Timeline', 'What happens next'] },
   { file: 'customers', label: 'Customers', required: true, headings: [
-    'The job', 'How people fail today', 'Who asked, and how strongly',
+    'The problem in one real example', 'The job', 'How people fail today', 'Who asked, and how strongly',
     "How many, and what's at stake", 'Competing solutions'] },
   { file: 'design', label: 'Design', required: true, headings: [
     'Today and proposed', 'Solution space', 'Decisions to challenge', 'Bets and risks',
     'How it fails for the user', 'Lines we hold', "What we deliberately don't build"] },
   { file: 'screens', label: 'Screens', required: false, headings: ['How to read these screens'] },
   { file: 'plan', label: 'Plan', required: true, headings: [
-    'Build weeks', 'What customers see', 'Launch Readiness Check', 'What sets each date',
+    'Acceptance criteria', 'Build weeks', 'What customers see', 'Launch Readiness Check', 'What sets each date',
     'What could move the dates'] },
   { file: 'decisions', label: 'Decisions', required: true, headings: [
     'Decision log', 'Success measures', "Who's told what, and when"] },
@@ -65,6 +72,7 @@ const STATUS_FIELDS = ['status', 'owner', 'approver', 'advances', 'serves', 'tra
 const BADGES = {
   'live': 'live', 'in testing': 'test', 'built, off': 'off', 'working example': 'example',
   'mock-up': 'mock', 'proposed': 'proposed', 'decided': 'live', 'open': 'open', 'waiting': 'off',
+  'one-way': 'oneway', 'two-way': 'twoway',
 };
 const AC_COLUMNS = ['#', 'who', 'does this', 'sees this', 'where to look', 'ships'];
 const FAILURE_TYPES = ['hard', 'soft', 'silent', 'adoption'];
@@ -136,6 +144,24 @@ function makeRenderer(ctx) {
     const kind = head[0].toLowerCase();
     if (kind === 'tile') {
       return `<div class="tiles">${body.map((r) => `<div class="tile"><div class="tile-label">${inline(r[0] || '')}</div><div class="tile-answer">${inline(r[1] || '')}</div><div class="tile-detail">${inline(r[2] || '')}</div></div>`).join('')}</div>`;
+    }
+    if (kind === 'flow') {
+      const steps = body.filter((r) => !/^result$/i.test(r[0] || ''));
+      const result = body.find((r) => /^result$/i.test(r[0] || ''));
+      const side = (col, cls) => {
+        const cards = steps.map((r) => {
+          const changed = (r[1] || '') !== (r[2] || '');
+          return `<div class="flow-step${changed ? ` ${cls}` : ''}"><b>${inline(r[0] || '')}</b>${inline(r[col] || '')}</div>`;
+        }).join('<div class="flow-arrow" aria-hidden="true">↓</div>');
+        return `<div class="flow-col flow-${cls}"><h3>${inline(head[col] || '')}</h3>${cards}${result ? `<p class="flow-result">${inline(result[col] || '')}</p>` : ''}</div>`;
+      };
+      return `<div class="flow">${side(1, 'today')}${side(2, 'after')}</div>`;
+    }
+    if (kind === 'stat') {
+      return `<div class="stats">${body.map((r) => `<div class="stat"><span>${inline(r[0] || '')}</span>${inline(r[1] || '')}</div>`).join('')}</div>`;
+    }
+    if (kind === 'role') {
+      return `<div class="roles">${body.map((r) => `<div class="role"><div class="role-name">${inline(r[0] || '')}</div><div class="role-confirm">${inline(r[1] || '')}</div><div class="role-where">${inline(r[2] || '')}</div></div>`).join('')}</div>`;
     }
     const timeline = kind === 'timeline';
     const th = head.map((c) => `<th>${inline(c)}</th>`).join('');
@@ -281,14 +307,17 @@ export function check(srcDir) {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
       if (data.status && !/^draft$/i.test(data.status) && !data.approval_date) errors.push('index.md: past Draft, "approval_date" is required.');
-      const ac = tables.find((t) => AC_COLUMNS.every((c) => t.head.includes(c)));
-      if (!ac) errors.push('index.md: the acceptance criteria table needs the columns #, Who, Does this, Sees this, Where to look, Ships.');
-      else {
-        if (!ac.body.some((r) => /nothing changes/i.test(r.join(' ')))) errors.push('index.md: acceptance criteria need a "nothing changes" row for people outside the change.');
-        if (ac.body.length < 4) warn.push(`index.md: only ${ac.body.length} acceptance criteria; most projects need 8 to 12.`);
-        if (ac.body.length > 16) warn.push(`index.md: ${ac.body.length} acceptance criteria; rows may be too granular.`);
-      }
       if (!tables.some((t) => t.head[0] === 'tile')) errors.push('index.md: the Summary needs a tiles table (Tile | Answer | Detail).');
+      const flow = tables.find((t) => t.head[0] === 'flow');
+      if (!flow) errors.push('index.md: "Today and after" needs a Flow table (Flow | Today | After), one row per step.');
+      else if (!flow.body.some((r) => (r[1] || '') !== (r[2] || ''))) errors.push('index.md: the Flow table shows no step that changes.');
+      const unlock = tables.find((t) => t.head.some((c) => c.includes('who it unlocks')));
+      if (!unlock) errors.push('index.md: "What each step unlocks" needs a table with a "Who it unlocks" column, one row per step.');
+      if (!/serves|job[ -]spec/i.test((body.split(/^## The job this serves/m)[1] || '').split(/^## /m)[0])) errors.push('index.md: "The job this serves" should link the Job Spec it serves.');
+      if (!tables.some((t) => t.head[0] === 'role')) errors.push('index.md: "Check it by role" needs a Role table (Role | Confirm | Where).');
+      if (!/\[(one-way|two-way)\]/i.test(body)) errors.push('index.md: "Doors and risks" needs at least one choice marked [one-way] or [two-way].');
+      const words = body.replace(/^\|.*$/gm, '').split(/\s+/).filter(Boolean).length;
+      if (words > 900) warn.push(`index.md: about ${words} words outside tables; the Overview is a summary, so move detail to the other pages.`);
     }
     if (p.file === 'design') {
       const ft = tables.find((t) => t.body.some((r) => /silent/i.test(r[0] || '')));
@@ -296,6 +325,13 @@ export function check(srcDir) {
       else for (const f of FAILURE_TYPES) if (!ft.body.some((r) => new RegExp(f, 'i').test(r[0] || ''))) errors.push(`design.md: the failure table has no ${f} row.`);
     }
     if (p.file === 'plan') {
+      const ac = tables.find((t) => AC_COLUMNS.every((c) => t.head.includes(c)));
+      if (!ac) errors.push('plan.md: the acceptance criteria table needs the columns #, Who, Does this, Sees this, Where to look, Ships.');
+      else {
+        if (!ac.body.some((r) => /nothing changes/i.test(r.join(' ')))) errors.push('plan.md: acceptance criteria need a "nothing changes" row for people outside the change.');
+        if (ac.body.length < 4) warn.push(`plan.md: only ${ac.body.length} acceptance criteria; most projects need 8 to 12.`);
+        if (ac.body.length > 16) warn.push(`plan.md: ${ac.body.length} acceptance criteria; rows may be too granular.`);
+      }
       const phases = tables.find((t) => t.head.includes('exit criteria') && t.head.includes('rollback'));
       if (!phases) errors.push('plan.md: "What customers see" needs the phase table with Exit criteria and Rollback columns.');
     }

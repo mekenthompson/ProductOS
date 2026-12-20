@@ -76,9 +76,14 @@ Situation claims or an empty Deferrals table fails.
 pages as one proposal. Run `node tools/rfc-pages/build.mjs --check <folder>`
 first; every failure it prints is a finding. Then check what a machine cannot:
 
-- The Overview's headline says what changes for the customer, and the tiles
-  answer when we start, what customers get, what it takes and how the risk is
-  held.
+- The Overview works as the exec summary: someone who reads only that page
+  knows which job and vision outcome the project serves (and that it doesn't
+  change the job), which customers each step unlocks with the evidence,
+  what changes for people (the flow today and after shows the steps
+  that change), what changes underneath, what needs deciding by whom and
+  when, which choices are one-way doors and how each is held, and where
+  their role checks the detail. Detail repeated there instead of linked is a
+  finding; so is a one-way door with nothing holding it.
 - Each acceptance criterion is one action a person can take and observe, with
   where to look. None names a table, flag or function. Every failure mode on
   Design has at least one row guarding it.

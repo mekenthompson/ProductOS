@@ -122,3 +122,34 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
   main.wrap { display: block; }
   .hero { background: none; color: var(--ink); }
 }
+
+/* Today and after (Flow table) */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 18px; }
+.flow-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.flow-col h3 { margin: 0 0 10px; font-size: 17px; }
+.flow-today { border-top: 4px solid var(--warn); }
+.flow-after { border-top: 4px solid var(--ok); }
+.flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--page); font-size: 14.5px; line-height: 1.45; }
+.flow-step b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.flow-step.today { border-color: var(--warn); background: var(--warn-soft); }
+.flow-step.after { border-color: var(--ok); background: var(--ok-soft); }
+.flow-arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
+.flow-result { margin: 10px 0 0; font-weight: 600; font-size: 14.5px; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+.stat span { display: block; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 2px; }
+
+/* Check it by role */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.role { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.role-name { font-weight: 700; margin-bottom: 4px; }
+.role-confirm { font-size: 14.5px; margin-bottom: 6px; }
+.role-where { font-size: 14px; }
+
+/* Door badges */
+.b-oneway { background: var(--warn-soft); color: var(--warn); }
+.b-twoway { background: var(--ok-soft); color: var(--ok); }
+
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }

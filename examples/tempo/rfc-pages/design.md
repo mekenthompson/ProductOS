@@ -34,11 +34,11 @@ title: Design
 
 ## Decisions to challenge
 
-| Decision | Why | The alternative we considered |
-|---|---|---|
-| Ship a new availability view, not a wider calendar | The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly. | Expand the calendar with a "all locations" toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts. |
-| Check for conflicts at booking, not only when the view loads | Any read can lag. The booking is the moment a stale slot does damage. | Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking. |
-| Show leave and contracted hours in a fast-follow, not v1 | v1 must prove trust first. Leave data adds a source that can also go stale. | Include enrichment in v1 to compete with Gridline sooner (decision D2). |
+| Decision | Door | Why | The alternative we considered |
+|---|---|---|---|
+| Ship a new availability view, not a wider calendar | [two-way] | The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly. | Expand the calendar with a "all locations" toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts. |
+| Check for conflicts at booking, not only when the view loads | [two-way] | Any read can lag. The booking is the moment a stale slot does damage. | Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking. |
+| Show leave and contracted hours in a fast-follow, not v1 | [two-way] | v1 must prove trust first. Leave data adds a source that can also go stale. | Include enrichment in v1 to compete with Gridline sooner (decision D2). |
 
 ## Bets and risks
 

@@ -129,12 +129,45 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
   .hero { background: none; color: var(--ink); }
 }
 
+/* Today and after (Flow table) */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 18px; }
+.flow-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.flow-col h3 { margin: 0 0 10px; font-size: 17px; }
+.flow-today { border-top: 4px solid var(--warn); }
+.flow-after { border-top: 4px solid var(--ok); }
+.flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--page); font-size: 14.5px; line-height: 1.45; }
+.flow-step b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.flow-step.today { border-color: var(--warn); background: var(--warn-soft); }
+.flow-step.after { border-color: var(--ok); background: var(--ok-soft); }
+.flow-arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
+.flow-result { margin: 10px 0 0; font-weight: 600; font-size: 14.5px; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+.stat span { display: block; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 2px; }
+
+/* Check it by role */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.role { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.role-name { font-weight: 700; margin-bottom: 4px; }
+.role-confirm { font-size: 14.5px; margin-bottom: 6px; }
+.role-where { font-size: 14px; }
+
+/* Door badges */
+.b-oneway { background: var(--warn-soft); color: var(--warn); }
+.b-twoway { background: var(--ok-soft); color: var(--ok); }
+
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
 <nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html" aria-current="page">Customers</a><a href="design.html">Design</a><a href="screens.html">Screens</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
 <header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Customers</h1></div></header>
-<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#the-job">The job</a><a href="#how-people-fail-today">How people fail today</a><a href="#who-asked-and-how-strongly">Who asked, and how strongly</a><a href="#how-many-and-whats-at-stake">How many, and what's at stake</a><a href="#competing-solutions">Competing solutions</a></nav><article><h2 id="the-job">The job</h2>
+<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#the-problem-in-one-real-example">The problem in one real example</a><a href="#the-job">The job</a><a href="#how-people-fail-today">How people fail today</a><a href="#who-asked-and-how-strongly">Who asked, and how strongly</a><a href="#how-many-and-whats-at-stake">How many, and what's at stake</a><a href="#competing-solutions">Competing solutions</a></nav><article><h2 id="the-problem-in-one-real-example">The problem in one real example</h2>
+<p>A scheduler at a five-location operator needs to fill a Saturday shift that any of three sites could cover. Tempo shows one site at a time. She phones each site manager and builds a free-slot list in a spreadsheet. An hour later she books from it. The manager at one site had already placed that person locally, so the booking collides. She phones again to confirm, which is the call the view was meant to remove. This pattern came up in five discovery interviews at FitClub and BrightSmile (S1). &quot;Can't see across locations&quot; contacts are up 40% over two quarters (S2).</p>
+<h2 id="the-job">The job</h2>
 <blockquote><p><strong>When</strong> a scheduler is covering a gap that staff at more than one location could fill, <strong>they want to</strong> see everyone who is genuinely free right now in one place, <strong>so they can</strong> book it without chasing people for their availability first.</p></blockquote>
 <p>This RFC serves the <a href="../job-spec/">Job Spec</a>, the durable home of the job. <strong>Primary person:</strong> the scheduler at a multi-location operator. <strong>Also affected:</strong> location managers, whose local availability feeds the view, and the operator's admin.</p>
 <h2 id="how-people-fail-today">How people fail today</h2>

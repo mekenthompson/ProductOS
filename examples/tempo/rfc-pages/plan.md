@@ -4,6 +4,21 @@ title: Plan
 
 # Plan
 
+## Acceptance criteria
+
+| # | Who | Does this | Sees this | Where to look | Ships |
+|---|---|---|---|---|---|
+| A1 | Scheduler at an operator with 3 locations | Opens the availability view | Every location's staff and free slots in one grid, for the same time range. | Availability view | Week 2 |
+| A2 | Scheduler | Books a free slot from the view | The booking is made and appears in that location's calendar. No second screen. | Availability view, then the location calendar | Week 2 |
+| A3 | Location manager at one site | Marks a staff member booked at that site, then the scheduler reloads the view | The slot is no longer shown as free. guards: silent: no stale free slot | Availability view | Week 2 |
+| A4 | Scheduler, with a slot just taken at the source | Tries to book that slot from an open view | The booking is refused with a clear message, and the view updates. No double-booking is created. guards: silent: no stale free slot | Booking dialog, then the location calendar | Week 2 |
+| A5 | Scheduler, with one location's data unavailable | Opens the view | That location shows as "unknown", never as free. The other locations still load. guards: silent: unavailable shown as free | Availability view | Week 3 |
+| A6 | Scheduler, with a location the system cannot classify | Opens the view | That location shows as "unknown" with the same wording as A5. Its slots cannot be booked from the view. | Availability view | Week 3 |
+| A7 | Admin at operator A | Opens the view, and tries a direct link to operator B's view | Only operator A's staff appear. The direct link is refused. guards: availability never leaks across operators | Availability view, and the link | Week 2 |
+| A8 | Scheduler at the largest supported operator | Opens the view | The grid loads fast enough to be used as a live view, not run as a report. | Availability view, load-test results | Week 3 |
+| A9 | Scheduler at a single-location account | Uses Tempo as usual | Nothing changes. No new menu item, no new screen, no extra step. | Navigation and the calendar | Week 2 |
+| A10 | Scheduler in the first preview account | Books across locations for a week | Each booking that starts in the view is logged with its origin. A "left to reconcile" event is logged if they leave. | Booking log and dashboard | Week 3 |
+
 ## Build weeks
 
 | Timeline | Week 1 | Week 2 | Week 3 | Week 4 |

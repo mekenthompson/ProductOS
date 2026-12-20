@@ -135,15 +135,17 @@ The renderer is one file with no dependencies, so any team or agent can run it. 
 
 **Two layers, two speeds.** The durable specs ([Product Spec](../templates/product-spec.md), [Job Specs](../templates/job-spec.md), the anchors) are short and change rarely, through decision records. They keep long-running products and platforms aligned while many projects move through them. The page set is big, fast and temporary. It exists so people can collaborate, align and decide on one project, and it archives when the project ships. The page set links up to the Job Spec. It never restates or rewrites the job, and the job's wording never changes from inside an RFC.
 
+**The Overview is the exec summary.** Most people read only that page, so it condenses the whole RFC into a two-minute read and links out for the detail. It starts with the job the project serves and the vision outcome it moves: a project helps people do the job better, or removes what blocks them, but never changes the job. It says what each delivery step unlocks and for whom, with the evidence. It shows the user flow today and after, step by step, with the steps that change highlighted. It also covers what changes for each person, what changes underneath, the decisions we need, which choices are one-way doors (hard to reverse once customers or data depend on them) and which are two-way, and what engineering, design, sales and leadership should each check, and where.
+
 Use the same Status fields as the template, in the Overview's frontmatter, and set `serves:` to the Job Spec slug. Group the pages for readers as follows.
 
 | Page | RFC sections it carries |
 |---|---|
-| Overview | Status, TL;DR, the change by person, acceptance criteria, timeline, next steps |
-| Customers | The Job, How Users Fail Today (cite source IDs from Evidence), Competing Solutions |
+| Overview | Status and TL;DR as the exec summary: the user flow today and after, what changes by person and underneath, the decisions we need, one-way and two-way doors and the top risks, what each role should check; then timeline and next steps |
+| Customers | The problem in one real example, The Job, How Users Fail Today (cite source IDs from Evidence), Competing Solutions |
 | Design | User Failure Modes, Guardrails, Solution Space, Bets & Risks |
 | Screens (optional) | [Screens to review](#screens-to-review) |
-| Plan | Rollout, [dates](#dates-for-agent-built-work), preview phases, [outcome UAT](./agentic-delivery.md#the-outcome-uat-table) and links to phase release records |
+| Plan | Acceptance criteria as the [outcome UAT](./agentic-delivery.md#the-outcome-uat-table), Rollout, [dates](#dates-for-agent-built-work), preview phases and links to phase release records |
 | Decisions | User Success Modes including the commercial prediction, Open Questions, who's told |
 | Evidence | Evidence with source links and RICE confidence, Related |
 

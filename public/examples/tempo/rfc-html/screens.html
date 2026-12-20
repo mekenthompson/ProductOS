@@ -129,13 +129,44 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
   .hero { background: none; color: var(--ink); }
 }
 
+/* Today and after (Flow table) */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 18px; }
+.flow-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.flow-col h3 { margin: 0 0 10px; font-size: 17px; }
+.flow-today { border-top: 4px solid var(--warn); }
+.flow-after { border-top: 4px solid var(--ok); }
+.flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--page); font-size: 14.5px; line-height: 1.45; }
+.flow-step b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.flow-step.today { border-color: var(--warn); background: var(--warn-soft); }
+.flow-step.after { border-color: var(--ok); background: var(--ok-soft); }
+.flow-arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
+.flow-result { margin: 10px 0 0; font-weight: 600; font-size: 14.5px; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+.stat span { display: block; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 2px; }
+
+/* Check it by role */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.role { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.role-name { font-weight: 700; margin-bottom: 4px; }
+.role-confirm { font-size: 14.5px; margin-bottom: 6px; }
+.role-where { font-size: 14px; }
+
+/* Door badges */
+.b-oneway { background: var(--warn-soft); color: var(--warn); }
+.b-twoway { background: var(--ok-soft); color: var(--ok); }
+
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
 <nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html" aria-current="page">Screens</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
 <header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Screens</h1></div></header>
 <main class="wrap"><article><h2 id="how-to-read-these-screens">How to read these screens</h2>
-<p>These are proposals for design to test and challenge. Design owns the final layout and interaction; the <a href="index.html#acceptance-criteria">acceptance criteria</a> are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.</p>
+<p>These are proposals for design to test and challenge. Design owns the final layout and interaction; the <a href="plan.html#acceptance-criteria">acceptance criteria</a> are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.</p>
 <h3 id="unified-availability-view"><span class="badge b-mock">mock-up</span> Unified availability view</h3>
 <figure><img src="screen-availability.svg" alt="A grid of locations and staff against time, with free and booked cells and a legend"><figcaption>Rows are staff grouped by location. Free and booked cells share one time axis. The legend sits under the grid.</figcaption></figure>
 <div class="table-wrap"><table class=""><tbody><tr><td>Job it does</td><td>See everyone who is free across every location at once.</td></tr><tr><td>Today</td><td>One location at a time. The scheduler phones the rest and builds a spreadsheet.</td></tr><tr><td>Proposed</td><td>One grid: locations and staff down the side, time across the top, free and booked cells. Booking starts by selecting a free cell.</td></tr><tr><td>Smart default</td><td>Today, all locations, the scheduler's usual shift length. Most people change nothing.</td></tr><tr><td>Interaction guidance</td><td>Group by location. Keep the time axis shared. Show the data's age so the scheduler can see how current it is.</td></tr><tr><td>Worth challenging</td><td>Whether a grid or a ranked list of candidates serves the job better at 20+ staff.</td></tr></tbody></table></div>

@@ -26,9 +26,9 @@ title: Design
 
 ## Decisions to challenge
 
-| Decision | Why | The alternative we considered |
-|---|---|---|
-| {{…}} | {{…}} | {{…}} |
+| Decision | Door | Why | The alternative we considered |
+|---|---|---|---|
+| {{…}} | [one-way] or [two-way] | {{…}} | {{…}} |
 
 ## Bets and risks
 

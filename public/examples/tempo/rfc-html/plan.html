@@ -129,12 +129,45 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
   .hero { background: none; color: var(--ink); }
 }
 
+/* Today and after (Flow table) */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 18px; }
+.flow-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.flow-col h3 { margin: 0 0 10px; font-size: 17px; }
+.flow-today { border-top: 4px solid var(--warn); }
+.flow-after { border-top: 4px solid var(--ok); }
+.flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--page); font-size: 14.5px; line-height: 1.45; }
+.flow-step b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.flow-step.today { border-color: var(--warn); background: var(--warn-soft); }
+.flow-step.after { border-color: var(--ok); background: var(--ok-soft); }
+.flow-arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
+.flow-result { margin: 10px 0 0; font-weight: 600; font-size: 14.5px; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+.stat span { display: block; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 2px; }
+
+/* Check it by role */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.role { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.role-name { font-weight: 700; margin-bottom: 4px; }
+.role-confirm { font-size: 14.5px; margin-bottom: 6px; }
+.role-where { font-size: 14px; }
+
+/* Door badges */
+.b-oneway { background: var(--warn-soft); color: var(--warn); }
+.b-twoway { background: var(--ok-soft); color: var(--ok); }
+
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
 <nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html">Screens</a><a href="plan.html" aria-current="page">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
 <header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Plan</h1></div></header>
-<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#build-weeks">Build weeks</a><a href="#what-customers-see">What customers see</a><a href="#launch-readiness-check">Launch Readiness Check</a><a href="#what-sets-each-date">What sets each date</a><a href="#the-working-example">The working example</a><a href="#what-could-move-the-dates">What could move the dates</a></nav><article><h2 id="build-weeks">Build weeks</h2>
+<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#acceptance-criteria">Acceptance criteria</a><a href="#build-weeks">Build weeks</a><a href="#what-customers-see">What customers see</a><a href="#launch-readiness-check">Launch Readiness Check</a><a href="#what-sets-each-date">What sets each date</a><a href="#the-working-example">The working example</a><a href="#what-could-move-the-dates">What could move the dates</a></nav><article><h2 id="acceptance-criteria">Acceptance criteria</h2>
+<div class="table-wrap"><table class=""><thead><tr><th>#</th><th>Who</th><th>Does this</th><th>Sees this</th><th>Where to look</th><th>Ships</th></tr></thead><tbody><tr><td>A1</td><td>Scheduler at an operator with 3 locations</td><td>Opens the availability view</td><td>Every location's staff and free slots in one grid, for the same time range.</td><td>Availability view</td><td>Week 2</td></tr><tr><td>A2</td><td>Scheduler</td><td>Books a free slot from the view</td><td>The booking is made and appears in that location's calendar. No second screen.</td><td>Availability view, then the location calendar</td><td>Week 2</td></tr><tr><td>A3</td><td>Location manager at one site</td><td>Marks a staff member booked at that site, then the scheduler reloads the view</td><td>The slot is no longer shown as free. guards: silent: no stale free slot</td><td>Availability view</td><td>Week 2</td></tr><tr><td>A4</td><td>Scheduler, with a slot just taken at the source</td><td>Tries to book that slot from an open view</td><td>The booking is refused with a clear message, and the view updates. No double-booking is created. guards: silent: no stale free slot</td><td>Booking dialog, then the location calendar</td><td>Week 2</td></tr><tr><td>A5</td><td>Scheduler, with one location's data unavailable</td><td>Opens the view</td><td>That location shows as &quot;unknown&quot;, never as free. The other locations still load. guards: silent: unavailable shown as free</td><td>Availability view</td><td>Week 3</td></tr><tr><td>A6</td><td>Scheduler, with a location the system cannot classify</td><td>Opens the view</td><td>That location shows as &quot;unknown&quot; with the same wording as A5. Its slots cannot be booked from the view.</td><td>Availability view</td><td>Week 3</td></tr><tr><td>A7</td><td>Admin at operator A</td><td>Opens the view, and tries a direct link to operator B's view</td><td>Only operator A's staff appear. The direct link is refused. guards: availability never leaks across operators</td><td>Availability view, and the link</td><td>Week 2</td></tr><tr><td>A8</td><td>Scheduler at the largest supported operator</td><td>Opens the view</td><td>The grid loads fast enough to be used as a live view, not run as a report.</td><td>Availability view, load-test results</td><td>Week 3</td></tr><tr><td>A9</td><td>Scheduler at a single-location account</td><td>Uses Tempo as usual</td><td>Nothing changes. No new menu item, no new screen, no extra step.</td><td>Navigation and the calendar</td><td>Week 2</td></tr><tr><td>A10</td><td>Scheduler in the first preview account</td><td>Books across locations for a week</td><td>Each booking that starts in the view is logged with its origin. A &quot;left to reconcile&quot; event is logged if they leave.</td><td>Booking log and dashboard</td><td>Week 3</td></tr></tbody></table></div>
+<h2 id="build-weeks">Build weeks</h2>
 <div class="table-wrap"><table class="timeline"><thead><tr><th>Timeline</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr></thead><tbody><tr><td>Availability core, behind a flag</td><td class="bar bar-build"><span>build</span></td><td class="bar bar-build"><span>build</span></td><td></td><td></td></tr><tr><td>Conflict check at booking</td><td></td><td class="bar bar-build"><span>build</span></td><td></td><td></td></tr><tr><td>Screens and &quot;unknown&quot; state</td><td></td><td class="bar bar-build"><span>build</span></td><td class="bar bar-build"><span>build</span></td><td></td></tr><tr><td>Measures and alerts</td><td></td><td></td><td class="bar bar-build"><span>build</span></td><td></td></tr><tr><td>Load test at maximum operator size</td><td></td><td></td><td class="bar bar-build"><span>build</span></td><td class="bar bar-build"><span>build</span></td></tr></tbody></table></div>
 <p>Build bars merge with the flag off. Nothing reaches customers until a phase below starts.</p>
 <h2 id="what-customers-see">What customers see</h2>

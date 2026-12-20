@@ -6,7 +6,7 @@ title: Screens
 
 ## How to read these screens
 
-These are proposals for design to test and challenge. Design owns the final layout and interaction; the [acceptance criteria](index.md#acceptance-criteria) are what must hold. Figures in screenshots are illustrative.
+These are proposals for design to test and challenge. Design owns the final layout and interaction; the [acceptance criteria](plan.md#acceptance-criteria) are what must hold. Figures in screenshots are illustrative.
 
 ### [proposed] {{Screen name}}
 

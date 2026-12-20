@@ -6,6 +6,10 @@ title: Customers
 
 <!-- Who has the problem, and how do we know? How many, and how much is at stake? -->
 
+## The problem in one real example
+
+{{One real case: who, what they were trying to do, where it broke, what it cost. Cite the source ID from Evidence.}}
+
 ## The job
 
 > **When** {{situation}}, **they want to** {{motivation}}, **so they can** {{outcome}}.

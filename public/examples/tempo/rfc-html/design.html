@@ -129,6 +129,37 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
   .hero { background: none; color: var(--ink); }
 }
 
+/* Today and after (Flow table) */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 18px; }
+.flow-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.flow-col h3 { margin: 0 0 10px; font-size: 17px; }
+.flow-today { border-top: 4px solid var(--warn); }
+.flow-after { border-top: 4px solid var(--ok); }
+.flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--page); font-size: 14.5px; line-height: 1.45; }
+.flow-step b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.flow-step.today { border-color: var(--warn); background: var(--warn-soft); }
+.flow-step.after { border-color: var(--ok); background: var(--ok-soft); }
+.flow-arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
+.flow-result { margin: 10px 0 0; font-weight: 600; font-size: 14.5px; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+.stat span { display: block; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 2px; }
+
+/* Check it by role */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.role { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.role-name { font-weight: 700; margin-bottom: 4px; }
+.role-confirm { font-size: 14.5px; margin-bottom: 6px; }
+.role-where { font-size: 14px; }
+
+/* Door badges */
+.b-oneway { background: var(--warn-soft); color: var(--warn); }
+.b-twoway { background: var(--ok-soft); color: var(--ok); }
+
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -144,7 +175,7 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 <p><strong>Free to vary (design and engineering choose):</strong></p>
 <ul><li>How availability is aggregated and cached: push, pull or a materialised view.</li><li>The conflict-detection mechanism at the point of booking.</li><li>Whether the view is a new surface or an expansion of the existing calendar.</li><li>Layout, grouping and filtering.</li></ul>
 <h2 id="decisions-to-challenge">Decisions to challenge</h2>
-<div class="table-wrap"><table class=""><thead><tr><th>Decision</th><th>Why</th><th>The alternative we considered</th></tr></thead><tbody><tr><td>Ship a new availability view, not a wider calendar</td><td>The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly.</td><td>Expand the calendar with a &quot;all locations&quot; toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts.</td></tr><tr><td>Check for conflicts at booking, not only when the view loads</td><td>Any read can lag. The booking is the moment a stale slot does damage.</td><td>Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking.</td></tr><tr><td>Show leave and contracted hours in a fast-follow, not v1</td><td>v1 must prove trust first. Leave data adds a source that can also go stale.</td><td>Include enrichment in v1 to compete with Gridline sooner (decision D2).</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Decision</th><th>Door</th><th>Why</th><th>The alternative we considered</th></tr></thead><tbody><tr><td>Ship a new availability view, not a wider calendar</td><td><span class="badge b-twoway">two-way</span> </td><td>The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly.</td><td>Expand the calendar with a &quot;all locations&quot; toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts.</td></tr><tr><td>Check for conflicts at booking, not only when the view loads</td><td><span class="badge b-twoway">two-way</span> </td><td>Any read can lag. The booking is the moment a stale slot does damage.</td><td>Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking.</td></tr><tr><td>Show leave and contracted hours in a fast-follow, not v1</td><td><span class="badge b-twoway">two-way</span> </td><td>v1 must prove trust first. Leave data adds a source that can also go stale.</td><td>Include enrichment in v1 to compete with Gridline sooner (decision D2).</td></tr></tbody></table></div>
 <h2 id="bets-and-risks">Bets and risks</h2>
 <p><strong>[LB]</strong> Schedulers call to find out who is free. If they keep ringing to negotiate cover after using an accurate view, visibility only solves part of the job. We check this against observed shifts within 90 days.</p>
 <p><strong>[LB]</strong> We can keep the view current. One confirmed stale booking during the pilot disproves this. Stop and investigate immediately.</p>

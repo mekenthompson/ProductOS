@@ -27,6 +27,17 @@ For delivery set `serves` above and archive on shipment. A standing design recor
 
 [Three sentences. What changes for the customer? Which measure moves? Which constraint matters most?]
 
+## Today and after
+
+[The main person's flow, step by step, using a real example. Mark the steps that change.]
+
+| Step | Today | After |
+|---|---|---|
+| [Step] | [What happens today] | [What happens after] |
+| Result | [The outcome today, with its cost] | [The outcome after] |
+
+**What changes underneath:** [three to five technical changes in plain words, and what doesn't change.]
+
 ## The Job
 
 [Link the agreed Job Spec. Who does the work and who else is affected?]
@@ -82,6 +93,12 @@ Up to three bullets with source IDs and links, strongest first. What’s missing
 - **[S]** · [Supporting assumption and evidence.]
 - **Risk** · [Likelihood, impact and mitigation.]
 
+**Doors.** Mark each big choice one-way (hard to reverse once customers or data depend on it: a data model, an API contract, a price customers see) or two-way (a flag, a label, a layout). For each one-way door, say how it's held: a shadow run, a version, a gate.
+
+| Door | The choice | Why | How we hold it |
+|---|---|---|---|
+| One-way | [Choice] | [What depends on it] | [How it's held] |
+
 ## Rollout
 
 Add the [outcome UAT table](../guides/agentic-delivery.md#the-outcome-uat-table). Link rows to the Job Spec checks and include what stays unchanged for people outside the rollout.
@@ -93,6 +110,12 @@ Add the [outcome UAT table](../guides/agentic-delivery.md#the-outcome-uat-table)
 | Private preview | 5–10 trusted accounts | ON for opted-in | No SLA, no price shown, Preview label | `[leading indicator]` moving, guardrails quiet, two-week read says widen | Flag OFF same day, no data left behind |
 | Public preview | Opted-in customers | ON for self-selected | No SLA, indicative price shown, Preview label | Adoption ≥ [target], no critical issues, pricing evidence in | Flag OFF with notice to opted-in |
 | GA | All customers | ON by default | Standard SLA, price locked, label removed | Maintained for 30 days post-GA | Incident response only, then review |
+
+**What each step unlocks.** For each step, who it unblocks and the evidence, as facts. Say which steps stay internal and which reach customers.
+
+| Step and when | What ships | Who it unlocks | Evidence | What's at stake |
+|---|---|---|---|---|
+| [Step] | [What ships] | [Accounts or segment, or "nobody yet"] | [Source ID] | [Revenue or deal, or "not stated"] |
 
 Explain any change to [phase commitments](../product-playbook/release-phases.md#what-each-phase-commits-us-to). Run the [readiness check](../product-playbook/gates.md#gate-2-launch-readiness-check) before each phase.
 

@@ -4,6 +4,10 @@ title: Customers
 
 # Customers
 
+## The problem in one real example
+
+A scheduler at a five-location operator needs to fill a Saturday shift that any of three sites could cover. Tempo shows one site at a time. She phones each site manager and builds a free-slot list in a spreadsheet. An hour later she books from it. The manager at one site had already placed that person locally, so the booking collides. She phones again to confirm, which is the call the view was meant to remove. This pattern came up in five discovery interviews at FitClub and BrightSmile (S1). "Can't see across locations" contacts are up 40% over two quarters (S2).
+
 ## The job
 
 > **When** a scheduler is covering a gap that staff at more than one location could fill, **they want to** see everyone who is genuinely free right now in one place, **so they can** book it without chasing people for their availability first.

@@ -103,6 +103,17 @@ generic. Do not draft until every item below is settled and confirmed.
   user starts prescribing components or data models, reflect it back: is that
   a real constraint, or today's best guess that design should be free to
   beat?
+- **What each step unlocks.** For each delivery step: what ships, which
+  customers or opportunities it unblocks, and the evidence (a meeting, a
+  ticket, a support trend), with the money at stake only where a source
+  states it. Say which steps stay internal. Answer the obvious question
+  plainly ("after week 1, can the first account use it?") and name what
+  else must land first. Requests are evidence, never the design.
+- **Today and after.** The main person's flow, step by step, on a real
+  example: what they do today and where it breaks, and what they do after.
+  Then three to five technical changes in plain words, and what doesn't
+  change. This becomes the top of the exec summary, so push for the real
+  example and the real cost.
 - **What changes, by person.** Everyone the change touches, not only the
   primary persona: what each does today, including the workaround, and what
   they do after. A person whose day gets worse is a finding, not a footnote.
@@ -113,9 +124,12 @@ generic. Do not draft until every item below is settled and confirmed.
   you are least sure (worth challenging). Prefer one smart default to a
   setting; offer complexity only to the people who opt into it. These are
   proposals for design to test, never a layout to copy.
-- **Decisions to challenge.** The calls already made that a reviewer should
-  push on: the decision, why, and the alternative considered. A decision with
-  no alternative written down was not a decision.
+- **Decisions to challenge, and doors.** The calls already made that a
+  reviewer should push on: the decision, why, and the alternative considered.
+  A decision with no alternative written down was not a decision. Mark each
+  one-way (hard to reverse once customers or data depend on it: a data model,
+  an API contract, a price or promise customers see) or two-way (a flag, a
+  label, a layout), and for every one-way door get how it's held.
 - **Acceptance criteria (the outcome UAT).** Each row is one test a person
   runs on a test account: who (a role, set up for the test), does this (one
   action), sees this (what they observe, including what must not happen),
@@ -184,9 +198,17 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
 
 - **Write markdown only.** Agents and reviewers work on the markdown; the
   HTML is rendered from it and never edited.
-- **Overview first, for the busiest reader.** The headline says what changes
-  for the customer, not what is built. The four tiles answer when we start,
-  what customers get, what it takes, and how we hold the risk.
+- **The Overview is the exec summary, for the busiest reader.** Write it
+  last, once the other pages exist, and condense them into a two-minute read:
+  the headline (what changes for the customer, not what is built), the four
+  tiles, the job this serves (the job, the vision it moves, and that the
+  project doesn't change the job), what each step unlocks for whom, the
+  user flow today and after (a Flow table on the real example,
+  plus Stat cards for the simplification), what changes by person and
+  underneath, the decisions we need, the one-way and two-way doors with the
+  top risks, and what engineering, design, sales and leadership should each
+  check and where (a Role table). Detail lives on the other pages; the
+  Overview links to it.
 - **Screens.** Use real screenshots from the working example when one
   exists; otherwise draw plain wireframes. Mark every card live, working
   example, mock-up or proposed, and say that figures are illustrative.

@@ -24,9 +24,41 @@ Schedulers at multi-location operators phone each site and build a free-slot pic
 | What it takes | Three weeks of build, two engineers | Indicative. Engineering may keep, change or replace any part. |
 | How we hold the risk | Flag, private preview, one-step rollback | The risk that matters is a stale free slot. A conflict check at booking and a booking-conflict alert above 0.1% contain it. |
 
-## The problem in one real example
+## The job this serves
 
-A scheduler at a five-location operator needs to fill a Saturday shift that any of three sites could cover. Tempo shows one site at a time. She phones each site manager and builds a free-slot list in a spreadsheet. An hour later she books from it. The manager at one site had already placed that person locally, so the booking collides. She phones again to confirm, which is the call the view was meant to remove. This pattern came up in five discovery interviews at FitClub and BrightSmile (S1). "Can't see across locations" contacts are up 40% over two quarters (S2).
+> **When** a scheduler is covering a gap that staff at more than one location could fill, **they want to** see everyone who is genuinely free right now in one place, **so they can** book it without chasing people for their availability first.
+
+- **The job:** [`see-everyones-free-time-at-once`](../job-spec.md) (S5).
+- **The vision it moves:** [`cross-location-visibility`](../product-spec.md), the share of cross-location bookings that start in one view, from 30% toward 75%.
+- **How this project moves it:** it gives schedulers that one view, and makes it safe to book from.
+- **What it doesn't change:** the job. Schedulers still fill shifts across sites; this project removes the phoning around.
+
+## Today and after
+
+The Saturday shift from [Customers](customers.md#the-problem-in-one-real-example), today and after. The highlighted steps are the ones that change.
+
+| Flow | Today | After |
+|---|---|---|
+| Needs cover | A shift any of three sites could fill. | A shift any of three sites could fill. |
+| Finds who's free | Phones each site manager and builds a spreadsheet. | Opens one view of every site's current availability. |
+| Books | Books from a list that's an hour old. | Books from the view. A conflict check runs at the moment of booking. |
+| Confirms | Phones again, because the list may be stale. | No call. If a slot was just taken, the booking says so and she picks another. |
+| Result | A collision with a local booking, and the call the view was meant to remove. | One booking, no calls, nothing double-booked. |
+
+| Stat | Meaning |
+|---|---|
+| 3 calls → 0 | to fill a shift across three sites |
+| 1 site → every site | in one view, for one operator only |
+| 40% more contacts | "can't see across locations", the support trend we expect to fall (S2) |
+
+## What each step unlocks
+
+| Step and when | What ships | Who it unlocks | Evidence | What's at stake |
+|---|---|---|---|---|
+| Weeks 1–2, internal | The view and the conflict check, flag off | Nobody yet. Staff test it on test accounts. | | |
+| Week 3, private preview | The view, "unknown" state, measures | Five accounts, including FitClub and BrightSmile | Interviews at both (S1); FitClub renewal call names Gridline (S3) | FitClub $120k ARR renews 2026-09-30; BrightSmile $60k expansion, at risk (S4) |
+| Public preview | The same, for opted-in accounts | Multi-location accounts who opt in, including CityCare once its third site opens | Support contacts up 40% at 3+ location accounts (S2) | CityCare $35k potential (S4) |
+| GA | On by default | All multi-location accounts | Gridline named in three of the last eight renewal calls (S3) | Not stated beyond the accounts above |
 
 ## What changes, by person
 
@@ -36,20 +68,47 @@ A scheduler at a five-location operator needs to fill a Saturday shift that any 
 | Location manager | Gets phone calls asking who is free. Keeps availability current in Tempo as usual. | Gets fewer calls. Changes to local availability appear in the view with no extra step. |
 | Operator's admin | Has no cross-location view and no setting to control one. | Sees the view for their operator only. Nothing to configure for GA. |
 
-## Acceptance criteria
+## What changes underneath
 
-| # | Who | Does this | Sees this | Where to look | Ships |
-|---|---|---|---|---|---|
-| A1 | Scheduler at an operator with 3 locations | Opens the availability view | Every location's staff and free slots in one grid, for the same time range. | Availability view | Week 2 |
-| A2 | Scheduler | Books a free slot from the view | The booking is made and appears in that location's calendar. No second screen. | Availability view, then the location calendar | Week 2 |
-| A3 | Location manager at one site | Marks a staff member booked at that site, then the scheduler reloads the view | The slot is no longer shown as free. guards: silent: no stale free slot | Availability view | Week 2 |
-| A4 | Scheduler, with a slot just taken at the source | Tries to book that slot from an open view | The booking is refused with a clear message, and the view updates. No double-booking is created. guards: silent: no stale free slot | Booking dialog, then the location calendar | Week 2 |
-| A5 | Scheduler, with one location's data unavailable | Opens the view | That location shows as "unknown", never as free. The other locations still load. guards: silent: unavailable shown as free | Availability view | Week 3 |
-| A6 | Scheduler, with a location the system cannot classify | Opens the view | That location shows as "unknown" with the same wording as A5. Its slots cannot be booked from the view. | Availability view | Week 3 |
-| A7 | Admin at operator A | Opens the view, and tries a direct link to operator B's view | Only operator A's staff appear. The direct link is refused. guards: availability never leaks across operators | Availability view, and the link | Week 2 |
-| A8 | Scheduler at the largest supported operator | Opens the view | The grid loads fast enough to be used as a live view, not run as a report. | Availability view, load-test results | Week 3 |
-| A9 | Scheduler at a single-location account | Uses Tempo as usual | Nothing changes. No new menu item, no new screen, no extra step. | Navigation and the calendar | Week 2 |
-| A10 | Scheduler in the first preview account | Books across locations for a week | Each booking that starts in the view is logged with its origin. A "left to reconcile" event is logged if they leave. | Booking log and dashboard | Week 3 |
+- **One availability view per operator:** reads every location's current availability, scoped to that operator on the server.
+- **A conflict check at booking:** the booking is refused if the slot changed at the source, so a stale view can't double-book.
+- **"Unknown" is a state:** a location whose data is unavailable shows as unknown and can't be booked from the view.
+- **Measures:** each booking records whether it started in the view, and a reconciliation event when the scheduler leaves to check.
+
+**What doesn't change:** each location's calendar, how managers keep availability current, and anything for single-location accounts. How availability is aggregated is free for engineering to choose. [The design](design.md)
+
+## Decisions we need
+
+| Decision | Our recommendation | Owner | Due |
+|---|---|---|---|
+| How fresh must the view be? (D1) | Seconds, not minutes; the conflict check covers the gap. | Tech lead | 2026-02-19 |
+| A new surface, or an expanded calendar? (D5) | A new surface behind a flag. | Design lead | 2026-02-19 |
+| Leave and contracted hours in v1? (D2) | No. Fast-follow once the view has earned trust. | Head of Product | 2026-02-26 |
+| Will FitClub run the private preview? (D4) | Ask at the next account review; line up a second account. | PM, Scheduling | 2026-02-26 |
+
+[All decisions](decisions.md)
+
+## Doors and risks
+
+Our assessment, for engineering to confirm at the design review.
+
+| Door | The choice | Why | How we hold it |
+|---|---|---|---|
+| [one-way] | Showing schedulers a slot as free | Once they book from the view without calling, one stale slot breaks their trust in it. | Conflict check at booking, a booking-conflict alert above 0.1%, and a stop trigger on the first confirmed stale booking in preview. |
+| [one-way] | Availability scoped per operator | A leak across operators can't be taken back. | Enforced on the server, tested by acceptance criterion A7, never left to the screen. |
+| [two-way] | A new view rather than a wider calendar | Behind a flag; switching it off returns everyone to the calendar. | The flag, and a one-step rollback in each phase. |
+| [two-way] | How availability is aggregated and cached | Internal; can be replaced without customers noticing. | Free to vary in the solution space. |
+
+**Top risks:** a stale read causes a double-booking, held by the conflict check and the private preview on real data. Aggregation is too slow at the largest operators, held by a load test before public preview and degrading to "unknown". Schedulers don't trust a view they didn't build, held by watching for confirmation calls in preview. [Risks and failure modes](design.md#bets-and-risks)
+
+## Check it by role
+
+| Role | Confirm | Where |
+|---|---|---|
+| Engineering | The freshness target, the conflict check and the load at the largest operator. | [Design](design.md), [acceptance criteria](plan.md#acceptance-criteria) |
+| Design | The view, the conflict at booking, and the "unknown" state. | [Screens](screens.md) |
+| Sales and support | What preview accounts see and when; promise no end to calls until GA. | [What customers see](plan.md#what-customers-see), [Customers](customers.md) |
+| Leadership | Decisions D1, D2 and D5, and the preview gate. | [Decisions](decisions.md), [Plan](plan.md) |
 
 ## Timeline
 
@@ -73,10 +132,3 @@ Build finishes in week 3. Private preview starts when the Launch Readiness Check
 4. **Build the core behind a flag.** Merged with the flag off.
 5. **Product runs the acceptance criteria.** On a test account, recorded pass or fail.
 6. **Switch on progressively.** Private preview, then public preview, then GA, each after the readiness check.
-
-## Read next, by role
-
-- **Engineering:** [Design](design.md), then [Plan](plan.md).
-- **Design:** [Screens](screens.md), then [Customers](customers.md).
-- **Leadership:** [Decisions](decisions.md).
-- **Anyone checking a number:** [Evidence](evidence.md).
