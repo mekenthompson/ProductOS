@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screens · Tempo: one view of everyone's free time</title>
+<style>/* RFC page set: base styles. Override the variables in a --theme file for your brand. */
+:root {
+  --accent: #1466f8;
+  --accent-deep: #0b2b6b;
+  --accent-soft: #dce8ff;
+  --ink: #0b1120;
+  --muted: #4a5468;
+  --line: #dde3ee;
+  --surface: #f4f6fb;
+  --page: #ffffff;
+  --hero-ink: #ffffff;
+  --ok: #1f7a4d; --ok-soft: #dff3e8;
+  --warn: #8a5a00; --warn-soft: #fff1d6;
+  --off: #4a5468; --off-soft: #e8ecf3;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #9ec0ff; --accent-deep: #0a1f52; --accent-soft: #14264d;
+    --ink: #e8edf7; --muted: #a9b3c6; --line: #2a3447; --surface: #151b27; --page: #0e131d;
+    --ok: #7ad3a3; --ok-soft: #12321f; --warn: #f2c66b; --warn-soft: #3a2c0c; --off: #a9b3c6; --off-soft: #222b3b;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--surface); padding: 14px; border-radius: var(--radius); overflow-x: auto; }
+pre code { background: none; padding: 0; }
+
+/* Page tabs */
+.tabs { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
+.tabs .wrap { display: flex; gap: 4px; align-items: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.tabs .rfc-name { font-weight: 700; margin-right: 12px; padding: 12px 0; color: var(--ink); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
+.tabs a { padding: 12px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+
+/* Header */
+.hero { background: var(--accent-deep); color: var(--hero-ink); padding: 36px 0 30px; }
+@media (prefers-color-scheme: light) { .hero { background: linear-gradient(135deg, var(--accent-deep), var(--accent)); } }
+.hero.small { padding: 22px 0 18px; }
+.hero .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; opacity: .85; }
+.hero h1 { margin: 6px 0 8px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; }
+.hero.small h1 { font-size: 26px; margin-bottom: 0; }
+.hero .headline { font-size: 19px; max-width: 70ch; margin: 0 0 16px; }
+.hero a { color: inherit; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; opacity: .95; }
+.status b { font-weight: 600; opacity: .75; margin-right: 4px; }
+
+/* Body */
+main.wrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; padding-top: 28px; padding-bottom: 40px; }
+main.wrap:not(:has(.toc)) { grid-template-columns: minmax(0, 1fr); }
+.toc { position: sticky; top: 64px; align-self: start; display: flex; flex-direction: column; gap: 2px; font-size: 14px; border-left: 2px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; padding: 4px 12px; }
+.toc a:hover { color: var(--ink); }
+article { min-width: 0; max-width: 860px; }
+article h2 { font-size: 24px; margin: 40px 0 10px; padding-top: 8px; scroll-margin-top: 60px; }
+article h2:first-child { margin-top: 0; }
+article h3 { font-size: 18px; margin: 28px 0 8px; scroll-margin-top: 60px; }
+article p, article li { max-width: 75ch; }
+article li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0 20px; border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+
+/* Summary tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.tile-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tile-answer { font-size: 19px; font-weight: 700; margin: 4px 0 6px; line-height: 1.3; }
+.tile-detail { font-size: 14.5px; color: var(--muted); }
+
+/* Timeline */
+table.timeline td.bar { padding: 6px 4px; }
+table.timeline td.bar span { display: block; border-radius: 6px; padding: 4px 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+table.timeline td.bar-build span { background: var(--accent-soft); color: var(--accent-deep); }
+table.timeline td.bar-preview span { background: var(--warn-soft); color: var(--warn); }
+table.timeline td.bar-live span { background: var(--ok-soft); color: var(--ok); }
+@media (prefers-color-scheme: dark) { table.timeline td.bar-build span { color: var(--accent); } }
+
+/* Badges */
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+.b-live { background: var(--ok-soft); color: var(--ok); }
+.b-test, .b-open { background: var(--warn-soft); color: var(--warn); }
+.b-off, .b-mock { background: var(--off-soft); color: var(--off); }
+.b-example, .b-proposed { background: var(--accent-soft); color: var(--accent-deep); }
+@media (prefers-color-scheme: dark) { .b-example, .b-proposed { color: var(--accent); } }
+
+/* Callouts */
+.callout { margin: 18px 0; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); border-left: 4px solid var(--accent); }
+.callout-title { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.callout p { margin: 6px 0; }
+.c-warning, .c-caution { border-left-color: var(--warn); }
+.c-tip { border-left-color: var(--ok); }
+
+/* Figures (screens) */
+figure { margin: 16px 0 22px; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding-top: 14px; padding-bottom: 40px; }
+
+@media (max-width: 820px) {
+  main.wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+  .wrap { padding: 0 16px; }
+  .tabs .rfc-name { display: none; }
+}
+@media print {
+  .tabs, .toc { display: none; }
+  main.wrap { display: block; }
+  .hero { background: none; color: var(--ink); }
+}
+
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html" aria-current="page">Screens</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
+<header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Screens</h1></div></header>
+<main class="wrap"><article><h2 id="how-to-read-these-screens">How to read these screens</h2>
+<p>These are proposals for design to test and challenge. Design owns the final layout and interaction; the <a href="index.html#acceptance-criteria">acceptance criteria</a> are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.</p>
+<h3 id="unified-availability-view"><span class="badge b-mock">mock-up</span> Unified availability view</h3>
+<figure><img src="screen-availability.svg" alt="A grid of locations and staff against time, with free and booked cells and a legend"><figcaption>Rows are staff grouped by location. Free and booked cells share one time axis. The legend sits under the grid.</figcaption></figure>
+<div class="table-wrap"><table class=""><tbody><tr><td>Job it does</td><td>See everyone who is free across every location at once.</td></tr><tr><td>Today</td><td>One location at a time. The scheduler phones the rest and builds a spreadsheet.</td></tr><tr><td>Proposed</td><td>One grid: locations and staff down the side, time across the top, free and booked cells. Booking starts by selecting a free cell.</td></tr><tr><td>Smart default</td><td>Today, all locations, the scheduler's usual shift length. Most people change nothing.</td></tr><tr><td>Interaction guidance</td><td>Group by location. Keep the time axis shared. Show the data's age so the scheduler can see how current it is.</td></tr><tr><td>Worth challenging</td><td>Whether a grid or a ranked list of candidates serves the job better at 20+ staff.</td></tr></tbody></table></div>
+<h3 id="booking-a-slot-that-changed-at-the-source"><span class="badge b-mock">mock-up</span> Booking a slot that changed at the source</h3>
+<figure><img src="screen-conflict.svg" alt="A booking dialog refusing a slot that was just taken, with alternatives offered"><figcaption>The conflict is caught at booking. The scheduler sees why, and gets alternatives, not a dead end.</figcaption></figure>
+<div class="table-wrap"><table class=""><tbody><tr><td>Job it does</td><td>Keep a stale slot from becoming a double-booking.</td></tr><tr><td>Today</td><td>The scheduler phones to confirm before booking. A collision shows up later.</td></tr><tr><td>Proposed</td><td>The booking checks the source at the moment of booking. If the slot was taken, the dialog says so and offers the nearest free slots. The grid refreshes behind it.</td></tr><tr><td>Smart default</td><td>The nearest alternatives at the same location, then other locations.</td></tr><tr><td>Interaction guidance</td><td>Say what changed, in plain words. Never create the booking and flag it later.</td></tr><tr><td>Worth challenging</td><td>Whether to name who took the slot, given location manager privacy.</td></tr></tbody></table></div>
+<h3 id="a-location-whose-data-is-unavailable"><span class="badge b-mock">mock-up</span> A location whose data is unavailable</h3>
+<figure><img src="screen-unknown.svg" alt="A grid where one location's rows are hatched and labelled unknown"><figcaption>The unavailable location is hatched and labelled unknown. It is never drawn as free.</figcaption></figure>
+<div class="table-wrap"><table class=""><tbody><tr><td>Job it does</td><td>Stay honest when we cannot see a site.</td></tr><tr><td>Today</td><td>Not applicable. The scheduler sees one site.</td></tr><tr><td>Proposed</td><td>The affected location's rows are hatched and labelled &quot;unknown&quot;, with a retry. Its cells cannot be booked from the view. The other locations work as normal.</td></tr><tr><td>Smart default</td><td>Retry in the background. Clear the state when data returns.</td></tr><tr><td>Interaction guidance</td><td>Make &quot;unknown&quot; look unlike both free and booked. Do not rely on colour alone.</td></tr><tr><td>Worth challenging</td><td>Whether a long outage should push the scheduler to phone that site, and how.</td></tr></tbody></table></div></article></main>
+<footer class="wrap"><p>Rendered from <code>screens.md</code>. Edit the markdown, not this page.</p></footer>
+</body>
+</html>

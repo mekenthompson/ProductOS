@@ -1,0 +1,84 @@
+---
+title: Design
+---
+
+# Design
+
+## Today and proposed
+
+| Part | Today | Proposed |
+|---|---|---|
+| Availability | One location at a time. | One view across all of an operator's locations, for the same time range. |
+| Booking | Books from a single location's calendar. | Books from the view. A conflict check runs at the moment of booking. |
+| A location with no data | Not applicable. The scheduler sees one site. | Shown as "unknown". Never shown as free. |
+| Scope | Per location, per operator. | Per operator, enforced server-side. No cross-operator view. |
+| Single-location accounts | The calendar. | The calendar. Nothing changes. |
+
+## Solution space
+
+**The solution must:**
+- Present current availability across all of one operator's locations in a single view.
+- Reflect a source change fast enough that a scheduler trusts the view without re-confirming.
+- Let the scheduler book or place a shift directly from the view.
+- Degrade a temporarily unavailable location to "unknown", not to "free".
+
+**The solution must not:**
+- Show a slot as free that is already taken at the source.
+- Expose any availability across operator boundaries.
+
+**Free to vary (design and engineering choose):**
+- How availability is aggregated and cached: push, pull or a materialised view.
+- The conflict-detection mechanism at the point of booking.
+- Whether the view is a new surface or an expansion of the existing calendar.
+- Layout, grouping and filtering.
+
+## Decisions to challenge
+
+| Decision | Why | The alternative we considered |
+|---|---|---|
+| Ship a new availability view, not a wider calendar | The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly. | Expand the calendar with a "all locations" toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts. |
+| Check for conflicts at booking, not only when the view loads | Any read can lag. The booking is the moment a stale slot does damage. | Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking. |
+| Show leave and contracted hours in a fast-follow, not v1 | v1 must prove trust first. Leave data adds a source that can also go stale. | Include enrichment in v1 to compete with Gridline sooner (decision D2). |
+
+## Bets and risks
+
+**[LB]** Schedulers call to find out who is free. If they keep ringing to negotiate cover after using an accurate view, visibility only solves part of the job. We check this against observed shifts within 90 days.
+
+**[LB]** We can keep the view current. One confirmed stale booking during the pilot disproves this. Stop and investigate immediately.
+
+**[S]** Showing leave and contracted hours could help us compete with Gridline. We check this in renewal conversations.
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Stale reads cause a visible double-booking | Med | High | Conflict check at booking. Private preview on real data before GA. |
+| Aggregation is too slow at the largest operators | Med | Med | Load-test at maximum supported size before public preview. Degrade to "unknown" rather than time out. |
+| Schedulers do not trust any view they did not build | Low | High | Watch for continued confirmation calls in private preview. Pivot if they persist. |
+
+## How it fails for the user
+
+| Failure | What the person experiences | Suspected cause | How we detect it |
+|---|---|---|---|
+| Hard | The view will not load, or shows only one location. | Aggregation query times out at large operators. | View load errors. p95 latency alert. |
+| Soft | The view shows every location side by side, but the scheduler still reconciles by eye. | We moved the phone calls into the product instead of removing them. | Bookings still preceded by a reconciliation event. No drop in confirmation calls. |
+| Silent | The view shows a slot free, the scheduler books it, and it was already taken at the source. | A stale read: the view lagged a source change. Or an unavailable location shown as free. | Booking-conflict rate above 0.1%. A stale-slot report from a customer. |
+| Adoption | Schedulers never open the view and keep phoning. | The view is buried, or setup friction blocks first use. | Low view-open rate at multi-location accounts. |
+
+Watch for two traps. View-opens can rise while confirmation calls do not fall, which means the view is a second thing to check. And time on the availability screen can drop because the scheduler now books in seconds. That is success.
+
+**Stop or pivot:** a pivot trigger at 60 days after GA if schedulers open the view but the reconciliation-free rate has not moved at 3+ location accounts. A stop trigger if they keep phoning to confirm while the view is live and correct. That means the job is about control, not visibility.
+
+## Lines we hold
+
+| Principle or invariant | The yes/no check |
+|---|---|
+| `no-stale-free-slot` | Can the view ever show a slot as free that is taken at the source? |
+| `availability-never-leaks-across-operators` | Could operator A ever see operator B's availability, on any surface? |
+| The view is trustworthy by default | Would a scheduler book from it without a confirmation call? |
+| The product removes coordination work, it does not relocate it | Did we delete a phone call, or move it on screen? |
+| Unavailable is not free | If a location's data is missing, does the view say "unknown"? |
+
+## What we deliberately don't build
+
+- A staff-messaging channel in the view. It becomes a different product.
+- Cross-operator availability sharing. It breaks the leak invariant.
+- AI-suggested schedules. Deferred until availability data quality is proven.

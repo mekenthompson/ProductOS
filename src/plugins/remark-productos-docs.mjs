@@ -52,6 +52,8 @@ const PUBLISHED_ROOTS = [
 // base prefix, no leading or trailing slash).
 const ROUTE_OVERRIDES = {
   'examples/tempo/README.md': 'examples/tempo',
+  'examples/tempo/rfc-pages/index.md': 'examples/tempo/rfc-pages',
+  'templates/rfc-pages/index.md': 'templates/rfc-pages',
   'examples/tempo/strategy/README.md': 'examples/tempo/strategy',
   'examples/tempo/strategy/STRATEGY.md': 'examples/tempo/strategy/plan',
   'skills/amend-durable-doc/SKILL.md': 'skills/amend-durable-doc',

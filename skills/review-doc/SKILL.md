@@ -44,6 +44,7 @@ checklist applies:
 |---|---|---|
 | `job:` | Job Spec (durable) | [templates/job-spec.md](../../templates/job-spec.md) |
 | `serves:` (on an RFC shape) | Ship-coupled RFC | [templates/rfc.md](../../templates/rfc.md) |
+| `serves:` in an `index.md` beside customers.md, design.md, plan.md… | RFC page set | [templates/rfc-pages/](../../templates/rfc-pages/index.md) |
 | `backs:` | Design record backing an invariant | [templates/rfc.md](../../templates/rfc.md) |
 | North Star / outcomes / job index | Product Spec | [templates/product-spec.md](../../templates/product-spec.md) |
 | Situation / Pillars / Deferrals | Strategy | [templates/strategy.md](../../templates/strategy.md) |
@@ -70,6 +71,23 @@ missing silent failure in Good / bad, or no Abandon signal fails regardless
 of stakes. An RFC with fewer than two evidenced struggling moments, or fewer
 than the four named user-failure modes, fails. A strategy with untagged
 Situation claims or an empty Deferrals table fails.
+
+**RFC page set:** review the markdown, never the rendered HTML, and read the
+pages as one proposal. Run `node tools/rfc-pages/build.mjs --check <folder>`
+first; every failure it prints is a finding. Then check what a machine cannot:
+
+- The Overview's headline says what changes for the customer, and the tiles
+  answer when we start, what customers get, what it takes and how the risk is
+  held.
+- Each acceptance criterion is one action a person can take and observe, with
+  where to look. None names a table, flag or function. Every failure mode on
+  Design has at least one row guarding it.
+- Screens are proposals: each card has a smart default and a "worth
+  challenging" line, and none prescribes a layout as a must.
+- Every date on Plan names the gate that sets it. A date padded with build
+  estimates is a finding.
+- Every number on any page has a source ID on Evidence.
+- The page set links its Job Spec and does not restate or change the job.
 
 Follow cited evidence to the specific answer. Flag broken or irrelevant
 references. Keep the decision, prediction and required checks explicit in

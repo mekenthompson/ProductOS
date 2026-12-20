@@ -19,7 +19,7 @@ Use the [size and risk of the work](../product-playbook/decision-framework.md) t
 
 - **Up to half a day** · A Quick Win can go in your tracker. Align with the Tech Lead or PM. No brief or RFC.
 - **Over half a day to two weeks** · Use the [one-page brief](../product-playbook/templates/lightweight-brief.md). The PM and Tech Lead agree the scope and checks.
-- **Over two weeks** · Write a [request for comments (RFC)](../templates/rfc.md), score the priority and get Head of Product approval. [See Tempo’s proposal](../examples/tempo/rfc.md).
+- **Over two weeks** · Write a [request for comments (RFC)](../templates/rfc.md), score the priority and get Head of Product approval. [See Tempo’s proposal](../examples/tempo/rfc.md). When many people need to align, or you built a working example first, write it as a [page set](../templates/rfc-pages/index.md) instead: markdown for agents, rendered to HTML for people. [See Tempo’s page set](../examples/tempo/rfc-pages/index.md).
 
 </details>
 

@@ -10,7 +10,8 @@ description: >
   Full Spec path, when turning an approved Job Spec into a delivery effort,
   or when someone says "write the RFC", "draft an RFC for this", "spec this
   initiative", "we need approval for this work", "turn this job spec into a
-  delivery plan", "write this up for sign-off". The rule: interview one
+  delivery plan", "write this up for sign-off", "make an RFC page set",
+  "turn this working example into a spec people can review". The rule: interview one
   question at a time; never draft until the Job Spec is confirmed and every
   evidence link is real. Unknowns become Open Questions with owners, never
   filled-in guesses. Part of ProductOS; pairs with create-job-spec (the
@@ -24,6 +25,12 @@ doc from approval through ship. It is not a spec tier of its own; it serves a
 durable [Job Spec](../../templates/job-spec.md) and archives when shipped. It
 answers "should we build this?" and "what must the build respect?" in one
 place, and leaves *how* open.
+
+It comes in two containers with the same sections: **one markdown file**, or a
+**page set** of linked markdown pages rendered to HTML for people to review
+(markdown for agents, HTML for humans). The durable Job Spec stays short and
+changes rarely; the RFC is where a team works fast on one project. The RFC
+links up to the job and never rewrites it.
 
 The one rule of this skill: **interview the user one question at a time until
 shared clarity, and never draft a section you cannot ground.** An RFC with
@@ -44,6 +51,10 @@ Read, in order:
   output shape.
 - Any **prior RFCs** against the same Job Spec: a retired approach is
   context the new RFC should narrate, not repeat.
+- Any **working example** (branches, a prototype running locally): read the
+  diffs, note every screen it touches, and size it, counting code and tests
+  apart and leaving out generated files. It is evidence of what is possible,
+  never the design of record.
 
 Also confirm the path is right: work of half a day to two weeks is a
 Lightweight brief, not an RFC; half a day is a Quick Win. Do not ceremonially
@@ -92,6 +103,26 @@ generic. Do not draft until every item below is settled and confirmed.
   user starts prescribing components or data models, reflect it back: is that
   a real constraint, or today's best guess that design should be free to
   beat?
+- **What changes, by person.** Everyone the change touches, not only the
+  primary persona: what each does today, including the workaround, and what
+  they do after. A person whose day gets worse is a finding, not a footnote.
+- **The screens that carry the job (design thinking).** For each key screen:
+  which part of the job it does, what the person does today, what is
+  proposed, the **smart default** (what is pre-set so most people never touch
+  it), the interaction guidance (how it behaves, not how it looks), and where
+  you are least sure (worth challenging). Prefer one smart default to a
+  setting; offer complexity only to the people who opt into it. These are
+  proposals for design to test, never a layout to copy.
+- **Decisions to challenge.** The calls already made that a reviewer should
+  push on: the decision, why, and the alternative considered. A decision with
+  no alternative written down was not a decision.
+- **Acceptance criteria (the outcome UAT).** Each row is one test a person
+  runs on a test account: who (a role, set up for the test), does this (one
+  action), sees this (what they observe, including what must not happen),
+  where to look, and when it ships. Outcomes, never implementation, so they
+  hold whatever engineering changes underneath. Always one "nothing changes"
+  row for people outside the change, a row for each fallback, and at least
+  one row guarding each failure mode named above. Eight to twelve rows.
 - **Bets, risks, rollout shape.** What are we assuming *about the customer*
   that, if wrong, makes the RFC wrong? Mark each assumption **[LB]**
   (load-bearing) or **[S]** (supporting), and for every [LB] get the 90-day
@@ -108,7 +139,20 @@ Anything still unknown at the end is an **Open Question with a named
 resolver**, and you say so. An RFC with honest open questions is approvable;
 an RFC with quietly invented answers is not.
 
-## Step 2: Write the RFC from the template
+## Step 2: Choose the container
+
+Ask the user, with a recommendation:
+
+- **One markdown file** when a few people will review it and there is no
+  working example. Fill [templates/rfc.md](../../templates/rfc.md).
+- **A page set** when many people need to align (engineering, design,
+  leadership, the teams who tell customers), or a working example exists
+  whose screens people should see. Copy
+  [templates/rfc-pages/](../../templates/rfc-pages/index.md).
+
+## Step 3: Write the RFC
+
+### One file
 
 Fill [templates/rfc.md](../../templates/rfc.md) exactly: Status table, TL;DR
 (three sentences), The Job (link the Job Spec; do not restate it), How Users
@@ -132,7 +176,38 @@ Rules that hold while writing:
   architectural rationale rather than delivering a job, that is the variant
   they want).
 
-## Step 3: Hand it to the gate
+### A page set
+
+Copy the seven templates into a folder named with a kebab-case slug, next to
+the Job Spec, and fill them. The sections are the RFC's, grouped for readers
+(see [Writing an RFC](../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages)).
+
+- **Write markdown only.** Agents and reviewers work on the markdown; the
+  HTML is rendered from it and never edited.
+- **Overview first, for the busiest reader.** The headline says what changes
+  for the customer, not what is built. The four tiles answer when we start,
+  what customers get, what it takes, and how we hold the risk.
+- **Screens.** Use real screenshots from the working example when one
+  exists; otherwise draw plain wireframes. Mark every card live, working
+  example, mock-up or proposed, and say that figures are illustrative.
+- **Plan.** Set each date by the gate that holds it (design review, code
+  review, a data check, pilot weeks, a notice period, another launch), not by
+  a build estimate. Show the build weeks and, beside them, the phases
+  customers see, each with exit criteria and rollback.
+- **Every number has a home on Evidence**, with a source ID other pages cite.
+  A number you could not get is listed as a gap.
+- **Roles, not names.** Customer requests are evidence, not the design.
+
+Then run the checker until it passes, and render:
+
+```
+node tools/rfc-pages/build.mjs --check <folder>
+node tools/rfc-pages/build.mjs <folder> <out> [--theme brand.css]
+```
+
+Open the rendered Overview at desktop and phone width before handing it on.
+
+## Step 4: Hand it to the gate
 
 Do not self-certify. Hand the draft to
 [review-doc](../review-doc/SKILL.md) as a **fresh process**, and give the
@@ -142,8 +217,9 @@ inside: whether your sections are answered or merely occupied.
 
 ## Output
 
-1. The RFC file, written next to its Job Spec (confirm the path with the
-   user), named with a kebab-case slug.
+1. The RFC, written next to its Job Spec (confirm the path with the user)
+   and named with a kebab-case slug: one file, or a page-set folder plus its
+   rendered HTML and the checker's ok.
 2. The up-anchor stated: which outcome it advances, which Job Spec it serves.
 3. The open questions listed with owners: the honest unknowns.
 4. The scoring handoff: remind the user that on approval the commercial
@@ -166,6 +242,8 @@ complete-looking RFC from the vague ask alone, it failed.
 ## Related
 
 - [RFC template](../../templates/rfc.md) -- the output shape this skill writes to
+- [RFC page-set templates](../../templates/rfc-pages/index.md) -- the page-set container, with the renderer in `tools/rfc-pages/`
+- [Tempo's RFC as a page set](../../examples/tempo/rfc-pages/index.md) -- the worked example
 - [Writing an RFC](../../guides/writing-an-rfc.md) -- lifecycle, paths, and approval
 - [create-job-spec](../create-job-spec/SKILL.md) -- the durable job this RFC serves; run it first if the Job Spec is missing
 - [review-doc](../review-doc/SKILL.md) -- the fresh-process gate this RFC exits through

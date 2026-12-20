@@ -122,11 +122,20 @@ The [template](../templates/rfc.md) has these sections. The order matters: it's 
 
 ### Can an RFC be a set of pages?
 
-Yes, when you built a working example with agents first (see [working example first](./agentic-delivery.md#working-example-first)). The RFC can be a set of linked pages instead of one markdown file. The sections stay the same. Only the container changes.
+Yes. When many people need to align (engineering, design, leadership, the teams who tell customers), or when you built a working example with agents first (see [working example first](./agentic-delivery.md#working-example-first)), write the RFC as a set of linked pages instead of one file. The sections stay the same. Only the container changes.
 
-Keep the Job Spec and an RFC index in the repo. Set `serves:` to the Job Spec slug in the index and link to the Job Spec from the Overview header. Use the same Status fields as the template on Overview.
+**Markdown for agents, HTML for humans.** You write each page in markdown, in the repo, from the [page-set templates](../templates/rfc-pages/index.md). Agents read, write and diff markdown well, and the history stays reviewable. A small renderer turns the folder into linked HTML pages for people to read, comment on and decide from: tiles, a timeline, status badges, screens with captions, and a tab for each page. Nobody edits the HTML. Change the markdown and render again.
 
-In the index, link directly to each section in template order. [Create the RFC](../skills/create-rfc/SKILL.md) and [review it](../skills/review-doc/SKILL.md) by following those links as one proposal. Group the pages for readers as follows.
+```
+node tools/rfc-pages/build.mjs --check rfcs/<slug>        # the page-set rules, mechanically
+node tools/rfc-pages/build.mjs rfcs/<slug> out/<slug>     # the HTML pages people review
+```
+
+The renderer is one file with no dependencies, so any team or agent can run it. Pass `--theme brand.css` to apply your brand. Host the output wherever your team reads pages: the docs site, a static host or a shared-page tool. [See Tempo's page set](../examples/tempo/rfc-pages/index.md) beside the [same RFC as one file](../examples/tempo/rfc.md).
+
+**Two layers, two speeds.** The durable specs ([Product Spec](../templates/product-spec.md), [Job Specs](../templates/job-spec.md), the anchors) are short and change rarely, through decision records. They keep long-running products and platforms aligned while many projects move through them. The page set is big, fast and temporary. It exists so people can collaborate, align and decide on one project, and it archives when the project ships. The page set links up to the Job Spec. It never restates or rewrites the job, and the job's wording never changes from inside an RFC.
+
+Use the same Status fields as the template, in the Overview's frontmatter, and set `serves:` to the Job Spec slug. Group the pages for readers as follows.
 
 | Page | RFC sections it carries |
 |---|---|
@@ -138,7 +147,9 @@ In the index, link directly to each section in template order. [Create the RFC](
 | Decisions | User Success Modes including the commercial prediction, Open Questions, who's told |
 | Evidence | Evidence with source links and RICE confidence, Related |
 
-At each approval, save a dated snapshot of the whole page set or permanent links to each approved revision alongside the live links in the index. Use the original approved prediction, assumptions and Confidence score at the [90-day review](../product-playbook/templates/post-launch-review.md).
+[Create the RFC](../skills/create-rfc/SKILL.md) and [review it](../skills/review-doc/SKILL.md) as one proposal. The checker covers what a machine can: every page and section present, the Status fields, an acceptance criteria table with a "nothing changes" row, all four failure modes, the phase table, owners and due dates on decisions, a status on every screen, links that resolve and no placeholder left. Judgement stays with the reviewer.
+
+At each approval, keep a dated copy of the rendered pages, or permanent links to each approved revision, beside the live pages. Use the original approved prediction, assumptions and Confidence score at the [90-day review](../product-playbook/templates/post-launch-review.md).
 
 ---
 

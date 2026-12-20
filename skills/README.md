@@ -24,7 +24,7 @@ You rarely need to name a skill. Each one declares the natural phrasings it
 triggers on, and Claude matches your ask against them:
 
 - *"Write a job spec for this"* → [create-job-spec](./create-job-spec/SKILL.md)
-- *"Write this up as an RFC"* / *"spec this initiative"* → [create-rfc](./create-rfc/SKILL.md)
+- *"Write this up as an RFC"* / *"spec this initiative"* / *"make an RFC page set"* → [create-rfc](./create-rfc/SKILL.md)
 - *"Define our outcomes and North Star"* → [create-product-spec](./create-product-spec/SKILL.md)
 - *"Draft the H2 strategy"* / *"which jobs get capacity?"* → [create-strategy](./create-strategy/SKILL.md)
 - *"Review this spec before we ratify it"* → [review-doc](./review-doc/SKILL.md)
@@ -57,7 +57,7 @@ Two behaviours to expect, by design:
 | Pinning down a job before any build | [create-job-spec](./create-job-spec/SKILL.md) |
 | Naming the North Star, outcomes, and job index | [create-product-spec](./create-product-spec/SKILL.md) |
 | Deciding which jobs get funded this period | [create-strategy](./create-strategy/SKILL.md) |
-| Starting a ship-coupled initiative (> 2 weeks) | [create-rfc](./create-rfc/SKILL.md) |
+| Starting a ship-coupled initiative (> 2 weeks) | [create-rfc](./create-rfc/SKILL.md): one file, or a page set rendered to HTML for review |
 | Gating any document before it's treated as ratified | [review-doc](./review-doc/SKILL.md) |
 | Changing a ratified spec or an active strategy | [amend-durable-doc](./amend-durable-doc/SKILL.md) |
 | Debugging a shipped miss from the user outcome | [uat-ux-debug](./uat-ux-debug/SKILL.md) |

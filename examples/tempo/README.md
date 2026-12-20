@@ -31,7 +31,7 @@ If you’ve just joined, tell me which part of that decision you’d challenge a
 2. [Product Spec](./product-spec.md) · What do we believe about schedulers and their buyers?
 3. [Job Spec](./job-spec.md) · Can someone fill a shift without chasing people?
 4. [Job Links](./job-links.md) · Which accounts have the problem, and what's at stake?
-5. [RFC](./rfc.md) · Which change will we try? What would stop us?
+5. [RFC](./rfc.md) · Which change will we try? What would stop us? The same RFC [as a page set](./rfc-pages/index.md), written for agents in markdown and [rendered for people](https://theproductos.com/examples/tempo/rfc-html/index.html).
 6. [Release record](./release-record.md) · What did we see when we sat with a scheduler?
 
 [Choose a template for your own product](../../guides/templates.md).
