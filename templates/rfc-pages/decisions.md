@@ -4,13 +4,28 @@ title: Decisions
 
 # Decisions
 
+<!-- What's decided, what's open, and how will we know it worked? Budget: about 800 words
+     outside tables and Detail blocks. Open decisions come first. -->
+
+> [!SUMMARY]
+> **This page answers:** what's decided, what's still open, and how we'll know it worked.
+> **Read this if you're:** an approver.
+>
+> - {{How many are open, and the first one due}} ([Decision log](#decision-log))
+> - {{The headline measure and its target}} ([Success measures](#success-measures))
+> - {{Who hears first, and when}} ([Who's told what](#whos-told-what-and-when))
+
 ## Decision log
+
+**{{The takeaway, e.g. "Two open, both due before the start."}}** Open decisions first, then decided ones, then those waiting on data.
 
 | ID | Decision | Our recommendation | Owner | Due | Status |
 |---|---|---|---|---|---|
 | D1 | {{What needs deciding}} | {{…}} | {{Role}} | {{Date}} | [open] |
 
 ## Success measures
+
+**{{The takeaway, e.g. "Success is half of bookings starting in the view by week 8."}}** What the person does, the headline metric, and the commercial bet.
 
 | Measure | Today | Target | Where it's read |
 |---|---|---|---|
@@ -19,6 +34,8 @@ title: Decisions
 | **Commercial mechanism:** {{the prediction, by when}} | {{…}} | {{…}} | {{…}} |
 
 ## Who's told what, and when
+
+**{{The takeaway, e.g. "Support hears a week before the first account."}}** Who needs to know, what they're told, and when.
 
 | Who | What | When |
 |---|---|---|

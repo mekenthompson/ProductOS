@@ -39,6 +39,8 @@
  *     [live] [in testing] [built, off] [working example] [mock-up] [proposed]
  *     [decided] [open] [waiting] [one-way] [two-way].
  *   - GitHub callouts: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION].
+ *   - > [!SUMMARY] opens every page: the "On this page" box (what it answers, who reads it, key points).
+ *   - > [!DETAIL] Title folds detail into a collapsible block, closed by default.
  *   - An image on its own line becomes a figure; its title becomes the caption:
  *     ![Alt text](screen.png "Caption")
  */
@@ -50,23 +52,21 @@ import path from 'node:path';
 // ---------------------------------------------------------------------------
 export const PAGES = [
   { file: 'index', label: 'Overview', required: true, headings: [
-    'Summary', 'The job this serves', 'Today and after', 'What each step unlocks',
-    'What changes, by person', 'What changes underneath',
-    'Decisions we need', 'Doors and risks', 'Check it by role', 'Timeline', 'What happens next'] },
+    'Summary', 'The job this serves', 'Today and after', 'What changes', 'When, and what each step unlocks',
+    'Decisions we need', 'Doors and risks', 'Next steps, and what each role checks'] },
   { file: 'customers', label: 'Customers', required: true, headings: [
-    'The problem in one real example', 'The job', 'How people fail today', 'Who asked, and how strongly',
-    "How many, and what's at stake", 'Competing solutions'] },
+    'The problem in one real example', 'Who asked, and how strongly', "How many, and what's at stake",
+    'What customers need', 'Asked for, but not in this work'] },
   { file: 'design', label: 'Design', required: true, headings: [
-    'Today and proposed', 'Solution space', 'Decisions to challenge', 'Bets and risks',
-    'How it fails for the user', 'Lines we hold', "What we deliberately don't build"] },
+    'How it works, today and proposed', 'Decisions to challenge', 'How it fails for the user', 'Lines we hold',
+    'Risks', 'Spec', "What we deliberately don't build"] },
   { file: 'screens', label: 'Screens', required: false, headings: ['How to read these screens'] },
   { file: 'plan', label: 'Plan', required: true, headings: [
-    'Acceptance criteria', 'Build weeks', 'What customers see', 'Launch Readiness Check', 'What sets each date',
-    'What could move the dates'] },
+    'Phases and dates', 'Acceptance criteria', 'What customers see', 'The working example', 'What could move the dates'] },
   { file: 'decisions', label: 'Decisions', required: true, headings: [
     'Decision log', 'Success measures', "Who's told what, and when"] },
   { file: 'evidence', label: 'Evidence', required: true, headings: [
-    'Sources', 'Assumptions to check', 'Related'] },
+    'Key numbers', 'Assumptions and gaps', 'Sources', 'Related'] },
 ];
 const STATUS_FIELDS = ['status', 'owner', 'approver', 'advances', 'serves', 'tracker'];
 const BADGES = {
@@ -231,8 +231,15 @@ function makeRenderer(ctx) {
       if (/^\s*>/.test(line)) {
         const buf = [];
         while (i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ''));
-        const call = buf[0].match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/i);
-        if (call) {
+        const call = buf[0].match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|SUMMARY|DETAIL)\]\s*(.*)$/i);
+        if (call && /summary/i.test(call[1])) {
+          // Each line before the key points is its own paragraph ("This page answers", "Read this if").
+          const lines = [call[2], ...buf.slice(1)].filter((l, k) => k > 0 || l.trim());
+          const sep = lines.flatMap((l, k) => (k && l.trim() && !/^\s*[-*]\s/.test(l) && lines[k - 1].trim() && !/^\s*[-*]\s/.test(lines[k - 1]) ? ['', l] : [l]));
+          out.push(`<aside class="page-summary"><div class="ps-label">On this page</div>${blocks(sep.join('\n')).html}</aside>`);
+        } else if (call && /detail/i.test(call[1])) {
+          out.push(`<details class="detail"><summary>${inline(call[2] || 'Detail')}</summary><div class="detail-body">${blocks(buf.slice(1).join('\n')).html}</div></details>`);
+        } else if (call) {
           const rest = [call[2], ...buf.slice(1)].join('\n');
           out.push(`<aside class="callout c-${call[1].toLowerCase()}"><div class="callout-title">${call[1][0]}${call[1].slice(1).toLowerCase()}</div>${blocks(rest).html}</aside>`);
         } else out.push(`<blockquote>${blocks(buf.join('\n')).html}</blockquote>`);
@@ -303,6 +310,23 @@ export function check(srcDir) {
       if (!fs.existsSync(path.resolve(srcDir, href))) errors.push(`${p.file}.md: link target not found: ${m[1]}`);
     }
     const tables = tablesIn(body);
+    // Every page opens with its summary: "This page answers", "Read this if", then 3-5 key points.
+    const firstBlock = body.replace(/^#\s.*$/m, '').trim();
+    if (!/^>\s*\[!SUMMARY\]/i.test(firstBlock)) errors.push(`${p.file}.md: open the page with a "> [!SUMMARY]" box: what the page answers, who should read it, and 3-5 key points.`);
+    else {
+      const box = firstBlock.split(/\n(?!>)/)[0];
+      if (!/this page answers/i.test(box)) errors.push(`${p.file}.md: the summary box needs a "This page answers:" line.`);
+      const points = (box.match(/^>\s*[-*]\s/gm) || []).length;
+      if (points < 3 || points > 5) warn.push(`${p.file}.md: the summary box has ${points} key points; aim for 3 to 5, each linking to its section.`);
+    }
+    // Every section opens with a lede: a sentence before any table, list or detail.
+    for (const m of body.matchAll(/^##\s+(.+)\n+(.*)$/gm)) {
+      if (/^(\||>\s*\[!DETAIL|[-*]\s|\d+\.\s|!\[)/.test(m[2])) warn.push(`${p.file}.md: "## ${m[1]}" starts with a table or list; open with a one-line lede saying what it shows.`);
+    }
+    const open = body.replace(/^>\s*\[!DETAIL\][\s\S]*?(?=\n(?!>)|$)/gm, '').replace(/^\|.*$/gm, '');
+    const words = open.split(/\s+/).filter(Boolean).length;
+    const budget = BUDGETS[p.file];
+    if (budget && words > budget) warn.push(`${p.file}.md: about ${words} words outside tables and Detail blocks (budget ${budget}). Fold detail into "> [!DETAIL]" blocks or move it to its home page.`);
     if (p.file === 'index') {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
@@ -316,8 +340,6 @@ export function check(srcDir) {
       if (!/serves|job[ -]spec/i.test((body.split(/^## The job this serves/m)[1] || '').split(/^## /m)[0])) errors.push('index.md: "The job this serves" should link the Job Spec it serves.');
       if (!tables.some((t) => t.head[0] === 'role')) errors.push('index.md: "Check it by role" needs a Role table (Role | Confirm | Where).');
       if (!/\[(one-way|two-way)\]/i.test(body)) errors.push('index.md: "Doors and risks" needs at least one choice marked [one-way] or [two-way].');
-      const words = body.replace(/^\|.*$/gm, '').split(/\s+/).filter(Boolean).length;
-      if (words > 900) warn.push(`index.md: about ${words} words outside tables; the Overview is a summary, so move detail to the other pages.`);
     }
     if (p.file === 'design') {
       const ft = tables.find((t) => t.body.some((r) => /silent/i.test(r[0] || '')));
@@ -351,6 +373,7 @@ export function check(srcDir) {
 // ---------------------------------------------------------------------------
 // Build.
 // ---------------------------------------------------------------------------
+const BUDGETS = { index: 900, customers: 1200, design: 1500, plan: 1200, decisions: 800, evidence: 400 };
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
 
 function build(srcDir, outDir, opts) {

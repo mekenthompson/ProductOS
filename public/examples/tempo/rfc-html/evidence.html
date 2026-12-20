@@ -160,16 +160,50 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 
 @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
 
+/* On this page: every page opens with its summary */
+.page-summary { margin: 0 0 32px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.page-summary .ps-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.page-summary p { margin: 2px 0; max-width: none; }
+.page-summary p strong { font-weight: 600; }
+.page-summary ul { margin: 12px 0 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.page-summary li { position: relative; padding-left: 18px; margin: 0; max-width: none; }
+.page-summary li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.page-summary li a { white-space: nowrap; font-size: 14px; }
+
+/* Section ledes: the first sentence is the takeaway */
+article h2 + p { font-size: 17px; color: var(--muted); }
+article h2 + p strong:first-child { display: block; color: var(--ink); font-size: 18px; line-height: 1.4; margin-bottom: 2px; }
+
+/* Detail: folded by default */
+details.detail { margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+details.detail > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+details.detail > summary::-webkit-details-marker { display: none; }
+details.detail > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s ease; flex: none; }
+details.detail[open] > summary::before { transform: rotate(45deg); }
+details.detail > summary:hover { background: var(--surface); border-radius: var(--radius); }
+details.detail .detail-body { padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+details.detail .table-wrap { margin: 12px 0; }
+@media print { details.detail .detail-body { display: block; } }
+
 </style>
 </head>
 <body>
 <nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html">Screens</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html" aria-current="page">Evidence</a></div></nav>
 <header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Evidence</h1></div></header>
-<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#sources">Sources</a><a href="#assumptions-to-check">Assumptions to check</a><a href="#related">Related</a></nav><article><h2 id="sources">Sources</h2>
-<div class="table-wrap"><table class=""><thead><tr><th>ID</th><th>Claim it supports</th><th>Source</th><th>Date</th><th>Confidence</th></tr></thead><tbody><tr><td>S1</td><td>The job is interruption-reduction, not a prettier calendar. Schedulers phone sites and keep spreadsheets.</td><td>Five scheduler discovery interviews at FitClub and BrightSmile</td><td>Q4 2025</td><td>Med (n=5)</td></tr><tr><td>S2</td><td>&quot;Can't see across locations&quot; contacts are up 40% over two quarters, concentrated at 3+ location accounts.</td><td>Support ticket trend</td><td>Two quarters to Q1 2026</td><td>High</td></tr><tr><td>S3</td><td>Gridline is named in three of the last eight renewal calls, including FitClub's.</td><td>Renewal call notes</td><td>Q1 2026</td><td>Med</td></tr><tr><td>S4</td><td>Accounts, ARR, demand size and renewal dates behind the job.</td><td><a href="../job-links/">Job Links</a> snapshot</td><td>2026-05-06</td><td>Med (ages quickly)</td></tr><tr><td>S5</td><td>The job, its bar and its abandon signal.</td><td><a href="../job-spec/">Job Spec</a></td><td>2026-02-12</td><td>High</td></tr></tbody></table></div>
-<h2 id="assumptions-to-check">Assumptions to check</h2>
-<div class="table-wrap"><table class=""><thead><tr><th>Assumption</th><th>Customer impact if wrong</th><th>How we'll check</th></tr></thead><tbody><tr><td>Schedulers ring to find who is free, not to negotiate cover.</td><td>The view finds a candidate but the phone calls continue.</td><td>Observe the next swaps in private preview and record the reason for each call.</td></tr><tr><td>We can keep the view current at the largest operator.</td><td>A stale slot, a double-booking, and lost trust.</td><td>Load test and conflict-rate alert. One confirmed stale booking stops the pilot.</td></tr><tr><td>Leave and contracted hours help us compete with Gridline.</td><td>We build enrichment buyers do not value.</td><td>Ask in renewal conversations before building it.</td></tr><tr><td>The baseline reconciliation-free rate is near the 30% view-origin figure.</td><td>We cannot tell if the view moved anything.</td><td>Pull the baseline at 3+ location accounts (D3).</td></tr></tbody></table></div>
+<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#key-numbers">Key numbers</a><a href="#assumptions-and-gaps">Assumptions and gaps</a><a href="#sources">Sources</a><a href="#related">Related</a></nav><article><aside class="page-summary"><div class="ps-label">On this page</div><p><strong>This page answers:</strong> where each claim comes from, and what we still need to check.</p>
+<p><strong>Read this if you're:</strong> checking a number or a claim.</p>
+<ul><li>&quot;Can't see across locations&quot; contacts are up 40% over two quarters (S2) (<a href="#key-numbers">Key numbers</a>)</li><li>The assumption that matters most: schedulers ring to find who is free, not to negotiate cover (<a href="#assumptions-and-gaps">Assumptions and gaps</a>)</li><li>The biggest gap: the baseline reconciliation-free rate isn't measured yet (D3) (<a href="#assumptions-and-gaps">Assumptions and gaps</a>)</li></ul></aside>
+<h2 id="key-numbers">Key numbers</h2>
+<p><strong>Four numbers carry the case, from interviews, tickets, renewal calls and one account snapshot.</strong> The numbers the other pages rely on, each with its source ID.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Number</th><th>What it means</th><th>Source</th></tr></thead><tbody><tr><td>5 interviews</td><td>Scheduler discovery interviews at FitClub and BrightSmile</td><td>S1</td></tr><tr><td>Up 40%</td><td>&quot;Can't see across locations&quot; contacts over two quarters, concentrated at 3+ location accounts</td><td>S2</td></tr><tr><td>3 of the last 8</td><td>Renewal calls that named Gridline, including FitClub's</td><td>S3</td></tr><tr><td>$120,000 and $60,000</td><td>ARR at stake: FitClub (renewal 2026-09-30) and BrightSmile (expansion, 2026-11-15). $35,000 CityCare is potential.</td><td>S4</td></tr></tbody></table></div>
+<h2 id="assumptions-and-gaps">Assumptions and gaps</h2>
+<p><strong>Four assumptions matter, and the baseline gap (D3) blocks reading the result.</strong> What we assume, what it costs if we're wrong, and what we don't know yet.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Assumption or gap</th><th>Customer impact if wrong</th><th>How we'll check</th></tr></thead><tbody><tr><td>Schedulers ring to find who is free, not to negotiate cover.</td><td>The view finds a candidate but the phone calls continue.</td><td>Observe the next swaps in private preview and record the reason for each call.</td></tr><tr><td>We can keep the view current at the largest operator.</td><td>A stale slot, a double-booking, and lost trust.</td><td>Load test and conflict-rate alert. One confirmed stale booking stops the pilot.</td></tr><tr><td>Leave and contracted hours help us compete with Gridline.</td><td>We build enrichment buyers do not value.</td><td>Ask in renewal conversations before building it.</td></tr><tr><td>The baseline reconciliation-free rate is near the 30% view-origin figure.</td><td>We cannot tell if the view moved anything.</td><td>Pull the baseline at 3+ location accounts (D3).</td></tr></tbody></table></div>
+<h2 id="sources">Sources</h2>
+<p><strong>Five sources: interviews, a ticket trend, renewal notes, an account snapshot and the Job Spec.</strong> Every source the pages cite, with an ID the other pages use.</p>
+<details class="detail"><summary>Detail: all sources</summary><div class="detail-body"><div class="table-wrap"><table class=""><thead><tr><th>ID</th><th>Claim it supports</th><th>Source</th><th>Date</th><th>Confidence</th></tr></thead><tbody><tr><td>S1</td><td>The job is interruption-reduction, not a prettier calendar. Schedulers phone sites and keep spreadsheets.</td><td>Five scheduler discovery interviews at FitClub and BrightSmile</td><td>Q4 2025</td><td>Med (n=5)</td></tr><tr><td>S2</td><td>&quot;Can't see across locations&quot; contacts are up 40% over two quarters, concentrated at 3+ location accounts.</td><td>Support ticket trend</td><td>Two quarters to Q1 2026</td><td>High</td></tr><tr><td>S3</td><td>Gridline is named in three of the last eight renewal calls, including FitClub's.</td><td>Renewal call notes</td><td>Q1 2026</td><td>Med</td></tr><tr><td>S4</td><td>Accounts, ARR, demand size and renewal dates behind the job.</td><td><a href="../job-links/">Job Links</a> snapshot</td><td>2026-05-06</td><td>Med (ages quickly)</td></tr><tr><td>S5</td><td>The job, its bar and its abandon signal.</td><td><a href="../job-spec/">Job Spec</a></td><td>2026-02-12</td><td>High</td></tr></tbody></table></div></div></details>
 <h2 id="related">Related</h2>
+<p><strong>The durable home of the job is the Job Spec.</strong> Links up to the specs this RFC serves.</p>
 <ul><li><a href="../job-spec/">Job Spec</a>: the durable job this RFC serves.</li><li><a href="../product-spec/">Product Spec</a>: the <code>cross-location-visibility</code> outcome this RFC advances.</li><li><a href="../rfc/">Single-file RFC</a>: the same content as one document.</li><li><a href="../../../templates/rfc-pages/">RFC page templates</a>: the blank pages this set fills in.</li><li><a href="../../../guides/writing-an-rfc/">Writing an RFC</a>: how to write one.</li></ul></article></main>
 <footer class="wrap"><p>Rendered from <code>evidence.md</code>. Edit the markdown, not this page.</p></footer>
 </body>

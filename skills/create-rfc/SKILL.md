@@ -198,6 +198,15 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
 
 - **Write markdown only.** Agents and reviewers work on the markdown; the
   HTML is rendered from it and never edited.
+- **Write for the reader who stops early.** Open every page with its
+  `> [!SUMMARY]` box: what the page answers, who should read it, and 3–5
+  key points linking to their sections. Open every section with a lede
+  whose first sentence is the takeaway in bold. Fold long tables, full
+  lists, specs and sources into `> [!DETAIL]` blocks. Give each fact one
+  home and link to it from elsewhere. Keep each page near its word budget
+  (Overview 900, Customers 1,200, Design 1,500, Plan 1,200, Decisions 800,
+  Evidence 400 outside tables and Detail). If a page runs long, split the
+  detail out before trimming what readers need.
 - **The Overview is the exec summary, for the busiest reader.** Write it
   last, once the other pages exist, and condense them into a two-minute read:
   the headline (what changes for the customer, not what is built), the four

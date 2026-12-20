@@ -160,13 +160,42 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 
 @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
 
+/* On this page: every page opens with its summary */
+.page-summary { margin: 0 0 32px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.page-summary .ps-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.page-summary p { margin: 2px 0; max-width: none; }
+.page-summary p strong { font-weight: 600; }
+.page-summary ul { margin: 12px 0 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.page-summary li { position: relative; padding-left: 18px; margin: 0; max-width: none; }
+.page-summary li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.page-summary li a { white-space: nowrap; font-size: 14px; }
+
+/* Section ledes: the first sentence is the takeaway */
+article h2 + p { font-size: 17px; color: var(--muted); }
+article h2 + p strong:first-child { display: block; color: var(--ink); font-size: 18px; line-height: 1.4; margin-bottom: 2px; }
+
+/* Detail: folded by default */
+details.detail { margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+details.detail > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+details.detail > summary::-webkit-details-marker { display: none; }
+details.detail > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s ease; flex: none; }
+details.detail[open] > summary::before { transform: rotate(45deg); }
+details.detail > summary:hover { background: var(--surface); border-radius: var(--radius); }
+details.detail .detail-body { padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+details.detail .table-wrap { margin: 12px 0; }
+@media print { details.detail .detail-body { display: block; } }
+
 </style>
 </head>
 <body>
 <nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html" aria-current="page">Screens</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
 <header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Screens</h1></div></header>
-<main class="wrap"><article><h2 id="how-to-read-these-screens">How to read these screens</h2>
-<p>These are proposals for design to test and challenge. Design owns the final layout and interaction; the <a href="plan.html#acceptance-criteria">acceptance criteria</a> are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.</p>
+<main class="wrap"><article><aside class="page-summary"><div class="ps-label">On this page</div><p><strong>This page answers:</strong> what people will see, and where design should push back.</p>
+<p><strong>Read this if you're:</strong> in design or product.</p>
+<ul><li>The unified availability view carries the job: one grid of every location against one time axis (<a href="#how-to-read-these-screens">its card</a>)</li><li>The smart default is today, all locations and the scheduler's usual shift length, so most people change nothing (<a href="#how-to-read-these-screens">its card</a>)</li><li>We're least sure whether a grid or a ranked list serves the job at 20+ staff (<a href="#how-to-read-these-screens">its card</a>)</li></ul></aside>
+<h2 id="how-to-read-these-screens">How to read these screens</h2>
+<p><strong>Three screens, all mock-ups: the view, the conflict at booking and the &quot;unknown&quot; state.</strong> These are proposals for design to test and challenge. Design owns the final layout and interaction; the <a href="plan.html#acceptance-criteria">acceptance criteria</a> are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Screen</th><th>Status</th><th>Job it serves</th></tr></thead><tbody><tr><td>Unified availability view</td><td>mock-up</td><td>See everyone who is free across every location at once.</td></tr><tr><td>Booking a slot that changed at the source</td><td>mock-up</td><td>Keep a stale slot from becoming a double-booking.</td></tr><tr><td>A location whose data is unavailable</td><td>mock-up</td><td>Stay honest when we cannot see a site.</td></tr></tbody></table></div>
 <h3 id="unified-availability-view"><span class="badge b-mock">mock-up</span> Unified availability view</h3>
 <figure><img src="screen-availability.svg" alt="A grid of locations and staff against time, with free and booked cells and a legend"><figcaption>Rows are staff grouped by location. Free and booked cells share one time axis. The legend sits under the grid.</figcaption></figure>
 <div class="table-wrap"><table class=""><tbody><tr><td>Job it does</td><td>See everyone who is free across every location at once.</td></tr><tr><td>Today</td><td>One location at a time. The scheduler phones the rest and builds a spreadsheet.</td></tr><tr><td>Proposed</td><td>One grid: locations and staff down the side, time across the top, free and booked cells. Booking starts by selecting a free cell.</td></tr><tr><td>Smart default</td><td>Today, all locations, the scheduler's usual shift length. Most people change nothing.</td></tr><tr><td>Interaction guidance</td><td>Group by location. Keep the time axis shared. Show the data's age so the scheduler can see how current it is.</td></tr><tr><td>Worth challenging</td><td>Whether a grid or a ranked list of candidates serves the job better at 20+ staff.</td></tr></tbody></table></div>

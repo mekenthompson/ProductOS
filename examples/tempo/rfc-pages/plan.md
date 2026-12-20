@@ -4,7 +4,40 @@ title: Plan
 
 # Plan
 
+> [!SUMMARY]
+> **This page answers:** what ships when, how we'll know it works, and what could move the dates.
+> **Read this if you're:** in engineering, delivery or customer success.
+>
+> - Build finishes in week 3; private preview starts when the readiness check is all yes and FitClub agrees (D4) ([Phases and dates](#phases-and-dates))
+> - Ten tests a person runs on a test account; A9 checks nothing changes for single-location accounts ([Acceptance criteria](#acceptance-criteria))
+> - Five named accounts see it first, and the flag turns it off ([What customers see](#what-customers-see))
+> - A freshness target that needs more than a polling change (D1) adds build weeks ([What could move the dates](#what-could-move-the-dates))
+
+## Phases and dates
+
+**Three build weeks behind a flag, then gates, not code, set each date.** Build bars merge with the flag off. Nothing reaches customers until a phase in [What customers see](#what-customers-see) starts.
+
+| Timeline | Week 1 | Week 2 | Week 3 | Week 4 |
+|---|---|---|---|---|
+| Availability core, behind a flag | build | build | | |
+| Conflict check at booking | | build | | |
+| Screens and "unknown" state | | build | build | |
+| Measures and alerts | | | build | |
+| Load test at maximum operator size | | | build | build |
+
+| Date | The gate that sets it |
+|---|---|
+| Week 1 | Design review with engineering: freshness target (D1) and the new-surface choice. |
+| Week 3 | Code review and the independent run of the acceptance criteria. |
+| Private preview start | The readiness check, and FitClub agreeing to a preview on live scheduling (D4). |
+| Public preview | Pilot weeks: enough days with zero stale bookings, and the baseline pulled (D3). |
+| GA | A 30-day hold on public preview, the price decision, and a notice period for the price change. |
+
+Writing the code does not set any of these. Gates do.
+
 ## Acceptance criteria
+
+**Ten tests a person runs on a test account; one checks that nothing changes for single-location accounts.** The outcome UAT and the contract with engineering.
 
 | # | Who | Does this | Sees this | Where to look | Ships |
 |---|---|---|---|---|---|
@@ -19,19 +52,9 @@ title: Plan
 | A9 | Scheduler at a single-location account | Uses Tempo as usual | Nothing changes. No new menu item, no new screen, no extra step. | Navigation and the calendar | Week 2 |
 | A10 | Scheduler in the first preview account | Books across locations for a week | Each booking that starts in the view is logged with its origin. A "left to reconcile" event is logged if they leave. | Booking log and dashboard | Week 3 |
 
-## Build weeks
-
-| Timeline | Week 1 | Week 2 | Week 3 | Week 4 |
-|---|---|---|---|---|
-| Availability core, behind a flag | build | build | | |
-| Conflict check at booking | | build | | |
-| Screens and "unknown" state | | build | build | |
-| Measures and alerts | | | build | |
-| Load test at maximum operator size | | | build | build |
-
-Build bars merge with the flag off. Nothing reaches customers until a phase below starts.
-
 ## What customers see
+
+**Five named accounts see it first, and the flag turns it off.** Who sees it at each phase, what we promise, and how we roll back.
 
 | Phase | Audience | Flag state | Commitments | Exit criteria | Rollback |
 |---|---|---|---|---|---|
@@ -39,37 +62,29 @@ Build bars merge with the flag off. Nothing reaches customers until a phase belo
 | Public preview | Opted-in multi-location accounts | On for self-selected | Preview label, indicative price, no service guarantee | View-origin booking share rising. No critical conflicts. | Flag off, notify opted-in accounts |
 | GA | All multi-location accounts | On by default | Standard service agreement, price confirmed, label removed | Held 30 days. Reconciliation-free rate moving. | Incident process only, then review |
 
-## Launch Readiness Check
-
-Each phase starts only when every line is a yes:
-
-- [ ] The customer path is walked through the acceptance criteria
-- [ ] Tests are green
-- [ ] The kill switch is tested
-- [ ] The measures are live
-- [ ] A monitoring owner is named
-- [ ] Support and Sales are ready
-- [ ] The approval is recorded
-
-Before private preview, these must also be live: the `booking_originated_in_unified_view` event, the `reconciliation_event` event, a dashboard of booking origin, booking-conflict rate and view p95, and an alert when the conflict rate passes 0.1%.
-
-## What sets each date
-
-| Date | The gate that sets it |
-|---|---|
-| Week 1 | Design review with engineering: freshness target (D1) and the new-surface choice. |
-| Week 3 | Code review and the independent run of the acceptance criteria. |
-| Private preview start | The readiness check, and FitClub agreeing to a preview on live scheduling (D4). |
-| Public preview | Pilot weeks: enough days with zero stale bookings, and the baseline pulled (D3). |
-| GA | A 30-day hold on public preview, the price decision, and a notice period for the price change. |
-
-Writing the code does not set any of these. Gates do.
+> [!DETAIL] Detail: Launch Readiness Check
+> Each phase starts only when every line is a yes:
+>
+> - [ ] The customer path is walked through the acceptance criteria
+> - [ ] Tests are green
+> - [ ] The kill switch is tested
+> - [ ] The measures are live
+> - [ ] A monitoring owner is named
+> - [ ] Support and Sales are ready
+> - [ ] The approval is recorded
+>
+> Before private preview, these must also be live: the `booking_originated_in_unified_view` event, the `reconciliation_event` event, a dashboard of booking origin, booking-conflict rate and view p95, and an alert when the conflict rate passes 0.1%.
 
 ## The working example
 
-There isn't one in this fictional case. No branch has been built, so there are no sizes or checks to report. The dates above come from the gates, not from a build estimate. When engineering builds a working example, record its branches, indicative size and what was checked here.
+**There isn't one in this fictional case; no branch has been built.** So there are no sizes or checks to report. The dates above come from the gates, not from a build estimate. When engineering builds a working example, record its branches, indicative size and what was checked here.
+
+> [!DETAIL] Detail: branches, PRs and what was checked
+> None yet. Record one row per branch or PR here: what it holds, size, tests and review findings.
 
 ## What could move the dates
+
+**The freshness target (D1) and FitClub's agreement (D4) are the two biggest.** What would make a date slip, and what we'd do.
 
 - The freshness target needs more than a polling change (D1). That adds build weeks.
 - FitClub will not run a preview on live scheduling (D4). We would need another account and a longer pilot.

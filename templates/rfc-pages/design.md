@@ -4,43 +4,48 @@ title: Design
 
 # Design
 
-<!-- How does it work today, how would it work, and what could go wrong? Leave the how open
-     where the solution space allows it. -->
+<!-- How does it work, and what should we challenge? Leave the how open where the solution space
+     allows it. Budget: about 1,500 words outside tables and Detail blocks; specs, field lists and
+     code paths go in Detail blocks. Every section opens with its takeaway in bold. -->
 
-## Today and proposed
+> [!SUMMARY]
+> **This page answers:** how it works, and what we'd most like challenged.
+> **Read this if you're:** in design or engineering.
+>
+> - {{How it works, in one line}} ([How it works](#how-it-works-today-and-proposed))
+> - {{The decision we're least sure of}} ([Decisions to challenge](#decisions-to-challenge))
+> - {{The silent failure, and how we'd see it}} ([How it fails](#how-it-fails-for-the-user))
+> - {{The top risk, and how it's held}} ([Risks](#risks))
+
+## How it works, today and proposed
+
+**{{The takeaway, e.g. "One view reads every site's availability; nothing is copied."}}** How each part works now, checked in the code, and how it would work.
 
 | Part | Today | Proposed |
 |---|---|---|
 | {{Area}} | {{How it works now, checked in code}} | {{How it would work}} |
 
-## Solution space
-
-**The solution must:**
-- {{…}}
-
-**The solution must not:**
-- {{…}}
-
-**Free to vary (design and engineering choose):**
-- {{…}}
+> [!DETAIL] Detail: the solution space
+> **The solution must:**
+> - {{…}}
+>
+> **The solution must not:**
+> - {{…}}
+>
+> **Free to vary (design and engineering choose):**
+> - {{…}}
 
 ## Decisions to challenge
+
+**{{The takeaway, e.g. "Three choices; one is hard to reverse."}}** The choices we made, the alternatives, and whether each can be undone cheaply.
 
 | Decision | Door | Why | The alternative we considered |
 |---|---|---|---|
 | {{…}} | [one-way] or [two-way] | {{…}} | {{…}} |
 
-## Bets and risks
-
-**[LB]** {{Load-bearing assumption. What would disprove it within 90 days.}}
-
-**[S]** {{Supporting assumption.}}
-
-| Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|
-| {{…}} | {{Low, Med, High}} | {{Low, Med, High}} | {{…}} |
-
 ## How it fails for the user
+
+**{{The takeaway, e.g. "The dangerous failure is silent: a slot that looks free and isn't."}}** Each kind of failure, what the person sees, and how we'd know.
 
 | Failure | What the person experiences | Suspected cause | How we detect it |
 |---|---|---|---|
@@ -53,10 +58,36 @@ title: Design
 
 ## Lines we hold
 
+**{{The takeaway, e.g. "Two lines from the anchors; both hold."}}** The principles and invariants this design must not break, each as a yes/no check.
+
 | Principle or invariant | The yes/no check |
 |---|---|
 | {{From the anchors}} | {{One question with a yes or no answer}} |
 
+## Risks
+
+**{{The takeaway, e.g. "One load-bearing bet; we'd know within 90 days."}}** The bets the design rests on, and the risks that matter most.
+
+**[LB]** {{Load-bearing assumption. What would disprove it within 90 days.}}
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| {{…}} | {{Low, Med, High}} | {{Low, Med, High}} | {{…}} |
+
+> [!DETAIL] Detail: supporting assumptions and lower risks
+> **[S]** {{Supporting assumption.}}
+
+## Spec
+
+**{{The takeaway, e.g. "One new table, one new endpoint, no new service."}}** What changes in the system, in summary. The field-level spec sits in the Detail block.
+
+- **{{Change}}:** {{one line}}.
+
+> [!DETAIL] Detail: the field-by-field spec
+> {{Tables, fields, endpoints, events and the code paths they touch.}}
+
 ## What we deliberately don't build
 
-- {{Out of scope, even if asked, and why}}
+**{{The takeaway, e.g. "No editing from the view; it stays read-and-book."}}** Out of scope, even if asked, and why.
+
+- {{…}}

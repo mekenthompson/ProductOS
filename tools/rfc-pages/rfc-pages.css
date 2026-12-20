@@ -153,3 +153,28 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 .b-twoway { background: var(--ok-soft); color: var(--ok); }
 
 @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
+/* On this page: every page opens with its summary */
+.page-summary { margin: 0 0 32px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.page-summary .ps-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.page-summary p { margin: 2px 0; max-width: none; }
+.page-summary p strong { font-weight: 600; }
+.page-summary ul { margin: 12px 0 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.page-summary li { position: relative; padding-left: 18px; margin: 0; max-width: none; }
+.page-summary li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.page-summary li a { white-space: nowrap; font-size: 14px; }
+
+/* Section ledes: the first sentence is the takeaway */
+article h2 + p { font-size: 17px; color: var(--muted); }
+article h2 + p strong:first-child { display: block; color: var(--ink); font-size: 18px; line-height: 1.4; margin-bottom: 2px; }
+
+/* Detail: folded by default */
+details.detail { margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+details.detail > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+details.detail > summary::-webkit-details-marker { display: none; }
+details.detail > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s ease; flex: none; }
+details.detail[open] > summary::before { transform: rotate(45deg); }
+details.detail > summary:hover { background: var(--surface); border-radius: var(--radius); }
+details.detail .detail-body { padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+details.detail .table-wrap { margin: 12px 0; }
+@media print { details.detail .detail-body { display: block; } }

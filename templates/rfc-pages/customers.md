@@ -4,29 +4,27 @@ title: Customers
 
 # Customers
 
-<!-- Who has the problem, and how do we know? How many, and how much is at stake? -->
+<!-- Who has the problem, how do we know, and what do they need? Budget: about 1,200 words
+     outside tables and Detail blocks. Every section opens with its takeaway in bold. -->
+
+> [!SUMMARY]
+> **This page answers:** who has this problem, how we know, and what they need.
+> **Read this if you're:** in product, sales, customer success or design.
+>
+> - {{The problem in one line, from the real example}} ([The problem](#the-problem-in-one-real-example))
+> - {{Who asked, and how strongly}} ([Who asked](#who-asked-and-how-strongly))
+> - {{How many, and what's at stake}} ([How many](#how-many-and-whats-at-stake))
+> - {{The need underneath the requests}} ([What customers need](#what-customers-need))
 
 ## The problem in one real example
 
-{{One real case: who, what they were trying to do, where it broke, what it cost. Cite the source ID from Evidence.}}
+**{{The takeaway, e.g. "A scheduler phoned three sites to fill one shift, then double-booked it."}}** One real case: who, what they were trying to do, where it broke, and what it cost.
 
-## The job
-
-> **When** {{situation}}, **they want to** {{motivation}}, **so they can** {{outcome}}.
-
-This RFC serves {{a link to the Job Spec}}, the durable home of the job. **Primary person:** {{role}}. **Also affected:** {{roles}}.
-
-## How people fail today
-
-1. **{{The core struggle}}**
-   - *Situation:* {{…}}
-   - *Where it breaks:* {{…}}
-   - *Workaround:* {{…}}
-   - *Evidence:* {{source ID on Evidence}}
+{{The case, citing its source ID on Evidence.}}
 
 ## Who asked, and how strongly
 
-<!-- Requests are evidence, not the design. Build for the majority. -->
+**{{The takeaway, e.g. "Five accounts asked; two call it a must-have."}}** Requests are evidence, not the design. We build for the majority.
 
 | Customer | Role | Date | Source | Strength | What they asked for |
 |---|---|---|---|---|---|
@@ -34,13 +32,34 @@ This RFC serves {{a link to the Job Spec}}, the durable home of the job. **Prima
 
 ## How many, and what's at stake
 
+**{{The takeaway, e.g. "About 40 accounts, $300k ARR renewing this year."}}** The size of the problem, with sources.
+
 | Measure | Number | Source |
 |---|---|---|
 | {{Accounts with the problem}} | {{n}} | {{S1}} |
 
-## Competing solutions
+## What customers need
 
-| Solution | Why it fails the job |
-|---|---|
-| {{Competitor or workaround}} | {{…}} |
-| **Do nothing** | {{What it costs}} |
+**{{The takeaway: the need underneath the requests}}** The job, and where people fail today.
+
+> **When** {{situation}}, **they want to** {{motivation}}, **so they can** {{outcome}}.
+
+This RFC serves {{a link to the Job Spec}}, the job's durable home. **Primary person:** {{role}}. **Also affected:** {{roles}}.
+
+| Struggle | Where it breaks | Workaround today | Evidence |
+|---|---|---|---|
+| {{The core struggle}} | {{…}} | {{…}} | {{Source ID}} |
+
+## Asked for, but not in this work
+
+**{{The takeaway, e.g. "Two asks wait for later; one we won't build."}}** What customers asked for that this project leaves out, and why.
+
+| Ask | Who | Why not now | Where it lands |
+|---|---|---|---|
+| {{…}} | {{Account}} | {{…}} | {{Later phase, another RFC, or not planned}} |
+
+> [!DETAIL] Detail: competing solutions
+> | Solution | Why it fails the job |
+> |---|---|
+> | {{Competitor or workaround}} | {{…}} |
+> | **Do nothing** | {{What it costs}} |

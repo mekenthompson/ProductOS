@@ -137,19 +137,27 @@ The renderer is one file with no dependencies, so any team or agent can run it. 
 
 **The Overview is the exec summary.** Most people read only that page, so it condenses the whole RFC into a two-minute read and links out for the detail. It starts with the job the project serves and the vision outcome it moves: a project helps people do the job better, or removes what blocks them, but never changes the job. It says what each delivery step unlocks and for whom, with the evidence. It shows the user flow today and after, step by step, with the steps that change highlighted. It also covers what changes for each person, what changes underneath, the decisions we need, which choices are one-way doors (hard to reverse once customers or data depend on them) and which are two-way, and what engineering, design, sales and leadership should each check, and where.
 
-Use the same Status fields as the template, in the Overview's frontmatter, and set `serves:` to the Job Spec slug. Group the pages for readers as follows.
+Use the same Status fields as the template, in the Overview's frontmatter, and set `serves:` to the Job Spec slug.
 
-| Page | RFC sections it carries |
-|---|---|
-| Overview | Status and TL;DR as the exec summary: the user flow today and after, what changes by person and underneath, the decisions we need, one-way and two-way doors and the top risks, what each role should check; then timeline and next steps |
-| Customers | The problem in one real example, The Job, How Users Fail Today (cite source IDs from Evidence), Competing Solutions |
-| Design | User Failure Modes, Guardrails, Solution Space, Bets & Risks |
-| Screens (optional) | [Screens to review](#screens-to-review) |
-| Plan | Acceptance criteria as the [outcome UAT](./agentic-delivery.md#the-outcome-uat-table), Rollout, [dates](#dates-for-agent-built-work), preview phases and links to phase release records |
-| Decisions | User Success Modes including the commercial prediction, Open Questions, who's told |
-| Evidence | Evidence with source links and RICE confidence, Related |
+**Write for the reader who stops early.** People read top-down and stop as soon as they have their answer, so every page and every section is built for that:
 
-[Create the RFC](../skills/create-rfc/SKILL.md) and [review it](../skills/review-doc/SKILL.md) as one proposal. The checker covers what a machine can: every page and section present, the Status fields, an acceptance criteria table with a "nothing changes" row, all four failure modes, the phase table, owners and due dates on decisions, a status on every screen, links that resolve and no placeholder left. Judgement stays with the reviewer.
+1. **Every page opens with its summary.** An "On this page" box (`> [!SUMMARY]`) says what the page answers and who should read it, then gives 3–5 key points, each linking to its section. A reader who stops there has the page's answer.
+2. **Every section opens with its conclusion.** The heading is the standard section name, so every RFC reads the same. The lede under it opens with the takeaway in bold, then says what the section shows.
+3. **Detail folds away.** Long tables, full lists, specs, code paths and source lists go in collapsible `> [!DETAIL]` blocks. The page reads clearly with every block closed.
+4. **One home per fact.** Each fact lives on one page, and other pages link to it. Only the Overview restates, as a line with a link.
+5. **Same pages, same order.** Each page answers one question for the people who need it, with a word budget the checker warns on:
+
+| Page | Answers | Read by | Sections | Budget |
+|---|---|---|---|---|
+| Overview | What are we doing, why, and what do you need to decide? | Everyone, especially approvers | Summary, The job this serves, Today and after, What changes, When and what each step unlocks, Decisions we need, Doors and risks, Next steps and what each role checks | 900 words |
+| Customers | Who has this problem, how do we know, and what do they need? | Product, sales, customer success, design | The problem in one real example, Who asked and how strongly, How many and what's at stake, What customers need (the Job, How Users Fail Today), Asked for but not in this work (Competing Solutions in Detail) | 1,200 |
+| Design | How does it work, and what should we challenge? | Design, engineering | How it works today and proposed (Solution Space in Detail), Decisions to challenge, How it fails for the user (User Failure Modes), Lines we hold (Guardrails), Risks (Bets & Risks), Spec, What we deliberately don't build | 1,500 |
+| Screens (optional) | What will people see? | Design, product | [Screens to review](#screens-to-review), one card each | 150 a card |
+| Plan | What ships when, and how do we know it works? | Engineering, delivery, customer success | Phases and dates ([dates](#dates-for-agent-built-work)), Acceptance criteria as the [outcome UAT](./agentic-delivery.md#the-outcome-uat-table), What customers see (Rollout, preview phases, Launch Readiness in Detail), The working example, What could move the dates | 1,200 |
+| Decisions | What's decided, what's open, and how will we know it worked? | Approvers | Decision log (Open Questions first), Success measures (User Success Modes and the commercial prediction), Who's told what | 800 |
+| Evidence | Where does each claim come from? | Anyone checking a claim | Key numbers, Assumptions and gaps, Sources (in Detail, with RICE confidence), Related | 400 |
+
+[Create the RFC](../skills/create-rfc/SKILL.md) and [review it](../skills/review-doc/SKILL.md) as one proposal. The checker covers what a machine can: every page opens with its summary box, sections open with a lede, pages stay near their word budget, every page and section is present, the Status fields, an acceptance criteria table with a "nothing changes" row, all four failure modes, the phase table, owners and due dates on decisions, a status on every screen, links that resolve and no placeholder left. Judgement stays with the reviewer.
 
 At each approval, keep a dated copy of the rendered pages, or permanent links to each approved revision, beside the live pages. Use the original approved prediction, assumptions and Confidence score at the [90-day review](../product-playbook/templates/post-launch-review.md).
 

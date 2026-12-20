@@ -4,9 +4,23 @@ title: Screens
 
 # Screens
 
+> [!SUMMARY]
+> **This page answers:** what people will see, and where design should push back.
+> **Read this if you're:** in design or product.
+>
+> - The unified availability view carries the job: one grid of every location against one time axis ([its card](#how-to-read-these-screens))
+> - The smart default is today, all locations and the scheduler's usual shift length, so most people change nothing ([its card](#how-to-read-these-screens))
+> - We're least sure whether a grid or a ranked list serves the job at 20+ staff ([its card](#how-to-read-these-screens))
+
 ## How to read these screens
 
-These are proposals for design to test and challenge. Design owns the final layout and interaction; the [acceptance criteria](plan.md#acceptance-criteria) are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.
+**Three screens, all mock-ups: the view, the conflict at booking and the "unknown" state.** These are proposals for design to test and challenge. Design owns the final layout and interaction; the [acceptance criteria](plan.md#acceptance-criteria) are what must hold. Figures in screenshots are illustrative. These are greyscale wireframes, not visual design.
+
+| Screen | Status | Job it serves |
+|---|---|---|
+| Unified availability view | mock-up | See everyone who is free across every location at once. |
+| Booking a slot that changed at the source | mock-up | Keep a stale slot from becoming a double-booking. |
+| A location whose data is unavailable | mock-up | Stay honest when we cannot see a site. |
 
 ### [mock-up] Unified availability view
 
