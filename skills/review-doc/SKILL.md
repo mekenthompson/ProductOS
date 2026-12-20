@@ -80,6 +80,9 @@ first; every failure it prints is a finding. Then check what a machine cannot:
   the page's question, each lede's bold sentence is a real conclusion (not a
   label), and the page reads clearly with every Detail block closed. A fact
   repeated on two pages instead of linked from its home is a finding.
+- The Overview's "Today and after" and Design's "How it works" each open with
+  a diagram a cold reader can point at: the mechanism and the edge that
+  changes, labelled arrows, one claim per caption, readable on a phone.
 - The Overview works as the exec summary: someone who reads only that page
   knows which job and vision outcome the project serves (and that it doesn't
   change the job), which customers each step unlocks with the evidence,

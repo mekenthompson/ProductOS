@@ -41,6 +41,7 @@
  *   - GitHub callouts: > [!NOTE], > [!TIP], > [!IMPORTANT], > [!WARNING], > [!CAUTION].
  *   - > [!SUMMARY] opens every page: the "On this page" box (what it answers, who reads it, key points).
  *   - > [!DETAIL] Title folds detail into a collapsible block, closed by default.
+ *   - Images on consecutive lines sit side by side (a diagram's Today and After), stacking on phones.
  *   - An image on its own line becomes a figure; its title becomes the caption:
  *     ![Alt text](screen.png "Caption")
  */
@@ -256,10 +257,17 @@ function makeRenderer(ctx) {
         out.push(list(items));
         continue;
       }
-      const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
+      const imgRe = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/;
+      const img = line.match(imgRe);
       if (img) {
-        out.push(`<figure><img src="${link(img[2])}" alt="${esc(img[1])}">${img[3] ? `<figcaption>${inline(img[3])}</figcaption>` : ''}</figure>`);
-        i++; continue;
+        // Images on consecutive lines sit side by side (a diagram's Today and After), stacking on phones.
+        const figs = [];
+        while (i < L.length && imgRe.test(L[i])) {
+          const m = L[i++].match(imgRe);
+          figs.push(`<figure><img src="${link(m[2])}" alt="${esc(m[1])}">${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
+        }
+        out.push(figs.length > 1 ? `<div class="fig-row">${figs.join('')}</div>` : figs[0]);
+        continue;
       }
       const buf = [];
       while (i < L.length && L[i].trim() && !/^(#{1,6}\s|```|\s*>|\s*\|)/.test(L[i]) && !listRe.test(L[i])) buf.push(L[i++].trim());
@@ -338,6 +346,7 @@ export function check(srcDir) {
       const unlock = tables.find((t) => t.head.some((c) => c.includes('who it unlocks')));
       if (!unlock) errors.push('index.md: "What each step unlocks" needs a table with a "Who it unlocks" column, one row per step.');
       if (!/serves|job[ -]spec/i.test((body.split(/^## The job this serves/m)[1] || '').split(/^## /m)[0])) errors.push('index.md: "The job this serves" should link the Job Spec it serves.');
+      if (!/^!\[/m.test((body.split(/^## Today and after/m)[1] || '').split(/^## /m)[0])) warn.push('index.md: "Today and after" has no diagram. Draw the mechanism today and after (see Writing an RFC, "Diagrams").');
       if (!tables.some((t) => t.head[0] === 'role')) errors.push('index.md: "Check it by role" needs a Role table (Role | Confirm | Where).');
       if (!/\[(one-way|two-way)\]/i.test(body)) errors.push('index.md: "Doors and risks" needs at least one choice marked [one-way] or [two-way].');
     }
@@ -375,6 +384,7 @@ export function check(srcDir) {
 // ---------------------------------------------------------------------------
 const BUDGETS = { index: 900, customers: 1200, design: 1500, plan: 1200, decisions: 800, evidence: 400 };
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
+const NAV_JS = fs.readFileSync(new URL('./rfc-pages.js', import.meta.url), 'utf8');
 
 function build(srcDir, outDir, opts) {
   const ctx = { srcDir, repoRoot: path.resolve(opts.repoRoot || process.cwd()), outsideBase: opts.outsideBase, routes: opts.routes, servedAt: opts.servedAt };
@@ -415,6 +425,7 @@ function build(srcDir, outDir, opts) {
 ${header}
 <main class="wrap">${tocHtml}<article>${html}</article></main>
 <footer class="wrap"><p>${index.footer ? esc(index.footer) + ' · ' : ''}Rendered from <code>${esc(p.file)}.md</code>. Edit the markdown, not this page.</p></footer>
+<script>${NAV_JS}</script>
 </body>
 </html>
 `;

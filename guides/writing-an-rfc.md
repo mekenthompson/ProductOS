@@ -145,7 +145,8 @@ Use the same Status fields as the template, in the Overview's frontmatter, and s
 2. **Every section opens with its conclusion.** The heading is the standard section name, so every RFC reads the same. The lede under it opens with the takeaway in bold, then says what the section shows.
 3. **Detail folds away.** Long tables, full lists, specs, code paths and source lists go in collapsible `> [!DETAIL]` blocks. The page reads clearly with every block closed.
 4. **One home per fact.** Each fact lives on one page, and other pages link to it. Only the Overview restates, as a line with a link.
-5. **Same pages, same order.** Each page answers one question for the people who need it, with a word budget the checker warns on:
+5. **Draw what's hard to say.** Diagrams carry the context; the detail sits below them. The Overview's "Today and after" opens with a diagram of the mechanism, today beside after, and Design's "How it works" opens with the system diagram. Draw the mechanism, not its name: what flows, the boundary it crosses, and the edge that appears or disappears. Label the arrows with verbs, put one claim in each caption, and highlight only what changes. Draw each panel tall rather than wide (top to bottom), so it stays readable on a phone. Two images on consecutive lines sit side by side and stack on phones. See [Tempo's Overview](../examples/tempo/rfc-pages/index.md#today-and-after).
+6. **Same pages, same order.** Each page answers one question for the people who need it, with a word budget the checker warns on:
 
 | Page | Answers | Read by | Sections | Budget |
 |---|---|---|---|---|

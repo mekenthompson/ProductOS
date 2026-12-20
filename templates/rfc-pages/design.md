@@ -21,6 +21,9 @@ title: Design
 
 **{{The takeaway, e.g. "One view reads every site's availability; nothing is copied."}}** How each part works now, checked in the code, and how it would work.
 
+<!-- Open with the system diagram: the parts the change touches, what flows between them, and the
+     edge that's added or removed. ![The system after the change](system.svg "The one claim it makes.") -->
+
 | Part | Today | Proposed |
 |---|---|---|
 | {{Area}} | {{How it works now, checked in code}} | {{How it would work}} |

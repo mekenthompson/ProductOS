@@ -207,6 +207,12 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   (Overview 900, Customers 1,200, Design 1,500, Plan 1,200, Decisions 800,
   Evidence 400 outside tables and Detail). If a page runs long, split the
   detail out before trimming what readers need.
+- **Draw the hard parts.** Open the Overview's "Today and after" with a
+  diagram of the mechanism, today beside after, and Design's "How it works"
+  with the system diagram. Use plain SVG files beside the markdown. Draw
+  what flows and the edge that changes, label arrows with verbs, highlight
+  only what changes, and draw each panel top to bottom so it reads on a
+  phone. Two images on consecutive lines sit side by side.
 - **The Overview is the exec summary, for the busiest reader.** Write it
   last, once the other pages exist, and condense them into a two-minute read:
   the headline (what changes for the customer, not what is built), the four

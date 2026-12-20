@@ -48,6 +48,11 @@ tracker: "TEMPO-412"
 
 **Three calls become none.** The Saturday shift from [Customers](customers.md#the-problem-in-one-real-example), today and after. The highlighted steps are the ones that change.
 
+![Today: three calls, a stale spreadsheet and a collision](flow-today.svg "Today: the scheduler phones every site, builds a list that's already old, and books into a collision.")
+![After: one view reads every site, and a check at booking catches a slot just taken](flow-after.svg "After: one view reads every site's current availability; the conflict check at booking catches a slot just taken.")
+
+The steps, side by side:
+
 | Flow | Today | After |
 |---|---|---|
 | Needs cover | A shift any of three sites could fill. | A shift any of three sites could fill. |

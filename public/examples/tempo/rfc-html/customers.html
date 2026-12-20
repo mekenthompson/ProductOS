@@ -185,6 +185,38 @@ details.detail .detail-body { padding: 4px 16px 12px; border-top: 1px solid var(
 details.detail .table-wrap { margin: 12px 0; }
 @media print { details.detail .detail-body { display: block; } }
 
+/* Navigation: page tabs stay on top; the section you're in is highlighted while you scroll. */
+:root { --tabsh: 49px; }
+html { scroll-padding-top: calc(var(--tabsh) + 16px); }
+[id] { scroll-margin-top: calc(var(--tabsh) + 16px); }
+.toc { top: calc(var(--tabsh) + 20px); }
+.toc a { border-left: 2px solid transparent; margin-left: -2px; transition: color .15s, border-color .15s; }
+.toc a.on { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+.toc-cur { display: none; }
+html, body { overflow-x: clip; }
+article img, article svg[viewBox] { max-width: 100%; height: auto; }
+@media (max-width: 860px) {
+  main.wrap { display: block; padding-top: 0; }
+  .toc { position: sticky; top: var(--tabsh); z-index: 4; margin: 0 -24px 20px; padding: 0 24px; border-left: 0; border-bottom: 1px solid var(--line); background: var(--page); display: block; }
+  .toc-cur { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; background: none; border: 0; padding: 4px 0; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
+  .toc-cur small { display: block; font-size: 12px; color: var(--muted); }
+  .toc-cur b { font-size: 15px; font-weight: 600; }
+  .toc-cur i { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px 0; transition: transform .15s; flex: none; }
+  .toc.open .toc-cur i { transform: rotate(-135deg); margin-bottom: -4px; }
+  .toc a { display: none; }
+  .toc.open { box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+  .toc.open a { display: block; margin: 0; padding: 12px 8px; font-size: 15px; border-left: 0; border-radius: 8px; }
+  .toc.open a.on { background: var(--accent-soft); color: var(--accent-deep); }
+  .toc.open { max-height: 70vh; overflow-y: auto; padding-bottom: 8px; }
+  .tabs .wrap { -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
+}
+@media (max-width: 860px) and (prefers-color-scheme: dark) { .toc.open a.on { color: var(--accent); } }
+
+/* Diagrams: Today and After side by side, stacked on phones */
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 24px; }
+.fig-row figure { margin: 0; }
+figure img[src$=".svg"] { width: 100%; border: 0; }
+
 </style>
 </head>
 <body>
@@ -212,5 +244,49 @@ details.detail .table-wrap { margin: 12px 0; }
 <p><strong>No source records a customer ask that this work leaves out.</strong> The three things we deliberately don't build (a staff-messaging channel, cross-operator availability sharing and AI-suggested schedules) were not asked for in S1 to S4. They are listed on <a href="design.html#what-we-deliberately-dont-build">Design</a>. Leave and contracted-hours enrichment is the one open scope question (D2, a fast-follow), and is on <a href="decisions.html#decision-log">Decisions</a>.</p>
 <details class="detail"><summary>Detail: competing solutions</summary><div class="detail-body"><div class="table-wrap"><table class=""><thead><tr><th>Solution</th><th>Why it fails the job</th></tr></thead><tbody><tr><td>Gridline cross-location view</td><td>Aggregation is real but rough. Thin integrations, and no enrichment with leave or contracted hours.</td></tr><tr><td>Manual phone-and-spreadsheet</td><td>Works, but slow and error-prone. The view is stale the moment it is built.</td></tr><tr><td><strong>Do nothing</strong></td><td>Cedes the core multi-location job to Gridline at the accounts we most need to retain.</td></tr></tbody></table></div></div></details></article></main>
 <footer class="wrap"><p>Rendered from <code>customers.md</code>. Edit the markdown, not this page.</p></footer>
+<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tab stays in view,
+   and on phones the section list becomes a "you are here" menu under the sticky page tabs. */
+(function () {
+  var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
+  var cur = tabs && tabs.querySelector('[aria-current=page]');
+  if (cur) { var w = cur.parentElement; w.scrollLeft = cur.offsetLeft - w.clientWidth / 2 + cur.clientWidth / 2; }
+  function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
+  setVar();
+  if (!toc) return;
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
+  btn.querySelector('small').textContent = cur ? cur.textContent : '';
+  toc.insertBefore(btn, toc.firstChild);
+  function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
+  document.addEventListener('click', function (e) { if (!toc.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  function topOf(el) { for (var p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open && p !== el) el = p; return el.getBoundingClientRect().top; }
+  var current = null, ticking = false, picked = -1;
+  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { picked = -1; }, { passive: true }); });
+  links.forEach(function (a, k) { a.addEventListener('click', function () { picked = k; }); });
+  function spy() {
+    ticking = false;
+    var line = (tabs ? tabs.getBoundingClientRect().height : 0) + (getComputedStyle(toc).position === 'sticky' && window.innerWidth <= 860 ? toc.getBoundingClientRect().height : 0) + Math.min(180, innerHeight * 0.25), idx = -1;
+    if (picked >= 0 && targets[picked] && Math.abs(topOf(targets[picked])) < innerHeight) { idx = picked; } else
+    for (var i = 0; i < targets.length; i++) if (targets[i] && topOf(targets[i]) <= line) idx = i;
+    var h = document.documentElement;
+    if (picked < 0 && h.scrollTop >= h.scrollHeight - h.clientHeight - 4) for (var j = targets.length - 1; j >= 0; j--) if (targets[j]) { if (topOf(targets[j]) < h.clientHeight) idx = Math.max(idx, j); break; }
+    if (idx === current) return;
+    current = idx;
+    links.forEach(function (a, k) { var on = k === idx; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    btn.querySelector('b').textContent = idx >= 0 ? links[idx].textContent : 'Jump to a section';
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', function () { setVar(); onScroll(); });
+  document.addEventListener('toggle', onScroll, true);
+  spy();
+})();
+</script>
 </body>
 </html>

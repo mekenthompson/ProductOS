@@ -59,7 +59,12 @@ tracker_link: "{{link to the epic}}"
      A step whose Today and After differ is highlighted, so the change is visible at a glance.
      The last row, "Result", is each side's outcome. Add a Stat table for the simplification. -->
 
-**{{The takeaway, e.g. "Three calls become none."}}** The main person\'s flow, with the changed steps highlighted.
+**{{The takeaway, e.g. "Three calls become none."}}** The main person's flow, with the changed steps highlighted.
+
+<!-- Open with a diagram of the mechanism: two SVG files beside this page, one per panel, drawn
+     top to bottom so they read on a phone. Two images on consecutive lines sit side by side.
+     ![Today: …](flow-today.svg "Today: the one claim this panel makes.")
+     ![After: …](flow-after.svg "After: the one claim this panel makes.") -->
 
 | Flow | Today | After |
 |---|---|---|
