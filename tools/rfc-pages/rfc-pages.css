@@ -102,6 +102,8 @@ table.timeline td.bar span { display: block; border-radius: 6px; padding: 4px 8p
 table.timeline td.bar-build span { background: var(--accent-soft); color: var(--accent-deep); }
 table.timeline td.bar-preview span { background: var(--warn-soft); color: var(--warn); }
 table.timeline td.bar-live span { background: var(--ok-soft); color: var(--ok); }
+table.timeline td.bar-wait span { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
+table.timeline td.bar-gate span { background: var(--ink); color: var(--page); text-align: center; }
 @media (prefers-color-scheme: dark) { table.timeline td.bar-build span { color: var(--accent); } }
 
 /* Badges */
@@ -164,6 +166,8 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 .role-where { font-size: 14px; }
 
 /* Door badges */
+/* Not proven: dashed, like an unproven box in a diagram */
+.b-unproven { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
 .b-oneway { background: var(--warn-soft); color: var(--warn); }
 .b-twoway { background: var(--ok-soft); color: var(--ok); }
 

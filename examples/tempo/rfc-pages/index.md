@@ -9,6 +9,7 @@ advances: "cross-location-visibility"
 serves: "see-everyones-free-time-at-once"
 serves_link: "../job-spec.md"
 tracker: "TEMPO-412"
+tracker_link: "https://example.com/tempo/projects/TEMPO-412"
 ---
 
 # Overview
@@ -101,6 +102,9 @@ tracker: "TEMPO-412"
 ## Beyond this RFC
 
 **This RFC stops at phase 3. It commits to delivery; the `cross-location-visibility` outcome sets direction and carries no dates.** Two things the outcome holds stay outside this RFC.
+
+![This RFC on the scheduler's three steps: one view to find who's free, a conflict check at booking, and no call to confirm](rfc-stops.svg "This RFC. Everything here has a phase, a test and a stop point.")
+![The outcome on the same three steps: leave and contracted hours in the view, and every cross-location booking starting from it](vision-goes.svg "The outcome. Nothing here has a date, a size or an RFC yet.")
 
 | Beyond this RFC | What this RFC leaves ready | Where it lives | What would start its RFC |
 |---|---|---|---|

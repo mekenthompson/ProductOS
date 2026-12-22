@@ -4,8 +4,11 @@ title: Screens
 
 # Screens
 
-<!-- What will people, and other systems, see? One card per screen, about 150 words a card, then
-     what each system sees. Budget: about 2,000 words on the surface (tables counted, Detail closed). -->
+<!-- What will people, and other systems, see? One card per screen, then what each system sees.
+     A card's surface is its pictures and three rows (job it does, today, proposed), about 80
+     words; fold the smart default, interaction guidance and "worth challenging" line into one
+     Detail block per card, and gather what design should push back on in one short list on the
+     surface. Budget: about 2,000 words on the surface (tables counted, Detail closed). -->
 
 > [!SUMMARY]
 > **This page answers:** what each person and each system will see, and where design should push back.

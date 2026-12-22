@@ -43,6 +43,7 @@ title: Customers
 
 **{{The takeaway: the need underneath the requests}}** The job, and where people fail today.
 
+<!-- The Job Spec's own line, word for word. Never reword the job. -->
 > **When** {{situation}}, **they want to** {{motivation}}, **so they can** {{outcome}}.
 
 This RFC serves {{a link to the Job Spec}}, the job's durable home. **Primary person:** {{role}}. **Also affected:** {{roles}}.

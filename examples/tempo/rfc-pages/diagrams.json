@@ -1,0 +1,30 @@
+{
+  "diagrams": [
+    {
+      "file": "rfc-stops.svg",
+      "title": "This RFC, on the scheduler's three steps",
+      "alt": "This RFC on the three steps of filling a shift: one view of every site to find who's free, a conflict check at booking, and no confirmation call. None of it is built yet.",
+      "items": [
+        { "heading": "1 · Find who's free" },
+        { "box": "One view of every site's current availability", "text": "MVP, for five named accounts. Opt-in in phase 2, on by default in phase 3.", "style": "change", "proof": "unproven" },
+        { "heading": "2 · Book" },
+        { "box": "A conflict check at the moment of booking", "text": "MVP. A slot just taken is refused, with alternatives.", "style": "change", "proof": "unproven" },
+        { "heading": "3 · Confirm" },
+        { "box": "No call to confirm", "text": "MVP. A site that doesn't answer shows as unknown, never as free.", "style": "change", "proof": "unproven" }
+      ]
+    },
+    {
+      "file": "vision-goes.svg",
+      "title": "The outcome, on the same three steps",
+      "alt": "The cross-location-visibility outcome on the same three steps: leave and contracted hours in the view, and every cross-location booking starting from it. Neither has a date, a size or an RFC.",
+      "items": [
+        { "heading": "1 · Find who's free" },
+        { "box": "Leave and contracted hours in the view", "text": "Free means free to work, not only unbooked. Decision D2.", "style": "quiet", "proof": "vision" },
+        { "heading": "2 · Book" },
+        { "box": "Every cross-location booking starts from the view", "text": "From 30% of bookings today toward 75%.", "style": "quiet", "proof": "vision" },
+        { "heading": "3 · Confirm" },
+        { "box": "Nothing more planned", "text": "The conflict check already removes the call.", "style": "quiet" }
+      ]
+    }
+  ]
+}

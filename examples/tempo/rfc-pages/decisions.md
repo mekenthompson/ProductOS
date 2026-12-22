@@ -9,13 +9,13 @@ title: Decisions
 > **Read this if you're:** an approver.
 > **Details Overview step 6:** what we need.
 >
-> - Three decisions are open and one is proposed; the first two are due 2026-02-19 ([Decision log](#decision-log))
+> - Four decisions are open and one is proposed; the first two are due 2026-02-19 ([Decision log](#decision-log))
 > - The headline measure is the reconciliation-free cross-location booking rate, from 30% to 80% ([Success measures](#success-measures))
 > - Support and Sales hear before private preview; the first accounts hear at invitation ([Who's told what](#whos-told-what-and-when))
 
 ## Decision log
 
-**Three open, one proposed, and the first two are due 2026-02-19.** Open decisions first, then decided ones, then those waiting on data.
+**Four open, one proposed, and the first two are due 2026-02-19.** Open decisions first, then decided ones, then those waiting on data.
 
 | ID | Decision | Our recommendation | Owner | Due | Status |
 |---|---|---|---|---|---|

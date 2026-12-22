@@ -4,8 +4,8 @@ title: Evidence
 
 # Evidence
 
-<!-- Where does each claim come from? A reference page: keep the open part short (about 400
-     words) and put the full source list and glossary in Detail blocks. -->
+<!-- Where does each claim come from? A reference page: keep the open part short (about 800
+     words on the surface, tables counted) and put the full source list and glossary in Detail blocks. -->
 
 > [!SUMMARY]
 > **This page answers:** where each claim comes from, and what we still need to check.

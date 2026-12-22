@@ -53,7 +53,9 @@ title: Plan
 **{{The takeaway, e.g. "Ten tests a person runs on a test account; one checks nothing changes for everyone else."}}** The outcome UAT and the contract with engineering.
 
 <!-- Each row is one test a person runs on a test account and records as pass or fail. Outcomes,
-     not implementation. 8 to 12 rows. One row must say "Nothing changes" for people outside the
+     not implementation. 8 to 12 rows for a new plan; a rewrite keeps the tests it inherits,
+     with the MVP's on the surface and each later phase's in a Detail block. A row starts
+     with its ID (A1, A2…), which other pages cite. One row must say "Nothing changes" for people outside the
      change (the checker looks for that phrase). Name the failure a row guards against in Sees
      this: "guards: silent: …". -->
 

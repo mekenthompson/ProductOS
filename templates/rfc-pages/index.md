@@ -8,8 +8,8 @@ approval_date: ""
 advances: "{{vision-outcome-slug}}"
 serves: "{{job-spec-slug}}"
 serves_link: "{{link to the Job Spec}}"
-tracker: "{{Epic ID}}"
-tracker_link: "{{link to the epic}}"
+tracker: "{{The project or parent issue's ID}}"
+tracker_link: "{{link to it}}"
 ---
 
 # Overview
@@ -18,7 +18,11 @@ tracker_link: "{{link to the epic}}"
      whole RFC and links out for detail. Settle five things in plain sentences before you write
      it: the problem (who, when, what it costs), the job, the MVP, what follows it, and what we
      need. Every section opens with its takeaway in bold. Restate facts here only as one line
-     with a link to their home page. Budget: about 1,000 words on the surface, tables included, with Detail blocks closed. Keep every table cell to one line. -->
+     with a link to their home page. Budget: about 1,000 words on the surface, tables included,
+     Detail blocks closed, Go deeper not counted. Keep every table cell to one line. If you run
+     over, cut clauses in cells first, then fold Beyond this RFC rows (and, last, the "How we
+     hold the risk" tile, which Design repeats). Never fold the diagrams,
+     the Stat tiles, the MVP tiles or the timeline. -->
 
 > [!SUMMARY]
 > **This page answers:** what problem we're solving and for whom, what ships first, where we can stop, and what you need to decide.
@@ -34,7 +38,9 @@ tracker_link: "{{link to the epic}}"
 <!-- One real example, with its real cost: who has the problem, when, and what goes wrong.
      Open with a diagram drawn for this problem, today beside after: two SVG files beside this
      page, one per panel, drawn top to bottom so they read on a phone. Tag every box as checked
-     in today's code, built in the working example, or not proven yet.
+     in today's code, built in the working example, or not proven yet. When the mechanism reads
+     top to bottom, list the boxes in diagrams.json and run tools/rfc-pages/diagram.mjs; when
+     the problem has another shape, draw that shape by hand to the same width and tags.
      ![Today: …](flow-today.svg "Today: the one claim this panel makes.")
      ![After: …](flow-after.svg "After: the one claim this panel makes.")
      Then the same example step by step. A step whose Today and After differ is highlighted. -->
@@ -53,14 +59,17 @@ tracker_link: "{{link to the epic}}"
 
 ## The job
 
-<!-- The job and the vision outlast this project. The RFC helps people do the job better, or
-     removes what blocks them. It never changes the job. -->
+<!-- With no Job Spec yet, quote nothing: name the candidate job and where it is listed.
+     The job and the vision outlast this project. The RFC helps people do the job better, or
+     removes what blocks them. It never changes the job. Quote the Job Spec's own When / want
+     to / so they can line word for word, then say which part this RFC serves. If the RFC
+     touches other Job Specs, link each with the part it serves. -->
 
 **{{The takeaway, e.g. "Schedulers still fill shifts; this removes the phoning around."}}**
 
 > **When** {{situation}}, **they want to** {{motivation}}, **so they can** {{outcome}}.
 
-- **The job:** {{a link to the Job Spec it serves}}.
+- **The job:** {{a link to the Job Spec it serves, and the part of it this RFC serves}}.
 - **The vision it moves:** {{the product outcome, the measure today and where it's heading}}.
 - **What blocks it today:** {{one line}}.
 
@@ -91,7 +100,9 @@ tracker_link: "{{link to the epic}}"
 <!-- The timeline first, straight through. Then the same phases as stop points: capacity is
      shared with other projects, so say what each phase delivers on its own and what stays
      unsolved if we pause after it. Sizes are build time, not calendar weeks. Name the other
-     products each phase reaches. -->
+     products each phase reaches. Timeline cells: build, preview, live, wait for time spent
+     waiting on someone outside the team, and gate for the decision that releases the next
+     phase. Seven time columns at most: group weeks. A phase nobody has sized says "not sized". -->
 
 **{{The takeaway, e.g. "Three phases, about six weeks of build, and we can stop after any of them."}}** The plan straight through, then where we can stop.
 
@@ -120,7 +131,7 @@ tracker_link: "{{link to the epic}}"
 |---|---|---|---|
 | {{What the vision holds that this RFC does not commit to}} | {{The piece this RFC builds that it starts from}} | {{The vision, Job Spec or decision record, linked}} | {{The evidence that would earn it an RFC}} |
 
-{{Where the RFC and the vision disagree, say so in one line and link Evidence.}}
+{{Where the RFC and the vision disagree, say so in one line, link its row on Evidence, and raise it as an open decision on Decisions.}}
 
 ## What we need
 

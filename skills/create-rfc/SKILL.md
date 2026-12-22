@@ -78,7 +78,9 @@ Read, in order:
   under way). Then set `serves: none yet`, link the vision section that
   defines the job, list the missing Job Spec first under Evidence's
   "Assumptions and gaps", and ask who writes it in "What we need". The RFC
-  can be drafted and reviewed like that. It can't be approved.
+  can be drafted and reviewed like that. It can't be approved. With no Job
+  Spec there is no job line to quote: in "The job", name the candidate job
+  and where it is listed, and don't write a job story of your own.
 - The **anchors**: which vision outcome this advances, which principles the
   guardrails come from, which invariants the work must not cross.
 - The **RFC template** ([templates/rfc.md](../../templates/rfc.md)): your
@@ -107,11 +109,18 @@ Two cases change how you run Step 1. Neither changes the rules.
 - When two of its pages disagree, don't pick one quietly. List the
   disagreement under "Assumptions and gaps" with both values and where each
   came from.
-- When it disagrees with an invariant, a principle or the vision, say so on
-  the Overview and raise an open decision with an owner. Don't soften the
+- When it disagrees with an invariant, a principle, the vision or its Job
+  Spec, record it in three places: one line on the Overview, a row under
+  "Assumptions and gaps", and an open decision on Decisions. Don't soften the
   design to make the conflict disappear.
-- Number the Changelog on from the old RFC's last version. The first row says
-  what the rewrite changed.
+- Number the Changelog on from the old RFC's last version. Until the rewrite
+  is shared its top row reads "Draft (v11 when shared)" and says what the
+  rewrite changed; fold the earlier versions into a Detail block.
+- Where the old RFC never recorded something the template asks for (a door,
+  a stop-or-pivot trigger), give your reading and say on the page that it is
+  yours.
+- A thing the old RFC called a phase that has no date or size moves to
+  "Beyond this RFC". Say once, where it now sits, what it used to be called.
 
 **Nobody to interview.** An agent running with no person present can't settle
 the job, the commercial mechanism or how far to commit.
@@ -119,7 +128,11 @@ the job, the commercial mechanism or how far to commit.
 - Never invent the answer. Write `not set` in a Status field you can't fill,
   and "not stated" where a number is missing.
 - Turn each interview question you couldn't ask into an open decision with an
-  owner role, or a gap on Evidence.
+  owner role, or a gap on Evidence. Where no source names the owner, write
+  `not set`: never invent one. Ask for the missing owners and the approver in
+  one row of "What we need". The checker counts rows with no owner.
+- When a due date hangs on a start date nobody has set, name the event
+  ("before the design review"), not a week number.
 - Leave Status at Draft, and list the open questions in your report.
 
 ## Step 1: Interview to shared clarity (one question at a time)
@@ -276,12 +289,22 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   key points linking to their sections. Open every section with a lede
   whose first sentence is the takeaway in bold. Fold long tables, full
   lists, specs and sources into `> [!DETAIL]` blocks. Give each fact one
-  home and link to it from elsewhere. Keep each page near its budget of
+  home and link to it from elsewhere: tests live on Plan, decisions on
+  Decisions, sources on Evidence, screens on UI/UX. The Overview summarises
+  them in a line; every other page cites the ID (A4, D2, S7) and never
+  repeats the row. The checker warns when a page cites an ID no row defines.
+  Keep each page near its budget of
   words on the surface: what a reader sees before opening anything, tables
-  included (Overview 1,000, Customers 1,500, Design 1,800, UI/UX 2,000,
-  Plan 2,000, Decisions 1,400, Evidence 800). The checker prints every
-  page's count. If a page runs long, fold the working into Detail blocks
-  before trimming what readers need.
+  included (Overview 1,000, not counting its Go deeper table; Customers
+  1,500, Design 1,800, UI/UX 2,000, Plan 2,000, Decisions 1,400, Evidence
+  800). The checker prints every page's count. If a page runs long, fold the
+  working into Detail blocks before trimming what readers need. On the
+  Overview, cut in this order: clauses in table cells, then "Beyond this RFC"
+  rows into a Detail block, then captions. The diagrams, the Stat tiles, the
+  MVP tiles and the timeline stay on the surface: they are what a two-minute
+  reader came for. Content the templates have no section for goes in a
+  Detail block on the page it belongs to, or in at most two extra sections
+  after the required ones.
 - **Draw the hard parts, in the shape of the problem.** Open the Overview's
   "The problem" with a diagram of the mechanism, today beside after, and
   Design's "How it works" with the system diagram. The approach is the same
@@ -292,26 +315,40 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   thing shown in each. If the diagram would still work with another RFC's
   words swapped in, it isn't drawn for this problem yet. Use plain SVG files
   beside the markdown, never SVG pasted into the page, and draw each panel
-  top to bottom so it reads on a phone. Draw on a light ground; the renderer
-  keeps that ground in dark mode. Two images on consecutive lines sit side by
-  side. Only the Overview and Design must open with a picture: Decisions,
-  Evidence and the Changelog are tables and need none.
+  top to bottom, 400 wide, so two sit side by side and one fills a phone.
+  Draw on a light ground; the renderer keeps that ground in dark mode. Two
+  images on consecutive lines sit side by side. A picture too wide for a
+  phone (a system drawn left to right) gets a phone drawing beside it,
+  `name.phone.svg` next to `name.svg`, and the page serves it under 640px. A
+  sketch or made-up figures say so inside the picture, not only in the
+  caption. When the mechanism reads top
+  to bottom, don't lay it out by hand: list the boxes in `diagrams.json`
+  beside the markdown and run `node tools/rfc-pages/diagram.mjs <folder>`.
+  It wraps the text, draws the proof tags and refuses a box with no proof
+  (the top of that file has the format; Tempo's
+  [diagrams.json](../../examples/tempo/rfc-pages/diagrams.json) is a worked
+  one). When the problem has another shape (a loop, two parties passing
+  something back and forth), draw that shape by hand and keep the same
+  width, colours and tags. The Overview, MVP, Design and UI/UX open with a
+  picture; the Plan's picture is its timeline; Decisions, Evidence and the
+  Changelog are tables and need none.
 - **A diagram only shows what you can source.** Readers trust a picture
   more than a paragraph, so every box and arrow is a claim. Before you draw
   it, check each one against the code, the data or a named source, and mark
   it on the diagram as one of three things: checked in today's code, built
   in the working example, or not proven yet. A value read off the running
   product is "seen on a live screen", with the date. Draw the unproven part
-  so it looks unproven, or leave it out. Use the same words on screens and
+  so it looks unproven, or leave it out. In a table, the same claim takes
+  the `[not proven]` label. Use the same words on screens and
   decisions (see [one set of labels](../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages)). Under the diagram say how you know: the
   repo, branch and commit you read, and the date. Keep the full list of
   claims and sources on Evidence. When the code and a decision disagree,
   show the disagreement; don't draw the one you prefer.
 - **Give every page the same opening.** The summary box carries it, as three
   lines and then the key points: `**This page answers:**`, `**Read this if
-  you're:**` and `**Details Overview step 3:**` (the step or steps of the
-  Overview this page expands, by number and name). Then the page's one
-  picture, where it has one. Detail goes below that. The pages differ
+  you're:**` and `**Details Overview step 3:**` (the section or sections of
+  the Overview this page expands, by number and name; the number is the
+  Overview section, 1 to 7). Then the page's picture, where it has one. Detail goes below that. The pages differ
   in audience, not in shape: Design is the system (key concepts, engineering
   diagrams, engineering decisions), and the page for what's seen covers
   every surface a person or another system touches. It ends with "What each
@@ -324,14 +361,20 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   one entry, newest first: the version, the date, what changed, why, the
   pages it touched, and whether it changes a decision, a date or the scope.
   That last column tells a returning reader whether to read again. Number
-  versions from 1 at the first share, and mark the approved one. Before the
+  versions from 1 at the first share, and mark the approved one. Where an
+  old RFC has dates and no version numbers, number its versions in date
+  order and say that the numbers are yours. Before the
   first share there is one row, "Draft", with no number. Keep the
-  entry to a line or two; the diff is in the repo.
+  entry to a line or two; the diff is in the repo. Steps you had to skip
+  (a link you couldn't open, a check you couldn't run) go under "In the
+  draft", on the surface.
 - **The Overview is the exec summary, for the busiest reader.** Write it
   last, once the other pages exist, and condense them into a two-minute
   read with seven sections, in this order (Beyond this RFC sits after After the MVP): The problem (the real example, the
   diagram today beside after, a Flow table and Stat cards), The job (the Job
-  Spec, the vision it moves, what blocks it today), The MVP (tiles: who gets
+  Spec's own When / want to / so they can line, quoted word for word, then
+  the part of it this RFC serves, the vision it moves and what blocks it
+  today; never reword the job), The MVP (tiles: who gets
   it and when, what is in, what is left out, what must be true first, what
   it takes, how the risk is held; when the change reaches everyone at once,
   say so and name who we check it with first), After the MVP (a Timeline, a "Stop after"
@@ -340,6 +383,16 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   Go deeper (one row per page: what it answers and who reads it). Detail
   lives on the other pages; the Overview links to it. Use the optional
   `mvp.md` page when the first account's needs deserve their own page.
+  In "Beyond this RFC", list what borders this work: what it leaves
+  something ready for, or what a reader would expect to find. Six rows is
+  plenty.
+- **One Job Spec in `serves`, every job named.** `serves` holds the Job Spec
+  whose measure the MVP moves. When the RFC touches other Job Specs, name
+  each in "The job" with a link and the part this RFC serves. A need or a
+  phase that no Job Spec covers gets a row under "Assumptions and gaps" and
+  an open decision asking who writes the job: that phase can be reviewed,
+  not approved. A Job Spec that is drafted but not ratified counts; say its
+  status on Evidence.
 - **Navigation comes from the renderer.** Every page says which page it is
   of how many, counts the section in view, and ends with the previous and
   next page and the question the next page answers. Open-all for Detail
@@ -352,7 +405,12 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   closed.
 - **Screens.** Use real screenshots from the working example when one
   exists; otherwise draw plain wireframes. Mark every card live, working
-  example, mock-up or proposed, and say that figures are illustrative.
+  example, mock-up or proposed, and say that figures are illustrative. A
+  card's surface is its pictures and three rows (the job it does, today,
+  proposed), about 80 words; its smart default, interaction guidance and
+  "worth challenging" line fold into one Detail block. Gather the questions
+  design should push back on in one short list on the surface, so they are
+  not hidden behind a click.
 - **Plan.** Set each date by the gate that holds it (design review, code
   review, a data check, pilot weeks, a notice period, another launch), not by
   a build estimate. Show the timeline straight through, then "Phases on
@@ -360,14 +418,28 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   know it's done, what it needs first and what happens if we pause there.
   A plan that runs on gates (a go or no-go, a data check) still has phases:
   a phase is what people can use when it finishes, and a gate is the
-  decision that releases the next one. Put each gate on the Timeline and in
+  decision that releases the next one. Put each gate on the Timeline (a
+  `gate` cell in the row it releases, with the week as its column) and in
   "What we need". If nothing usable ships between two gates, they are one
-  phase. Most plans need 8 to 12 acceptance rows; the checker only warns
-  under 4 or over 16.
+  phase. A new plan needs 8 to 12 acceptance rows; the checker warns under
+  4 or over 16, counting every table. A rewrite keeps the tests it inherits
+  with their IDs: put the MVP's on the surface and each later phase's in a
+  Detail block, and say why there are more. On a timeline, a week spent
+  waiting on someone outside the team (a customer's set-up, a vendor's
+  answer) is a `wait` cell, not a `build`. Keep the timeline to seven time
+  columns or fewer by grouping weeks, so it fits a desktop page. Where
+  engineering hasn't sized a phase, its "Build time" cell says "not sized",
+  never a guess.
   Beside them, the phases customers see, each with exit criteria and
   rollback.
 - **Every number has a home on Evidence**, with a source ID other pages cite.
-  A number you could not get is listed as a gap.
+  A number you could not get is listed as a gap. An estimate or a target is
+  a number too: its row says who sized it and when, or "not sized by
+  engineering". A decision that is drafted but not ratified is cited as a
+  draft, never as decided and never as support for a claim.
+- **IDs.** Open and decided calls on this RFC are D1, D2…; answers we are
+  waiting on W1…; tests A1…; sources S1…. A row starts with its ID. A call
+  that already has a decision record is cited by that record's number.
 - **Roles, not names.** Customer requests are evidence, not the design.
 
 Then run the checker until it passes, and render:
@@ -378,10 +450,17 @@ node tools/rfc-pages/build.mjs <folder> <out> [--theme brand.css]
 ```
 
 A warning is a prompt, not a failure. Fix it, or keep it and say why in your
-report. Don't merge two tests or cut a qualifier a reader needs just to clear
-one. The checker can't see everything review-doc will ask for, so check two
-things yourself first: every number has a source ID on Evidence, and every
-failure mode on Design has an acceptance row guarding it.
+report. Don't merge two tests, cut a qualifier a reader needs or fold the
+headline numbers away just to clear one: a kept warning with a reason is the
+better page. The checker can't see everything review-doc will ask for, so
+check five things yourself first: every number has a source ID on Evidence;
+every failure mode on Design has an acceptance row guarding it; every count
+in a summary or a lede ("three decisions") matches the rows beneath it (the
+checker compares only open decisions and acceptance criteria); every
+number, date, name and rule that appears on two pages reads the same on
+both; and every link that leaves the set by URL opens (the checker counts
+them and can't follow them). Run the middle two again after any fix: a fix
+on one page is how two pages come to disagree.
 
 Open the rendered pages at desktop and phone width before handing them on,
 and read them once in order using only the Next link at the end of each page.
@@ -392,14 +471,31 @@ runs off the screen: a formatting slip costs the reader's trust in the content.
 
 Do not self-certify. Hand the draft to
 [review-doc](../review-doc/SKILL.md) as a **fresh process**, and give the
-user the verdict with the findings. Iterate to APPROVE before the RFC enters
-In Review with a human approver. The reviewer checks what you cannot see from
-inside: whether your sections are answered or merely occupied.
+user the verdict with the findings. Give the reviewer four things: the
+review skill, the page set, the templates and checker you wrote against,
+and the anchors the pages cite. Iterate to APPROVE before the RFC enters
+In Review with a human approver. The reviewer checks what you cannot see
+from inside: whether your sections are answered or merely occupied.
+
+With nobody to iterate with, review twice and stop:
+
+1. Run the review, and fix what a writer can fix.
+2. Run it once more in another fresh process. Report that second verdict:
+   the first describes pages that no longer exist.
+3. From the second review, fix every `[CHANGE]` that is a wrong or
+   contradictory fact on the page (two values for one thing, a count that
+   doesn't match its rows, a claim the source doesn't make). A known error
+   doesn't stay on the page. List the rest under "In the draft" on the
+   Changelog.
+4. Don't run a third review. Say in your report which fixes no review has
+   seen.
 
 Some findings need a ruling only a person can give: a conflict with an
-invariant, a missing Job Spec, how far to commit. Don't iterate on those.
+invariant or the Job Spec, a missing Job Spec, an owner nobody has named,
+how far to commit. The review marks these `[RULING]`. Don't iterate on those.
 Put each under "What we need" with an owner, keep Status at Draft, and report
-the verdict as it stands with the ruling it is waiting on.
+the verdict as it stands with the ruling it is waiting on. Stating a conflict
+openly is what keeps it a ruling: the same conflict left unsaid is a BLOCK.
 
 ## Output
 

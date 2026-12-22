@@ -28,7 +28,9 @@
  *     Other pages need only `title`.
  *   - A table whose first header cell is "Tile" renders as summary tiles (Tile | Answer | Detail).
  *   - A table whose first header cell is "Timeline" renders as a timeline: cells reading
- *     exactly "build", "preview" or "live" become coloured bars.
+ *     exactly "build", "preview" or "live" become coloured bars, "wait" a dashed one for time
+ *     spent waiting on someone outside the team, and "gate" a solid one for the decision that
+ *     releases the next phase.
  *   - A table whose first header cell is "Flow" (Flow | Today | After) renders as the user flow,
  *     today and after, side by side: one step per row, steps that change are highlighted. A last
  *     row labelled "Result" becomes each side's outcome line.
@@ -83,8 +85,12 @@ const STATUS_FIELDS = ['status', 'owner', 'approver', 'advances', 'serves', 'tra
 const BADGES = {
   'live': 'live', 'in testing': 'test', 'built, off': 'off', 'working example': 'example',
   'mock-up': 'mock', 'proposed': 'proposed', 'decided': 'live', 'open': 'open', 'waiting': 'off',
-  'one-way': 'oneway', 'two-way': 'twoway',
+  'one-way': 'oneway', 'two-way': 'twoway', 'not proven': 'unproven',
 };
+// A cell or owner that says nobody has been named yet.
+// A path for a message: relative when it sits under the current folder, whole when it doesn't.
+const shown = (abs) => { const r = path.relative(process.cwd(), abs) || '.'; return r.startsWith('..') ? abs : r; };
+const UNSET = /^(not set|not named|not dated|unknown|tbc|tbd|none)\b|^[?–—-]?$/i;
 const AC_COLUMNS = ['#', 'who', 'does this', 'sees this', 'where to look', 'ships'];
 const FAILURE_TYPES = ['hard', 'soft', 'silent', 'adoption'];
 
@@ -115,6 +121,18 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const slug = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-');
 
 function makeRenderer(ctx) {
+  // A diagram too wide to read on a phone can have a phone drawing beside it: "name.phone.svg" next
+  // to "name.svg". The page then serves the phone drawing under 640px, so nothing scrolls sideways.
+  function phoneOf(src) {
+    if (/^(https?:|\/)/.test(src) || !/\.svg$/i.test(src)) return null;
+    const alt = src.replace(/\.svg$/i, '.phone.svg');
+    return fs.existsSync(path.resolve(ctx.srcDir, alt)) ? alt : null;
+  }
+  function picture(src, alt) {
+    const img = `<img src="${link(src)}" alt="${alt}">`;
+    const phone = phoneOf(src);
+    return phone ? `<picture><source media="(max-width: 640px)" srcset="${link(phone)}">${img}</picture>` : img;
+  }
   function link(href) {
     if (/^(https?:|mailto:|#|\/)/.test(href)) return href;
     const [p, hash = ''] = href.split('#');
@@ -133,7 +151,7 @@ function makeRenderer(ctx) {
     const codes = [];
     let s = raw.replace(/`([^`]+)`/g, (_, c) => { codes.push(`<code>${esc(c)}</code>`); return `\u0000${codes.length - 1}\u0000`; });
     s = esc(s).replace(/&lt;br\s*\/?&gt;/g, '<br>');
-    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, src) => `<img src="${link(src)}" alt="${alt}">`);
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, src) => picture(src, alt));
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, h) => `<a href="${link(h.replace(/&amp;/g, '&'))}">${t}</a>`);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<em>$2</em>');
@@ -185,7 +203,7 @@ function makeRenderer(ctx) {
     const label = head.map((c, i) => (i && c ? ` data-label="${esc(c.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, ''))}"` : ''));
     const tr = body.map((r) => `<tr>${head.map((_, i) => {
       const c = r[i] ?? '';
-      const bar = timeline && /^(build|preview|live)$/i.test(c);
+      const bar = timeline && /^(build|preview|live|wait|gate)$/i.test(c);
       return bar ? `<td class="bar bar-${c.toLowerCase()}"${label[i]}><span>${esc(c)}</span></td>` : `<td${label[i]}>${badge(c)}</td>`;
     }).join('')}</tr>`).join('');
     const thead = head.every((c) => !c) ? '' : `<thead><tr>${th}</tr></thead>`;
@@ -281,7 +299,7 @@ function makeRenderer(ctx) {
         const figs = [];
         while (i < L.length && imgRe.test(L[i])) {
           const m = L[i++].match(imgRe);
-          figs.push(`<figure><img src="${link(m[2])}" alt="${esc(m[1])}">${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
+          figs.push(`<figure${phoneOf(m[2]) ? ' class="has-phone"' : ''}>${picture(m[2], esc(m[1]))}${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
         }
         out.push(figs.length > 1 ? `<div class="fig-row">${figs.join('')}</div>` : figs[0]);
         continue;
@@ -323,9 +341,21 @@ function surfaceWords(body) {
 // The anchors a page offers: one per heading, built as the renderer builds them (status badge left out).
 function anchorsIn(body) {
   const ids = new Set();
-  for (const m of body.matchAll(/^(?:>\s?)*#{1,6}\s+(.*?)\s*#*$/gm)) ids.add(slug(m[1].replace(/^\[[^\]]+\]\s*/, '')));
+  for (const m of body.matchAll(/^(?:>[ \t]?)*#{1,6}[ \t]+(.*?)[ \t]*#*$/gm)) ids.add(slug(m[1].replace(/^\[[^\]]+\]\s*/, '')));
   return ids;
 }
+
+// A page with one "## Name" section taken out.
+function dropSection(body, name) {
+  const parts = body.split(new RegExp(`^## ${name}\\s*$`, 'm'));
+  if (parts.length < 2) return body;
+  const rest = parts[1].split(/^## /m);
+  return parts[0] + (rest.length > 1 ? `## ${rest.slice(1).join('## ')}` : '');
+}
+
+// IDs a set gives its rows (D4, A12, S7, W2): defined where a table row starts with one, cited anywhere else.
+const ID = /\b([A-Z]{1,2})(\d{1,3})\b/g;
+const prose = (body) => body.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ').replace(/\]\([^)]*\)/g, ']');
 
 function tablesIn(body) {
   const L = body.split(/\r?\n/);
@@ -348,6 +378,12 @@ export function check(srcDir) {
   const anchors = {};
   for (const f of files) if (f.endsWith('.md')) anchors[f] = anchorsIn(stripComments(parseFrontmatter(fs.readFileSync(path.join(srcDir, f), 'utf8')).body));
   const surface = [];
+  const defined = new Set();
+  const cited = {};
+  const said = {};
+  let openRows = null;
+  let acRows = null;
+  let outside = 0;
   for (const p of PAGES) {
     if (!files.has(`${p.file}.md`)) {
       if (p.required) errors.push(`${p.file}.md is missing (the ${p.label} page).`);
@@ -364,13 +400,41 @@ export function check(srcDir) {
     if (/\{\{[^}]*\}\}/.test(body)) errors.push(`${p.file}.md: a {{placeholder}} is still unfilled.`);
     for (const m of body.matchAll(/\]\(([^)\s]+)/g)) {
       const [href, hash] = m[1].split('#');
-      if (/^(https?:|mailto:|\/)/.test(href)) continue;
+      if (/^(https?:|mailto:|\/)/.test(href)) { if (/^https?:/.test(href)) outside++; continue; }
       if (href && !fs.existsSync(path.resolve(srcDir, href))) { errors.push(`${p.file}.md: link target not found: ${m[1]}`); continue; }
       // A link to a section must land on a heading. Anchors are the heading in lower case with hyphens, without its status badge.
       const target = href || `${p.file}.md`;
       if (hash && anchors[target] && !anchors[target].has(hash)) errors.push(`${p.file}.md: link anchor not found: ${m[1]}. Anchors come from headings: lower case, hyphens, no punctuation, no status badge ("## [open] Decision log" is #decision-log).`);
     }
     const tables = tablesIn(body);
+    const allTables = tablesIn(body.replace(/^>[ \t]?/gm, ''));
+    // IDs: a row that starts with one defines it; any other mention cites it. Checked across the set below.
+    for (const t of allTables) for (const r of t.body) { const m = (r[0] || '').replace(/[*_]/g, '').match(/^([A-Z]{1,2}\d{1,3})$/); if (m) defined.add(m[1]); }
+    cited[p.file] = new Set([...prose(body).matchAll(ID)].map((m) => m[0]));
+    // A label in square brackets only renders as a badge when the renderer knows it. Anything else prints as typed.
+    const labels = new Set();
+    const label = (text) => { const m = (text || '').match(/^\s*\[([^\]!][^\]]*)\]\s*(?![(\[:])/); if (m && !/^[ xX]$/.test(m[1]) && !BADGES[m[1].toLowerCase()]) labels.add(m[1]); };
+    for (const t of allTables) for (const r of t.body) r.forEach(label);
+    for (const m of body.matchAll(/^(?:>[ \t]?)*#{2,4}[ \t]+(.*)$/gm)) label(m[1]);
+    if (labels.size) warn.push(`${p.file}.md: ${[...labels].map((l) => `[${l}]`).join(', ')} will print as typed: it isn't one of the labels the renderer knows (${Object.keys(BADGES).map((b) => `[${b}]`).join(', ')}). Use one of those, or plain words.`);
+    // An open decision with no owner can't close. Say so once, with the count.
+    const ownerless = [];
+    for (const t of allTables) {
+      const o = t.head.findIndex((c) => c === 'owner');
+      if (o < 0) continue;
+      for (const r of t.body) {
+        const first = (r[0] || '').replace(/[*_`]/g, '').replace(/\[[^\]]*\]\s*/, '').trim();
+        // The row that asks who the owners are can't have one yet: it is the fix, not the gap.
+        if (/\b(owners?|owns|approvers?|approves|deciders?|decides)\b/i.test(r.filter((_, i) => i !== o).join(' ')) && /\b(name|who|needs?|missing|not set)\b/i.test(r.join(' '))) continue;
+        if (UNSET.test((r[o] || '').replace(/[*_]/g, '').trim())) ownerless.push(first.split(/\s+/).slice(0, 4).join(' ') || '(blank)');
+      }
+    }
+    if (ownerless.length) warn.push(`${p.file}.md: ${ownerless.length} row(s) have no owner: ${ownerless.slice(0, 8).join('; ')}${ownerless.length > 8 ? `; and ${ownerless.length - 8} more` : ''}. A decision with no owner can't close. Name a role where a source gives one; where none does, leave "not set" and ask for owners in one "What we need" row. Never guess a role to clear this.`);
+    // Counts a reader will check: open decisions and acceptance tests, said in prose against the rows.
+    said[p.file] = prose(body);
+    if (p.file === 'decisions') openRows = allTables.reduce((n, t) => n + t.body.filter((r) => r.some((c) => /^\s*\[open\]/i.test(c || ''))).length, 0);
+    // A timeline wider than the page scrolls sideways on a desktop.
+    for (const t of allTables) if (t.head[0] === 'timeline' && t.head.length > 8) warn.push(`${p.file}.md: the timeline has ${t.head.length - 1} time columns; more than seven scrolls sideways on a desktop. Group weeks ("Weeks 5 to 8") until it fits.`);
     // Every page opens with its summary: "This page answers", "Read this if", then 3-5 key points.
     const firstBlock = body.replace(/^#\s.*$/m, '').trim();
     if (!/^>\s*\[!SUMMARY\]/i.test(firstBlock)) errors.push(`${p.file}.md: open the page with a "> [!SUMMARY]" box: what the page answers, who should read it, and 3-5 key points.`);
@@ -385,11 +449,13 @@ export function check(srcDir) {
       if (/^(\||>\s*\[!DETAIL|[-*]\s|\d+\.\s|!\[)/.test(m[2])) warn.push(`${p.file}.md: "## ${m[1]}" starts with a table or list; open with a one-line lede saying what it shows.`);
     }
     // One measure of length on every page: the words a reader sees before opening anything, tables counted.
-    const n = surfaceWords(body);
+    // The Overview's "Go deeper" table is the page map, the same on every RFC, so it isn't counted.
+    const n = surfaceWords(p.file === 'index' ? dropSection(body, 'Go deeper') : body);
     const budget = BUDGETS[p.file];
     surface.push(`${p.file} ${n}${budget ? ` of ${budget}` : ''}`);
     if (p.file === 'index') {
-      if (n > budget) warn.push(`index.md: about ${n} words on the surface, tables included (budget ${budget}). The Overview is a two-minute scan: keep each table cell to one line and fold the rest into "> [!DETAIL]" blocks.`);
+      if (n > budget) warn.push(`index.md: about ${n} words on the surface, tables included, "Go deeper" left out (budget ${budget}). Cut in this order: clauses in table cells, then "Beyond this RFC" rows into a Detail block, then captions. Keep the diagrams, the Stat tiles, the MVP tiles and the timeline on the surface.`);
+      if (allTables.some((t) => t.head[0] === 'stat') && !tablesIn(withoutDetail(body)).some((t) => t.head[0] === 'stat')) warn.push('index.md: the Stat tiles sit inside a Detail block, so a reader no longer sees the headline numbers. Keep them on the surface and cut elsewhere first.');
       const long = tablesIn(withoutDetail(body)).flatMap((t) => t.body.flat())
         .filter((c) => c.replace(/\]\([^)]*\)/g, ']').split(/\s+/).filter(Boolean).length > 22).length;
       if (long) warn.push(`index.md: ${long} table cell(s) on the Overview run past about 22 words. Say it in one line and move the rest to a Detail block or the page it belongs on.`);
@@ -404,9 +470,11 @@ export function check(srcDir) {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
       if (data.status && !/^(draft|in review)$/i.test(data.status) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
+      for (const f of ['owner', 'approver']) if (UNSET.test(data[f] || 'x')) warn.push(`index.md: "${f}" is "${data[f]}". The RFC can be drafted and reviewed, but it cannot be approved until a role is named: ask for it in "What we need".`);
+      if (data.tracker && !UNSET.test(data.tracker) && !data.tracker_link) warn.push('index.md: frontmatter has "tracker" but no "tracker_link". Link the project or parent issue so a reader can open it.');
       const sec = (name) => (body.split(new RegExp(`^## ${name}\\s*$`, 'm'))[1] || '').split(/^## /m)[0];
       // The Flow table may sit in a Detail block when the diagrams carry today beside after.
-      const flow = tablesIn(body.replace(/^>\s?/gm, '')).find((t) => t.head[0] === 'flow');
+      const flow = tablesIn(body.replace(/^>[ \t]?/gm, '')).find((t) => t.head[0] === 'flow');
       if (!flow) errors.push('index.md: "The problem" needs a Flow table (Flow | Today | After) on one real example, one row per step. With a today and after diagram above it, it can sit in a Detail block.');
       else if (!flow.body.some((r) => (r[1] || '') !== (r[2] || ''))) errors.push('index.md: the Flow table shows no step that changes.');
       if (!/^!\[/m.test(sec('The problem'))) warn.push('index.md: "The problem" has no diagram. Draw the mechanism today and after, in the shape of this problem (see Writing an RFC, "Diagrams").');
@@ -420,6 +488,7 @@ export function check(srcDir) {
         if (!/job spec/i.test(sec('What we need'))) warn.push('index.md: with no Job Spec, "What we need" should ask who writes it, with an owner.');
       } else if (data.serves && !data.serves_link) warn.push('index.md: frontmatter has "serves" but no "serves_link". Link the Job Spec so a reviewer can open it; if none exists, set serves to "none yet".');
       else if (data.serves_link && !/^(https?:|\/)/.test(data.serves_link) && !fs.existsSync(path.resolve(srcDir, data.serves_link.split('#')[0]))) warn.push(`index.md: "serves_link" does not resolve from this folder: ${data.serves_link}`);
+      if (!/blocks/i.test(sec('The job'))) warn.push('index.md: "The job" has no "What blocks it today" line. Say in one line what stops people doing the job now.');
       if (!/\]\(/.test(sec('The job'))) warn.push('index.md: "The job" names no link. Link the Job Spec, or the vision section that defines the job when no Job Spec exists.');
       const mvp = tablesIn(sec('The MVP')).find((t) => t.head[0] === 'tile');
       if (!mvp) errors.push('index.md: "The MVP" needs a tiles table (Tile | Answer | Detail): who gets it, what is in, what is left out, what must be true first, what it takes.');
@@ -436,6 +505,7 @@ export function check(srcDir) {
         if (!stops.head.some((c) => c.includes('build time'))) errors.push('index.md: the stop-points table needs a "Build time" column.');
         if (!stops.head.some((c) => c.includes('unsolved') || c.includes('if we stop'))) errors.push('index.md: the stop-points table needs a column for what stays manual or unsolved if we stop there.');
       }
+      if (!/other products/i.test(sec('After the MVP'))) warn.push('index.md: "After the MVP" has no "How the phases reach other products" line. Name the products each phase reaches, or say none.');
       // Where the RFC stops. An RFC commits to delivery; the vision sets direction. Say what is handed back.
       if (!h2.includes('beyond this rfc')) warn.push('index.md: no "## Beyond this RFC" section. Say where this RFC stops and what it hands to the product vision, unless nothing follows it.');
       else {
@@ -463,8 +533,11 @@ export function check(srcDir) {
       if (!ac) errors.push('plan.md: the acceptance criteria table needs the columns #, Who, Does this, Sees this, Where to look, Ships.');
       else {
         if (!ac.body.some((r) => /nothing changes/i.test(r.join(' ')))) errors.push('plan.md: acceptance criteria need a "nothing changes" row for people outside the change.');
-        if (ac.body.length < 4) warn.push(`plan.md: only ${ac.body.length} acceptance criteria; most projects need 8 to 12.`);
-        if (ac.body.length > 16) warn.push(`plan.md: ${ac.body.length} acceptance criteria; rows may be too granular.`);
+        const acAll = tablesIn(body.replace(/^>[ \t]?/gm, '')).filter((t) => AC_COLUMNS.every((c) => t.head.includes(c)));
+        const rows = acAll.reduce((n, t) => n + t.body.length, 0);
+        if (rows < 4) warn.push(`plan.md: only ${rows} acceptance criteria; most plans need 8 to 12.`);
+        if (rows > 16) warn.push(`plan.md: ${rows} acceptance criteria across ${acAll.length} table(s); most plans need 8 to 12. Keep them if each phase needs its own, and say so.`);
+        acRows = rows;
       }
       const phases = tables.find((t) => t.head.includes('exit criteria') && t.head.includes('rollback'));
       if (!phases) errors.push('plan.md: "What customers see" needs the phase table with Exit criteria and Rollback columns.');
@@ -495,7 +568,27 @@ export function check(srcDir) {
       if (nums && !nums.head.some((c) => c.includes('source'))) warn.push('evidence.md: the "Key numbers" table needs a Source column, so every number can be traced.');
     }
   }
-  info.push(`words on the surface (tables counted, Detail closed): ${surface.join(' · ')}`);
+  // An ID cited on one page must be a row somewhere in the set. Only prefixes the set uses for rows are checked.
+  const prefixes = {};
+  for (const id of defined) prefixes[id.replace(/\d+/, '')] = (prefixes[id.replace(/\d+/, '')] || 0) + 1;
+  for (const [file, ids] of Object.entries(cited)) {
+    const missing = [...ids].filter((id) => (prefixes[id.replace(/\d+/, '')] || 0) >= 3 && !defined.has(id));
+    if (missing.length) warn.push(`${file}.md cites ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? ` and ${missing.length - 8} more` : ''}, but no table row in the set starts with ${missing.length > 1 ? 'those IDs' : 'that ID'}. Fix the number, or add the row.`);
+  }
+  // A count in prose must match the rows it counts. Only the two a reader checks first, on the pages that own or summarise them.
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
+  const N = '(\\d{1,3}|' + Object.keys(NUM).join('|') + ')';
+  const counts = (text, re) => [...new Set([...(text || '').matchAll(new RegExp(re, 'gi'))].map((m) => NUM[m[1].toLowerCase()] ?? Number(m[1])))];
+  if (openRows !== null) for (const f of ['index', 'decisions']) {
+    const off = counts(said[f], '\\b' + N + '\\s+(?:decisions?\\s+(?:are|is|still)\\s+open|open\\s+decisions?)\\b').filter((n) => n !== openRows);
+    if (off.length) warn.push(`${f}.md says ${off.join(' and ')} open decision(s); decisions.md has ${openRows} row(s) marked [open]. Fix the count, or say which subset it counts.`);
+  }
+  if (acRows !== null) for (const f of ['index', 'plan']) {
+    const off = counts(said[f], '\\b' + N + '\\s+acceptance\\s+(?:criteria|criterion|tests?|rows?)\\b').filter((n) => n !== acRows);
+    if (off.length) warn.push(`${f}.md says ${off.join(' and ')} acceptance criteria; plan.md has ${acRows} row(s). Fix the count, or say which subset it counts.`);
+  }
+  info.push(`words on the surface (tables counted, Detail closed, the Overview's "Go deeper" left out): ${surface.join(' · ')}`);
+  if (outside) info.push(`${outside} link(s) leave the set by URL and aren't checked here. Open each one once.`);
   return { errors, warn, info };
 }
 
@@ -610,7 +703,7 @@ if (isMain) {
   for (const w of warn) console.warn(`warn  ${w}`);
   for (const e of errors) console.error(`fail  ${e}`);
   if (errors.length) { console.error(`\n${errors.length} rule(s) failed. Fix the markdown, then run again.`); process.exit(1); }
-  if (opts.checkOnly) { console.log(`ok    ${path.relative(process.cwd(), srcDir) || '.'} passes the page-set checks${warn.length ? `, with ${warn.length} warning(s). A warning is a prompt, not a failure: fix it, or keep it and say why` : ''}.`); process.exit(0); }
+  if (opts.checkOnly) { console.log(`ok    ${shown(srcDir)} passes the page-set checks${warn.length ? `, with ${warn.length} warning(s). A warning is a prompt, not a failure: fix it, or keep it and say why` : ''}.`); process.exit(0); }
   const n = build(srcDir, path.resolve(out), opts);
-  console.log(`ok    ${n} page(s) written to ${path.relative(process.cwd(), path.resolve(out)) || '.'}`);
+  console.log(`ok    ${n} page(s) written to ${shown(path.resolve(out))}`);
 }

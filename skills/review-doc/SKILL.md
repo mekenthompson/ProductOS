@@ -72,16 +72,40 @@ of stakes. An RFC with fewer than two evidenced struggling moments, or fewer
 than the four named user-failure modes, fails. A strategy with untagged
 Situation claims or an empty Deferrals table fails.
 
-**RFC page set:** review the markdown, never the rendered HTML, and read the
-pages as one proposal. Run `node tools/rfc-pages/build.mjs --check <folder>`
-first; every failure it prints is a finding. A warning is a prompt: it is a
+**RFC page set:** review the markdown as the source, and read the pages as
+one proposal. To judge how a diagram or a table reads, open the image files
+and the rendered pages when you have them; when you don't, say so under "Not
+checked". You need four things from the author: this skill, the page set,
+the templates and checker it was written against, and the anchors it cites.
+Ask for any that are missing. Run `node tools/rfc-pages/build.mjs --check <folder>`
+first, from the root of the repo that holds `tools/rfc-pages/` (a product's
+own skill may bundle a copy; use the one the author used). Every failure it
+prints is a finding. A warning is a prompt: it is a
 finding only when the author kept it without a reason a reader would accept.
+
+Read every page to its end, Detail blocks included, before you write a
+finding. Then make two passes that find most of what a second review would
+otherwise find:
+
+- **Page against page.** List each number, date, count, name and rule that
+  appears on more than one page, and compare them. Two values for one thing
+  is a finding, with both lines cited.
+- **Count against rows.** Every count in a summary or a lede ("three
+  rulings", "seven fixes") matches the rows beneath it.
+
+Report everything you find in this one review. A second review of the same
+pages should find only what changed.
+
 Then check what a machine cannot:
 
 - Each page can be read top-down and abandoned early: the summary box answers
   the page's question, each lede's bold sentence is a real conclusion (not a
-  label), and the page reads clearly with every Detail block closed. A fact
-  repeated on two pages instead of linked from its home is a finding.
+  label), and the page reads clearly with every Detail block closed. Each
+  fact has one home: tests on Plan, decisions on Decisions, sources on
+  Evidence, screens on UI/UX. The Overview summarising a fact in a line, or a
+  page citing its ID, is the design, not repetition. The finding is a row
+  copied onto a second page, or two pages giving different values for the
+  same thing.
 - The Overview's "The problem" and Design's "How it works" each open with
   a diagram a cold reader can point at: the mechanism and the edge that
   changes, labelled arrows, one claim per caption, readable on a phone.
@@ -95,7 +119,10 @@ Then check what a machine cannot:
 - The RFC says where it stops: "Beyond this RFC" lists what the vision holds
   that this RFC doesn't commit to, what it leaves ready, where each lives and
   what would start it. A vision item with a date or a phase number is a
-  finding. So is an RFC that contradicts its vision without saying so.
+  finding; saying once what an earlier version called it ("was Wave 4") is
+  not. "Where it lives" is a link when the thing has a page, and its plain
+  name when it doesn't. So is an RFC that contradicts its vision without
+  saying so.
 - Every phase is a stop point: it says what it delivers alone, how we know
   it's done, its build time, what it needs first and what stays manual or
   unsolved if we pause there. A phase that only makes sense once the next
@@ -111,15 +138,31 @@ Then check what a machine cannot:
 - Every date on Plan names the gate that sets it. A date padded with build
   estimates is a finding.
 - Every number on any page has a source ID on Evidence.
-- The page set links its Job Spec and does not restate or change the job.
+- The page set links its Job Spec and does not change the job. The When /
+  want to / so they can line is quoted from the Job Spec word for word; a
+  reworded story is a finding. An RFC may touch more than one Job Spec:
+  `serves` names the one whose measure the MVP moves, and "The job" links
+  the others. A phase that no Job Spec covers can be reviewed, not approved,
+  when the gap is on Evidence and an open decision asks who writes the job.
   With no Job Spec (`serves: none yet`) the verdict is REQUEST_CHANGES, not
   BLOCK, when the gap is listed on Evidence and "What we need" asks who
   writes it. It cannot reach APPROVE until the Job Spec exists or the
   approver records accepting the gap. A `serves:` slug that points at nothing
   is still a BLOCK.
-- A design that crosses an invariant is a BLOCK even when the page admits it.
-  Name the ruling that would clear it and who gives it, so the author takes
-  it to a person instead of iterating.
+- A design that crosses an invariant, the Job Spec or a decision record is
+  judged by whether the page says so. Stated openly, with an open decision,
+  an owner role and a row in "What we need", it is a `[RULING]`: the author
+  did the right thing and a person now has to choose. Name the ruling and
+  who gives it. If the MVP itself crosses the line, say the ruling is due
+  before the build starts. The page cannot reach APPROVE until the ruling
+  is recorded. The same conflict left unsaid, or played down, is a BLOCK
+  under up-anchor integrity: the page would be ratified with the line
+  crossed and nobody asked.
+- A decision cited from a draft that isn't ratified must be labelled a
+  draft. Leaning on one as support for a claim is a finding.
+- An estimate or a target is a number: it needs a row on Evidence saying who
+  sized it, or that nobody has. A door the author assigned to an old decision
+  is fine when the page says it is the author's reading.
 
 Follow cited evidence to the specific answer. Flag broken or irrelevant
 references. Keep the decision, prediction and required checks explicit in
@@ -183,25 +226,42 @@ One of three, using the operating contract's vocabulary:
 - **APPROVE** -- every check passes. Say so plainly; do not invent findings to
   look thorough. A reviewer that always requests changes is as useless as one
   that always approves.
-- **REQUEST_CHANGES** -- fixable defects. Every finding cites `file:line`,
-  names which of the four checks it fails, and says what passing looks like.
-- **BLOCK** -- fabricated evidence, a crossed invariant, a silent rewrite of
+- **REQUEST_CHANGES** -- fixable defects, rulings a person must give, or
+  both. Every finding cites `file:line`, names which of the four checks it
+  fails, and says what passing looks like. Mark each one for who can clear
+  it: `[CHANGE]` for the author, `[RULING]` for a person (name the role),
+  so twenty findings don't read as one flat list.
+- **BLOCK** -- the page cannot be trusted as written: fabricated evidence, a
+  crossed invariant the page does not admit, a silent rewrite of
   diff-protected lines, or a doc pointing at anchors that do not exist. These
   are not polish items; the document must not be treated as ratified in any
   form until resolved.
 
-Order findings most-severe first. Iterate with the author to APPROVE; do not
-let anything downstream (an RFC citing the spec, a build citing the RFC)
-proceed on an unratified document.
+BLOCK says the document misleads. An honest page that is waiting on people
+is REQUEST_CHANGES, however large the rulings: a reader must be able to tell
+"waiting on three rulings" from "made-up evidence" from the verdict line
+alone. So the verdict line carries the counts.
+
+Order findings most-severe first: blocks, then rulings, then changes. Iterate
+with the author to APPROVE; do not let anything downstream (an RFC citing the
+spec, a build citing the RFC) proceed on an unratified document. When the
+author can't reach a person, the review ends at REQUEST_CHANGES with its
+rulings listed; that is a complete review, not a failed one. Say what you
+could not check (a link you couldn't open, a page you couldn't see rendered)
+under "Not checked".
 
 ## Output
 
 ```
 Verdict: APPROVE | REQUEST_CHANGES | BLOCK
+Waiting on: <n> ruling(s) from <roles> · <n> change(s) from the author · <n> block(s)
 
 Findings (most severe first):
 1. [BLOCK] <file>:<line> -- <check failed> -- <what is wrong> -- <what passing looks like>
-2. [CHANGE] <file>:<line> -- ...
+2. [RULING] <file>:<line> -- <the choice> -- <the role who makes it>
+3. [CHANGE] <file>:<line> -- ...
+
+Not checked: <links you could not open, pages you could not see rendered>
 
 Checked: template fidelity ✓/✗ · altitude ✓/✗ · groundedness ✓/✗ · up-anchor ✓/✗
 Grounding set read: <the template, anchors, and pointed-at docs you actually read>
