@@ -40,6 +40,7 @@
   btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
   btn.querySelector('small').textContent = 'On this page';
+  var count = document.createElement('div'); count.className = 'toc-count'; toc.insertBefore(count, toc.firstChild);
   toc.insertBefore(btn, toc.firstChild);
   function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
@@ -61,6 +62,7 @@
     current = idx;
     links.forEach(function (a, k) { var on = k === idx; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     btn.querySelector('b').textContent = idx >= 0 ? links[idx].textContent : 'Jump to a section';
+    var lab = idx >= 0 ? (idx + 1) + ' of ' + links.length : ''; btn.querySelector('small').textContent = 'On this page' + (lab ? ' · ' + lab : ''); count.textContent = lab ? 'Section ' + lab : links.length + ' sections';
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
   addEventListener('scroll', onScroll, { passive: true });
@@ -134,4 +136,27 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
   if (document.readyState === 'complete') mark(); else addEventListener('load', mark);
   document.addEventListener('toggle', function () { setTimeout(mark, 50); }, true);
+})();
+
+/* rfc-nav2: a link to anything inside a closed Detail block opens it, and one button opens or closes them all. */
+(function () {
+  function reveal(id) {
+    var t = id && document.getElementById(id), opened = false; if (!t) return false;
+    for (var e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS' && !e.open) { e.open = true; opened = true; }
+    return opened;
+  }
+  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (reveal(id)) document.getElementById(id).scrollIntoView(); }
+  addEventListener('hashchange', fromHash); fromHash();
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="#"]'); if (!a || a.pathname !== location.pathname || !a.hash) return;
+    var id = decodeURIComponent(a.hash.slice(1));
+    if (reveal(id)) requestAnimationFrame(function () { document.getElementById(id).scrollIntoView(); });
+  });
+  var all = [].slice.call(document.querySelectorAll('details')), box = document.querySelector('.page-summary');
+  if (all.length < 2 || !box) return;
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ps-all';
+  function label() { var open = all.every(function (d) { return d.open; }); btn.textContent = open ? 'Close all detail' : 'Open all ' + all.length + ' detail sections'; btn.setAttribute('aria-pressed', open ? 'true' : 'false'); return open; }
+  btn.onclick = function () { var to = !label(); all.forEach(function (d) { d.open = to; }); label(); };
+  document.addEventListener('toggle', label, true);
+  label(); box.appendChild(btn);
 })();

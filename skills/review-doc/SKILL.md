@@ -80,17 +80,27 @@ first; every failure it prints is a finding. Then check what a machine cannot:
   the page's question, each lede's bold sentence is a real conclusion (not a
   label), and the page reads clearly with every Detail block closed. A fact
   repeated on two pages instead of linked from its home is a finding.
-- The Overview's "Today and after" and Design's "How it works" each open with
+- The Overview's "The problem" and Design's "How it works" each open with
   a diagram a cold reader can point at: the mechanism and the edge that
   changes, labelled arrows, one claim per caption, readable on a phone.
 - The Overview works as the exec summary: someone who reads only that page
-  knows which job and vision outcome the project serves (and that it doesn't
-  change the job), which customers each step unlocks with the evidence,
-  what changes for people (the flow today and after shows the steps
-  that change), what changes underneath, what needs deciding by whom and
-  when, which choices are one-way doors and how each is held, and where
-  their role checks the detail. Detail repeated there instead of linked is a
-  finding; so is a one-way door with nothing holding it.
+  can say, in a sentence each, the problem (who, when, what it costs), the
+  job it serves (and that the project doesn't change the job), the MVP (who
+  gets it, by when, what it leaves out, what must be true first), what
+  follows (each phase, what it adds, and the bigger picture), and what needs
+  deciding by whom and when. Detail repeated there instead of linked is a
+  finding; so is a one-way door on Design with nothing holding it.
+- The RFC says where it stops: "Beyond this RFC" lists what the vision holds
+  that this RFC doesn't commit to, what it leaves ready, where each lives and
+  what would start it. A vision item with a date or a phase number is a
+  finding. So is an RFC that contradicts its vision without saying so.
+- Every phase is a stop point: it says what it delivers alone, how we know
+  it's done, its build time, what it needs first and what stays manual or
+  unsolved if we pause there. A phase that only makes sense once the next
+  one ships is a finding. So is an Overview that never asks how far to
+  commit now.
+- A returning reader can tell what changed: the changelog has a row for the
+  version in front of you, and marks changes to a decision, date or scope.
 - Each acceptance criterion is one action a person can take and observe, with
   where to look. None names a table, flag or function. Every failure mode on
   Design has at least one row guarding it.

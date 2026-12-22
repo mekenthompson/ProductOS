@@ -1,0 +1,35 @@
+---
+title: Changelog
+nav: Changelog
+---
+
+# Changelog
+
+<!-- What changed since the reader last looked, and whether they need to read again.
+     One entry for every update people will see, newest first. A line or two each:
+     the diff is in the repo. Number versions from 1 at the first share. -->
+
+> [!SUMMARY]
+> **This page answers:** what's changed since I last read this, and do I need to read it again?
+> **Read this if you're:** anyone who has seen an earlier version.
+>
+> - {{The latest version, its date and what it changed}} ([Versions](#versions))
+> - {{Which versions changed a decision, a date or the scope}} ([Versions](#versions))
+> - {{Where the code and markdown are}} ([Where the detail lives](#where-the-detail-lives))
+
+## Versions
+
+**{{The takeaway, e.g. "v3 moved the first account to week 4; nothing else changes what you approved."}}** Newest first. "Re-read" marks a change to a decision, a date or the scope.
+
+| Version | Date | What changed | Why | Pages | Changes a decision, date or scope? |
+|---|---|---|---|---|---|
+| v2 | {{Date}} | {{The change, in a few words}} | {{What prompted it}} | [Plan](plan.md) | {{Re-read: what moved, or No}} |
+| v1 | {{Date}} | First shared for review | | All | |
+
+## Where the detail lives
+
+**The pages are the summary.** The reference is the documented code and design.
+
+- **Working example:** {{the draft branch or pull request, per repo}}.
+- **This RFC's markdown:** {{the folder and branch}}.
+- **Decisions:** [the decision log](decisions.md).

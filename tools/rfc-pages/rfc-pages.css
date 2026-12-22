@@ -223,7 +223,10 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
 /* Diagrams: Today and After side by side, stacked on phones */
 .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 24px; }
 .fig-row figure { margin: 0; }
-figure img[src$=".svg"] { width: 100%; border: 0; }
+/* A diagram keeps the size it was drawn at: stretched text reads as a bug. Give every SVG a width and height. */
+figure img[src$=".svg"] { width: auto; max-width: 100%; border: 0; }
+/* Four phase cards sit two by two, never three and one. */
+@media (min-width: 601px) { .phases:has(> .phase:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Click to enlarge */
 .zl-t{cursor:zoom-in}
@@ -239,3 +242,47 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
 .zl-x{position:fixed;top:12px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;line-height:40px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 @media (max-width:760px){.zl{padding:56px 8px 8px}.zl-in{padding:8px}}
 @media print{.zl{display:none!important}}
+
+/* rfc-nav2: where you are, and what to read next */
+.pager { margin-top: 56px; padding: 28px 0 24px; border-top: 1px solid var(--line); background: var(--surface); }
+.pager .wrap { display: grid; gap: 16px; }
+.pager p { margin: 0; max-width: none; }
+.pager .pg-here { font-size: 14px; color: var(--muted); }
+.pager .pg-here b { color: var(--ink); }
+.pager .pg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px; }
+.pager .pg-prev, .pager .pg-next { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); color: var(--ink); text-decoration: none; }
+.pager .pg-none { border-style: dashed; background: transparent; color: var(--muted); }
+.pager a.pg-next { background: var(--accent); border-color: var(--accent); color: var(--page); }
+.pager a.pg-prev:hover { border-color: var(--accent); }
+.pager a:focus-visible, .ps-all:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.pager small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.pager a.pg-next small, .pager a.pg-next span { color: inherit; opacity: .92; }
+.pager .pg-two b { font-size: 20px; line-height: 1.25; color: inherit; }
+.pager a.pg-prev b::before { content: "\2190\00a0"; }
+.pager a.pg-next b::after { content: "\00a0\2192"; }
+.pager .pg-next span { font-size: 14.5px; line-height: 1.45; }
+.pager .pg-all { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pager .pg-all li { margin: 0; max-width: none; }
+.pager .pg-all a { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pager .pg-all i { font-style: normal; font-size: 12px; font-weight: 700; width: 20px; height: 20px; border-radius: 999px; background: var(--surface); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.pager .pg-all a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.pager .pg-all a[aria-current="page"] i { background: var(--page); color: var(--ink); }
+.pager + footer.wrap { border-top: 0; }
+.ps-all { margin-top: 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--page); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.ps-all:hover { border-color: var(--accent); }
+.toc-count { font-size: 12px; color: var(--muted); padding: 0 12px 6px; }
+/* Phases on their own: one card per phase, rows aligned across cards */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.phase { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+.phase h4 { margin: 0; font-size: 17px; }
+.phase p { margin: 0; max-width: none; font-size: 14px; color: var(--muted); }
+.phase p b { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.phase p:first-of-type { color: var(--accent); font-weight: 700; }
+.phase p:first-of-type b { display: none; }
+table.stops td:first-child { font-weight: 700; white-space: nowrap; }
+/* Beyond this RFC: the first cell is a bold name, then a plain sentence. */
+table.beyond td:first-child { font-weight: 400; min-width: 200px; }
+@media (max-width: 860px) { .toc-count { display: none; } }
+@media (max-width: 600px) { .pager .pg-two { grid-template-columns: minmax(0, 1fr); } .pager .pg-next { order: -1; } .phases { grid-template-columns: minmax(0, 1fr); } .phase { grid-row: auto; grid-template-rows: none; } }
+@media (max-width: 820px) { .toc { margin: 0 -16px 20px; padding: 0 16px; } } /* toc bleed matches the page padding */
+@media print { .pager, .ps-all, .toc-count { display: none; } }

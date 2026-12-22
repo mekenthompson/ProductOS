@@ -13,6 +13,7 @@ title: Plan
 > **Read this if you're:** in engineering, delivery or customer success.
 >
 > - {{When it starts and when customers see it}} ([Phases and dates](#phases-and-dates))
+> - {{Where we can stop, and what each phase needs first}} ([Phases on their own](#phases-on-their-own))
 > - {{The test that matters most}} ([Acceptance criteria](#acceptance-criteria))
 > - {{Who sees it first, and the rollback}} ([What customers see](#what-customers-see))
 > - {{The biggest thing that could move the dates}} ([What could move the dates](#what-could-move-the-dates))
@@ -30,6 +31,21 @@ title: Plan
 | Date | The gate that sets it |
 |---|---|
 | {{Week or date}} | {{Design review, code review, data check, pilot weeks, notice period, another launch}} |
+
+## Phases on their own
+
+<!-- Capacity is shared with other projects, so a phase may be followed by a pause. Write each
+     phase as a delivery that finishes by itself. Build time is effort, not calendar weeks. Say
+     which phases could run in a different order, and whether that is confirmed. -->
+
+**{{The takeaway, e.g. "Each phase finishes on its own; phase 3 can run before phase 2."}}** One card per phase: what it delivers alone, how we know it's done, what it needs first, and what stays unsolved if we pause after it.
+
+| Phase | Build time | Delivers | Done when | Needs first | If we pause here |
+|---|---|---|---|---|---|
+| MVP | {{About 3 weeks, two engineers}} | {{What the first account can do}} | {{Tests A1–A6 pass, and the gate}} | {{The decision that blocks the start}} | {{What stays manual, and for whom}} |
+| {{Phase 2}} | {{About 1 week}} | {{…}} | {{Tests A7–A9}} | {{The MVP}} | {{…}} |
+
+{{If another project comes first: what is safe to leave, and what goes stale if we wait.}}
 
 ## Acceptance criteria
 

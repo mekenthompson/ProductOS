@@ -9,6 +9,7 @@ title: Plan
 > **Read this if you're:** in engineering, delivery or customer success.
 >
 > - Build finishes in week 3; private preview starts when the readiness check is all yes and FitClub agrees (D4) ([Phases and dates](#phases-and-dates))
+> - Each phase finishes on its own; we can stop after the MVP and leave five accounts running ([Phases on their own](#phases-on-their-own))
 > - Ten tests a person runs on a test account; A9 checks nothing changes for single-location accounts ([Acceptance criteria](#acceptance-criteria))
 > - Five named accounts see it first, and the flag turns it off ([What customers see](#what-customers-see))
 > - A freshness target that needs more than a polling change (D1) adds build weeks ([What could move the dates](#what-could-move-the-dates))
@@ -34,6 +35,18 @@ title: Plan
 | GA | A 30-day hold on public preview, the price decision, and a notice period for the price change. |
 
 Writing the code does not set any of these. Gates do.
+
+## Phases on their own
+
+**Each phase finishes on its own, and the MVP is the only one with real build in it.** One card per phase: what it delivers alone, how we know it's done, what it needs first, and what stays unsolved if we pause after it.
+
+| Phase | Build time | Delivers | Done when | Needs first | If we pause here |
+|---|---|---|---|---|---|
+| MVP: private preview | About 3 weeks, two engineers | Five named accounts book across sites from one view, with a conflict check at booking. | A1 to A10 pass on a test account, and the readiness check is all yes. | The freshness target (D1) and FitClub's yes (D4). | Five accounts stop phoning. Every other multi-location account works as it does today. |
+| Phase 2: public preview | About 1 week: the load test and opt-in | Any multi-location account can opt in. | The load test passes at the largest operator, with zero stale bookings through the pilot weeks. | The MVP, and the baseline (D3). | Opted-in accounts keep the view under a preview label. No price, no service guarantee. |
+| Phase 3: GA | No build: a 30-day hold | The view is on by default, with a price and the standard service agreement. | Public preview holds for 30 days and the price is decided. | Phase 2, the price decision and the notice period. | Nothing in this RFC is left. Leave and contracted hours are a separate fast-follow (D2). |
+
+If another project comes first, the MVP is safe to leave running: the flag stays on for five accounts and the alert keeps watching. Waiting more than a quarter before phase 2 means re-running the load test.
 
 ## Acceptance criteria
 

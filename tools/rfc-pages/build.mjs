@@ -2,8 +2,8 @@
 /**
  * RFC page set: markdown for agents, HTML for humans.
  *
- * Renders a folder of RFC pages written in markdown (index.md, customers.md,
- * design.md, screens.md, plan.md, decisions.md, evidence.md) into a linked,
+ * Renders a folder of RFC pages written in markdown (index.md, customers.md, mvp.md,
+ * design.md, screens.md, plan.md, decisions.md, evidence.md, changelog.md) into a linked,
  * styled HTML page set people can review, and checks the markdown against the
  * page-set rules. No dependencies: Node 18 or later.
  *
@@ -35,6 +35,14 @@
  *   - A table whose first header cell is "Stat" (Stat | Meaning) renders as number cards.
  *   - A table whose first header cell is "Role" (Role | Confirm | Where) renders as cards, one
  *     per role, saying what that reader confirms and where.
+ *   - "## Beyond this RFC" on the Overview marks where the RFC stops: a table whose first header cell is
+ *     "Beyond this RFC", with what this RFC leaves ready, where each item lives and what would start it.
+ *   - A table whose first header cell is "Stop after" is the stop-points table: one row per phase,
+ *     with its build time and what stays manual or unsolved if we stop there.
+ *   - A table whose first header cell is "Phase" and that has a "Needs first" column renders as
+ *     cards, one per phase (Phase | Build time | Delivers | Done when | Needs first | If we pause here).
+ *   - Every page ends with where you are, the previous and next page (with what the next page
+ *     answers) and all pages. rfc-nav2.
  *   - A status in square brackets at the start of a heading or table cell renders as a badge:
  *     [live] [in testing] [built, off] [working example] [mock-up] [proposed]
  *     [decided] [open] [waiting] [one-way] [two-way].
@@ -47,27 +55,29 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // ---------------------------------------------------------------------------
 // The page-set contract: page order, labels and the headings each page needs.
 // ---------------------------------------------------------------------------
 export const PAGES = [
   { file: 'index', label: 'Overview', required: true, headings: [
-    'Summary', 'The job this serves', 'Today and after', 'What changes', 'When, and what each step unlocks',
-    'Decisions we need', 'Doors and risks', 'Next steps, and what each role checks'] },
+    'The problem', 'The job', 'The MVP', 'After the MVP', 'What we need', 'Go deeper'] },
   { file: 'customers', label: 'Customers', required: true, headings: [
     'The problem in one real example', 'Who asked, and how strongly', "How many, and what's at stake",
     'What customers need', 'Asked for, but not in this work'] },
+  { file: 'mvp', label: 'MVP', required: false, headings: ['What they need', 'The minimum', 'What it leaves out'] },
   { file: 'design', label: 'Design', required: true, headings: [
     'How it works, today and proposed', 'Decisions to challenge', 'How it fails for the user', 'Lines we hold',
     'Risks', 'Spec', "What we deliberately don't build"] },
-  { file: 'screens', label: 'Screens', required: false, headings: ['How to read these screens'] },
+  { file: 'screens', label: 'UI/UX', required: false, headings: ['How to read these screens'] },
   { file: 'plan', label: 'Plan', required: true, headings: [
-    'Phases and dates', 'Acceptance criteria', 'What customers see', 'The working example', 'What could move the dates'] },
+    'Phases and dates', 'Phases on their own', 'Acceptance criteria', 'What customers see', 'The working example', 'What could move the dates'] },
   { file: 'decisions', label: 'Decisions', required: true, headings: [
     'Decision log', 'Success measures', "Who's told what, and when"] },
   { file: 'evidence', label: 'Evidence', required: true, headings: [
     'Key numbers', 'Assumptions and gaps', 'Sources', 'Related'] },
+  { file: 'changelog', label: 'Changelog', required: false, headings: ['Versions', 'Where the detail lives'] },
 ];
 const STATUS_FIELDS = ['status', 'owner', 'approver', 'advances', 'serves', 'tracker'];
 const BADGES = {
@@ -164,6 +174,11 @@ function makeRenderer(ctx) {
     if (kind === 'role') {
       return `<div class="roles">${body.map((r) => `<div class="role"><div class="role-name">${inline(r[0] || '')}</div><div class="role-confirm">${inline(r[1] || '')}</div><div class="role-where">${inline(r[2] || '')}</div></div>`).join('')}</div>`;
     }
+    if (kind === 'phase' && head.some((c) => /needs first/i.test(c))) {
+      // Phases on their own: one card per phase, each a delivery we could stop after.
+      return `<div class="phases">${body.map((r) => `<div class="phase"><h4>${inline(r[0] || '')}</h4>${head.slice(1).map((h, k) => `<p><b>${inline(h)}</b>${inline(r[k + 1] || '')}</p>`).join('')}</div>`).join('')}</div>`;
+    }
+    const stops = kind === 'stop after';
     const timeline = kind === 'timeline';
     const th = head.map((c) => `<th>${inline(c)}</th>`).join('');
     const tr = body.map((r) => `<tr>${head.map((_, i) => {
@@ -172,7 +187,7 @@ function makeRenderer(ctx) {
       return bar ? `<td class="bar bar-${c.toLowerCase()}"><span>${esc(c)}</span></td>` : `<td>${badge(c)}</td>`;
     }).join('')}</tr>`).join('');
     const thead = head.every((c) => !c) ? '' : `<thead><tr>${th}</tr></thead>`;
-    return `<div class="table-wrap"><table class="${timeline ? 'timeline' : ''}">${thead}<tbody>${tr}</tbody></table></div>`;
+    return `<div class="table-wrap"><table class="${timeline ? 'timeline' : stops ? 'stops' : kind === 'beyond this rfc' ? 'beyond' : ''}">${thead}<tbody>${tr}</tbody></table></div>`;
   }
 
   function list(lines) {
@@ -282,6 +297,19 @@ function makeRenderer(ctx) {
 // ---------------------------------------------------------------------------
 // Checks: the page-set rules, mechanically. Judgement stays with the reviewer.
 // ---------------------------------------------------------------------------
+// A page with its Detail blocks closed. Line by line: a regex with the m flag stops at the first line end.
+function withoutDetail(body) {
+  const out = [];
+  let inDetail = false;
+  for (const line of body.split(/\r?\n/)) {
+    if (/^>\s*\[!DETAIL\]/.test(line)) { inDetail = true; continue; }
+    if (inDetail && /^>/.test(line)) continue;
+    inDetail = false;
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
 function tablesIn(body) {
   const L = body.split(/\r?\n/);
   const res = [];
@@ -302,6 +330,7 @@ export function check(srcDir) {
   for (const p of PAGES) {
     if (!files.has(`${p.file}.md`)) {
       if (p.required) errors.push(`${p.file}.md is missing (the ${p.label} page).`);
+      else if (p.file === 'changelog') warn.push('changelog.md is missing. Add it before the second shared version, so returning readers can see what changed.');
       continue;
     }
     const text = fs.readFileSync(path.join(srcDir, `${p.file}.md`), 'utf8');
@@ -331,24 +360,63 @@ export function check(srcDir) {
     for (const m of body.matchAll(/^##\s+(.+)\n+(.*)$/gm)) {
       if (/^(\||>\s*\[!DETAIL|[-*]\s|\d+\.\s|!\[)/.test(m[2])) warn.push(`${p.file}.md: "## ${m[1]}" starts with a table or list; open with a one-line lede saying what it shows.`);
     }
-    const open = body.replace(/^>\s*\[!DETAIL\][\s\S]*?(?=\n(?!>)|$)/gm, '').replace(/^\|.*$/gm, '');
+    const open = withoutDetail(body).replace(/^\|.*$/gm, '');
     const words = open.split(/\s+/).filter(Boolean).length;
+    // The Overview is a scan. Count everything on its surface, tables included, with Detail blocks closed.
+    if (p.file === 'index') {
+      const surface = withoutDetail(body)
+        .replace(/!\[[^\]]*\]\([^)"]*(?:"([^"]*)")?\)/g, '$1').replace(/\]\([^)]*\)/g, ']')
+        .replace(/^\|[\s:|-]+\|\s*$/gm, '').replace(/[|>#*`\[\]]/g, ' ');
+      const n = surface.split(/\s+/).filter(Boolean).length;
+      if (n > SURFACE_BUDGET) warn.push(`index.md: about ${n} words on the surface, tables included (budget ${SURFACE_BUDGET}). The Overview is a two-minute scan: keep each table cell to one line and fold the rest into "> [!DETAIL]" blocks.`);
+      const long = tablesIn(withoutDetail(body)).flatMap((t) => t.body.flat())
+        .filter((c) => c.replace(/\]\([^)]*\)/g, ']').split(/\s+/).filter(Boolean).length > 22).length;
+      if (long) warn.push(`index.md: ${long} table cell(s) on the Overview run past about 22 words. Say it in one line and move the rest to a Detail block or the page it belongs on.`);
+    }
     const budget = BUDGETS[p.file];
     if (budget && words > budget) warn.push(`${p.file}.md: about ${words} words outside tables and Detail blocks (budget ${budget}). Fold detail into "> [!DETAIL]" blocks or move it to its home page.`);
     if (p.file === 'index') {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
-      if (data.status && !/^draft$/i.test(data.status) && !data.approval_date) errors.push('index.md: past Draft, "approval_date" is required.');
-      if (!tables.some((t) => t.head[0] === 'tile')) errors.push('index.md: the Summary needs a tiles table (Tile | Answer | Detail).');
-      const flow = tables.find((t) => t.head[0] === 'flow');
-      if (!flow) errors.push('index.md: "Today and after" needs a Flow table (Flow | Today | After), one row per step.');
+      if (data.status && !/^(draft|in review)$/i.test(data.status) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
+      const sec = (name) => (body.split(new RegExp(`^## ${name}\\s*$`, 'm'))[1] || '').split(/^## /m)[0];
+      // The Flow table may sit in a Detail block when the diagrams carry today beside after.
+      const flow = tablesIn(body.replace(/^>\s?/gm, '')).find((t) => t.head[0] === 'flow');
+      if (!flow) errors.push('index.md: "The problem" needs a Flow table (Flow | Today | After) on one real example, one row per step. With a today and after diagram above it, it can sit in a Detail block.');
       else if (!flow.body.some((r) => (r[1] || '') !== (r[2] || ''))) errors.push('index.md: the Flow table shows no step that changes.');
-      const unlock = tables.find((t) => t.head.some((c) => c.includes('who it unlocks')));
-      if (!unlock) errors.push('index.md: "What each step unlocks" needs a table with a "Who it unlocks" column, one row per step.');
-      if (!/serves|job[ -]spec/i.test((body.split(/^## The job this serves/m)[1] || '').split(/^## /m)[0])) errors.push('index.md: "The job this serves" should link the Job Spec it serves.');
-      if (!/^!\[/m.test((body.split(/^## Today and after/m)[1] || '').split(/^## /m)[0])) warn.push('index.md: "Today and after" has no diagram. Draw the mechanism today and after (see Writing an RFC, "Diagrams").');
-      if (!tables.some((t) => t.head[0] === 'role')) errors.push('index.md: "Check it by role" needs a Role table (Role | Confirm | Where).');
-      if (!/\[(one-way|two-way)\]/i.test(body)) errors.push('index.md: "Doors and risks" needs at least one choice marked [one-way] or [two-way].');
+      if (!/^!\[/m.test(sec('The problem'))) warn.push('index.md: "The problem" has no diagram. Draw the mechanism today and after, in the shape of this problem (see Writing an RFC, "Diagrams").');
+      if (!/serves|job[ -]spec/i.test(sec('The job'))) errors.push('index.md: "The job" should link the Job Spec it serves.');
+      const mvp = tablesIn(sec('The MVP')).find((t) => t.head[0] === 'tile');
+      if (!mvp) errors.push('index.md: "The MVP" needs a tiles table (Tile | Answer | Detail): who gets it, what is in, what is left out, what must be true first, what it takes.');
+      else {
+        const rows = mvp.body.map((r) => (r[0] || '').toLowerCase());
+        if (!rows.some((r) => r.includes('left out'))) errors.push('index.md: the MVP tiles need a "What is left out" row.');
+        if (!rows.some((r) => r.includes('first'))) errors.push('index.md: the MVP tiles need a "What must be true first" row.');
+      }
+      const after = tablesIn(sec('After the MVP'));
+      if (!after.some((t) => t.head[0] === 'timeline')) errors.push('index.md: "After the MVP" needs a Timeline table, one row per phase.');
+      const stops = after.find((t) => t.head[0] === 'stop after');
+      if (!stops) errors.push('index.md: "After the MVP" needs a stop-points table whose first column is "Stop after", one row per phase.');
+      else {
+        if (!stops.head.some((c) => c.includes('build time'))) errors.push('index.md: the stop-points table needs a "Build time" column.');
+        if (!stops.head.some((c) => c.includes('unsolved') || c.includes('if we stop'))) errors.push('index.md: the stop-points table needs a column for what stays manual or unsolved if we stop there.');
+      }
+      // Where the RFC stops. An RFC commits to delivery; the vision sets direction. Say what is handed back.
+      if (!h2.includes('beyond this rfc')) warn.push('index.md: no "## Beyond this RFC" section. Say where this RFC stops and what it hands to the product vision, unless nothing follows it.');
+      else {
+        const beyond = tablesIn(sec('Beyond this RFC')).find((t) => t.head[0] === 'beyond this rfc');
+        if (!beyond) errors.push('index.md: "Beyond this RFC" needs a table whose first column is "Beyond this RFC", one row per thing the vision holds that this RFC does not commit to.');
+        else {
+          if (!beyond.head.some((c) => c.includes('lives'))) errors.push('index.md: the "Beyond this RFC" table needs a "Where it lives" column (the vision, Job Spec or decision that owns it).');
+          if (!beyond.head.some((c) => c.includes('start'))) errors.push('index.md: the "Beyond this RFC" table needs a column for what would start its own RFC.');
+          if (!beyond.head.some((c) => c.includes('ready') || c.includes('leaves'))) warn.push('index.md: the "Beyond this RFC" table should say what this RFC leaves ready for each item.');
+        }
+      }
+      const need = tablesIn(sec('What we need')).find((t) => t.head.some((c) => c.includes('owner')));
+      if (!need) errors.push('index.md: "What we need" needs a table with an Owner column.');
+      else if (!need.body.some((r) => /how far|commit/i.test(r.join(' ')))) warn.push('index.md: "What we need" does not ask how far to commit now (the MVP only, or further). Add it unless the RFC has one phase.');
+      const deeper = sec('Go deeper');
+      for (const q of PAGES) if (q.file !== 'index' && files.has(`${q.file}.md`) && !deeper.includes(`(${q.file}.md`)) errors.push(`index.md: "Go deeper" should link ${q.file}.md and say what it answers.`);
     }
     if (p.file === 'design') {
       const ft = tables.find((t) => t.body.some((r) => /silent/i.test(r[0] || '')));
@@ -366,6 +434,17 @@ export function check(srcDir) {
       const phases = tables.find((t) => t.head.includes('exit criteria') && t.head.includes('rollback'));
       if (!phases) errors.push('plan.md: "What customers see" needs the phase table with Exit criteria and Rollback columns.');
     }
+    if (p.file === 'plan') {
+      if (!tables.some((t) => t.head[0] === 'timeline')) errors.push('plan.md: "Phases and dates" needs a Timeline table.');
+      const own = tables.find((t) => t.head[0] === 'phase' && t.head.some((c) => c.includes('needs first')));
+      if (!own) errors.push('plan.md: "Phases on their own" needs a table (Phase | Build time | Delivers | Done when | Needs first | If we pause here), one row per phase.');
+      else if (!own.head.some((c) => c.includes('pause') || c.includes('stop'))) errors.push('plan.md: the phases table needs an "If we pause here" column.');
+    }
+    if (p.file === 'changelog') {
+      const log = tables.find((t) => t.head[0] === 'version');
+      if (!log) errors.push('changelog.md: "Versions" needs a table whose first column is Version, newest first.');
+      else if (!log.head.some((c) => c.includes('decision') || c.includes('scope'))) errors.push('changelog.md: the versions table needs a column saying whether a decision, date or scope changed.');
+    }
     if (p.file === 'decisions') {
       const log = tables.find((t) => t.head.some((c) => c.includes('owner')) && t.head.some((c) => c.includes('due') || c.includes('by when')));
       if (!log) errors.push('decisions.md: the decision log needs Owner and Due columns.');
@@ -382,7 +461,8 @@ export function check(srcDir) {
 // ---------------------------------------------------------------------------
 // Build.
 // ---------------------------------------------------------------------------
-const BUDGETS = { index: 900, customers: 1200, design: 1500, plan: 1200, decisions: 800, evidence: 400 };
+const SURFACE_BUDGET = 1000; // Overview words a reader sees before opening anything, tables included
+const BUDGETS = { index: 900, mvp: 700, customers: 1200, design: 1500, plan: 1200, decisions: 800, evidence: 400 };
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
 const NAV_JS = fs.readFileSync(new URL('./rfc-pages.js', import.meta.url), 'utf8');
 
@@ -397,6 +477,13 @@ function build(srcDir, outDir, opts) {
   const theme = opts.theme ? fs.readFileSync(opts.theme, 'utf8') : '';
   fs.mkdirSync(outDir, { recursive: true });
 
+  // What each page answers, for the "next page" hint at the end of every page.
+  const answers = {};
+  for (const q of all) {
+    const m = stripComments(fs.readFileSync(path.join(srcDir, `${q.file}.md`), 'utf8')).match(/\*\*This page answers:\*\*\s*(.+)/i);
+    answers[q.file] = m ? m[1].trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_`]/g, '').replace(/^./, (c) => c.toUpperCase()) : '';
+  }
+
   const statusLine = () => {
     const f = (k, label, href) => index[k] ? `<span><b>${label}</b> ${href && index[href] ? `<a href="${esc(r.link(index[href]))}">${esc(index[k])}</a>` : esc(index[k])}</span>` : '';
     return `<div class="status">${f('status', 'Status')}${f('owner', 'Owner')}${f('approver', 'Approver')}${f('approval_date', 'Approved')}${f('advances', 'Advances')}${f('serves', 'Serves', 'serves_link')}${f('tracker', 'Tracker', 'tracker_link')}</div>`;
@@ -407,10 +494,22 @@ function build(srcDir, outDir, opts) {
     const { data, body } = parseFrontmatter(src);
     const { html, toc } = r.blocks(stripComments(body).replace(/^\s*#\s+.*\r?\n/, ''));
     const nav = all.map((q) => `<a href="${q.file}.html"${q.file === p.file ? ' aria-current="page"' : ''}>${esc(q.label)}</a>`).join('');
+    // Where this page sits, and what to read next. Static HTML, so it works without script.
+    const at = all.findIndex((q) => q.file === p.file);
+    const pos = all.length > 1 ? ` · page ${at + 1} of ${all.length}` : '';
+    const prevP = at > 0 ? all[at - 1] : null;
+    const nextP = at < all.length - 1 ? all[at + 1] : null;
+    const pager = all.length < 2 ? '' : `<nav class="pager" aria-label="Continue reading"><div class="wrap">
+<p class="pg-here">You've reached the end of <b>${esc(p.label)}</b>, page ${at + 1} of ${all.length}.</p>
+<div class="pg-two">${prevP ? `<a class="pg-prev" href="${prevP.file}.html" rel="prev"><small>Previous · page ${at} of ${all.length}</small><b>${esc(prevP.label)}</b></a>` : `<span class="pg-prev pg-none"><small>Page 1 of ${all.length}</small><b>Start of the RFC</b></span>`}${nextP
+  ? `<a class="pg-next" href="${nextP.file}.html" rel="next"><small>Next · page ${at + 2} of ${all.length}</small><b>${esc(nextP.label)}</b><span>${esc(answers[nextP.file])}</span></a>`
+  : `<a class="pg-next" href="${all[0].file}.html"><small>End of the RFC · back to page 1</small><b>${esc(all[0].label)}</b><span>${esc(answers[all[0].file])}</span></a>`}</div>
+<ol class="pg-all" aria-label="All pages">${all.map((q, k) => `<li><a href="${q.file}.html"${q.file === p.file ? ' aria-current="page"' : ''}><i>${k + 1}</i>${esc(q.label)}</a></li>`).join('')}</ol>
+</div></nav>`;
     const isIndex = p.file === 'index';
     const header = isIndex
-      ? `<header class="hero"><div class="wrap"><div class="kicker">RFC · ${esc(index.status || 'Draft')}</div><h1>${esc(index.title || data.title)}</h1>${index.headline ? `<p class="headline">${esc(index.headline)}</p>` : ''}${statusLine()}</div></header>`
-      : `<header class="hero small"><div class="wrap"><div class="kicker">${esc(index.title || '')} · RFC · ${esc(index.status || 'Draft')}</div><h1>${esc(data.title || p.label)}</h1></div></header>`;
+      ? `<header class="hero"><div class="wrap"><div class="kicker">RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(index.title || data.title)}</h1>${index.headline ? `<p class="headline">${esc(index.headline)}</p>` : ''}${statusLine()}</div></header>`
+      : `<header class="hero small"><div class="wrap"><div class="kicker">${esc(index.title || '')} · RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(data.title || p.label)}</h1></div></header>`;
     const tocHtml = toc.length > 2 ? `<nav class="toc" aria-label="On this page">${toc.map((t) => `<a href="#${t.id}">${esc(t.text)}</a>`).join('')}</nav>` : '';
     const page = `<!DOCTYPE html>
 <html lang="${esc(index.lang || 'en')}">
@@ -424,6 +523,7 @@ function build(srcDir, outDir, opts) {
 <nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">${esc(index.title || 'RFC')}</span>${nav}</div></nav>
 ${header}
 <main class="wrap">${tocHtml}<article>${html}</article></main>
+${pager}
 <footer class="wrap"><p>${index.footer ? esc(index.footer) + ' · ' : ''}Rendered from <code>${esc(p.file)}.md</code>. Edit the markdown, not this page.</p></footer>
 <script>${NAV_JS}</script>
 </body>
@@ -442,7 +542,7 @@ ${header}
 // ---------------------------------------------------------------------------
 // CLI.
 // ---------------------------------------------------------------------------
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
 if (isMain) {
   const args = process.argv.slice(2);
   const opts = {};

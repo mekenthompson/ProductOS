@@ -37,6 +37,32 @@ shared clarity, and never draft a section you cannot ground.** An RFC with
 invented evidence gets approved on false pretences, and everything downstream
 (the build, the rollout, the post-launch review) inherits the lie.
 
+## What the RFC has to achieve
+
+Hold these goals above any template. The templates and the checker are a
+starting shape: where the problem needs a different shape, change the shape
+and say why. A reader who gives the Overview two minutes must come away
+knowing:
+
+1. **The problem.** Who has it, when it bites, and what it costs them, on
+   one real example.
+2. **The job.** The Job Spec this serves, and the vision outcome it moves.
+3. **The first step.** The least we ship, for whom, by when, and what must
+   be true first.
+4. **What follows.** The later phases, the bigger thing they build towards,
+   and which other products each phase reaches.
+5. **What you need from them.** The decisions, each with an owner.
+
+If you cannot say all five in plain sentences, the interview isn't finished.
+Go back to Step 1 before you draw or lay out anything; a better layout never
+fixes an unsettled problem.
+
+**The pages are the summary; the repo holds the detail.** People read the
+rendered pages to get context quickly, so optimise them for that: condense,
+then link. The documented code and design are the reference: the working
+example on its draft branch or draft pull request, the markdown beside the
+Job Spec, and the commit history. Link to them instead of copying them in.
+
 ## Step 0: Ground yourself before asking anything
 
 Read, in order:
@@ -103,17 +129,28 @@ generic. Do not draft until every item below is settled and confirmed.
   user starts prescribing components or data models, reflect it back: is that
   a real constraint, or today's best guess that design should be free to
   beat?
-- **What each step unlocks.** For each delivery step: what ships, which
-  customers or opportunities it unblocks, and the evidence (a meeting, a
-  ticket, a support trend), with the money at stake only where a source
-  states it. Say which steps stay internal. Answer the obvious question
-  plainly ("after week 1, can the first account use it?") and name what
-  else must land first. Requests are evidence, never the design.
-- **Today and after.** The main person's flow, step by step, on a real
-  example: what they do today and where it breaks, and what they do after.
-  Then three to five technical changes in plain words, and what doesn't
-  change. This becomes the top of the exec summary, so push for the real
-  example and the real cost.
+- **The problem, on one real example.** Who has it, when, and what it
+  costs: the main person's flow step by step, what they do today and where
+  it breaks, and what they do after. Push for the real example and the real
+  cost. This opens the exec summary, so it must be sayable in one sentence.
+- **The MVP.** The least we ship that solves the problem for the first
+  people who have it: who gets it and by when, what is in, what is left out
+  and who covers that meanwhile, what must be true first, and what it takes.
+  Requests are evidence, never the design. Answer the obvious question
+  plainly ("after week 2, can the first account use it?").
+- **Where the RFC stops.** Read the product vision and its Job Specs before
+  the interview. Ask what the vision holds that this RFC won't commit to, what
+  this RFC leaves ready for each, and what evidence would start its own RFC.
+  Those go in "Beyond this RFC", never on the timeline. Flag any place the
+  RFC and the vision disagree.
+- **After the MVP: phases as stop points.** For each later phase: what it
+  delivers on its own and for whom, the tests that say it's done, the build
+  time and people, what it needs first, and what stays manual or unsolved if
+  we stop there. Ask which phases could run in a different order, and how
+  far the user wants approval to commit now. Capacity is shared with other
+  projects; the RFC states its own half of that trade and doesn't rank the
+  others. Then the bigger picture: what this builds towards, and which
+  other products each phase reaches.
 - **What changes, by person.** Everyone the change touches, not only the
   primary persona: what each does today, including the workaround, and what
   they do after. A person whose day gets worse is a finding, not a footnote.
@@ -192,7 +229,7 @@ Rules that hold while writing:
 
 ### A page set
 
-Copy the seven templates into a folder named with a kebab-case slug, next to
+Copy the templates (seven pages, the changelog, and the optional MVP page) into a folder named with a kebab-case slug, next to
 the Job Spec, and fill them. The sections are the RFC's, grouped for readers
 (see [Writing an RFC](../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages)).
 
@@ -207,30 +244,74 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   (Overview 900, Customers 1,200, Design 1,500, Plan 1,200, Decisions 800,
   Evidence 400 outside tables and Detail). If a page runs long, split the
   detail out before trimming what readers need.
-- **Draw the hard parts.** Open the Overview's "Today and after" with a
-  diagram of the mechanism, today beside after, and Design's "How it works"
-  with the system diagram. Use plain SVG files beside the markdown. Draw
-  what flows and the edge that changes, label arrows with verbs, highlight
-  only what changes, and draw each panel top to bottom so it reads on a
+- **Draw the hard parts, in the shape of the problem.** Open the Overview's
+  "The problem" with a diagram of the mechanism, today beside after, and
+  Design's "How it works" with the system diagram. The approach is the same
+  in every RFC: one real example, today beside after, only the change
+  highlighted, arrows labelled with verbs, one claim per caption. The shape
+  is not: choose it from what is actually wrong. A routing problem is lanes,
+  a ranking problem is a scale, a disagreement between systems is the same
+  thing shown in each. If the diagram would still work with another RFC's
+  words swapped in, it isn't drawn for this problem yet. Use plain SVG files
+  beside the markdown, and draw each panel top to bottom so it reads on a
   phone. Two images on consecutive lines sit side by side.
+- **A diagram only shows what you can source.** Readers trust a picture
+  more than a paragraph, so every box and arrow is a claim. Before you draw
+  it, check each one against the code, the data or a named source, and mark
+  it on the diagram as one of three things: checked in today's code, built
+  in the working example, or not proven yet. Draw the unproven part so it
+  looks unproven, or leave it out. Under the diagram say how you know: the
+  repo, branch and commit you read, and the date. Keep the full list of
+  claims and sources on Evidence. When the code and a decision disagree,
+  show the disagreement; don't draw the one you prefer.
+- **Give every page the same opening.** Where it sits in the Overview's
+  five steps, the question it answers, who it's written for, a short
+  summary, then its one picture. Detail goes below that. The pages differ
+  in audience, not in shape: Design is the system (key concepts, engineering
+  diagrams, engineering decisions), and the page for what's seen covers
+  every surface a person or another system touches, so screens sit beside
+  API payloads and agent tools where the work has them. End the Overview
+  with a map of the pages: the question each answers, who it's for, and its
+  picture.
+- **Keep a changelog.** An RFC is versioned and people come back to it. Add
+  `changelog.md` from the template and give every update people will see
+  one entry, newest first: the version, the date, what changed, why, the
+  pages it touched, and whether it changes a decision, a date or the scope.
+  That last column tells a returning reader whether to read again. Number
+  versions from 1 at the first share, and mark the approved one. Keep the
+  entry to a line or two; the diff is in the repo.
 - **The Overview is the exec summary, for the busiest reader.** Write it
-  last, once the other pages exist, and condense them into a two-minute read:
-  the headline (what changes for the customer, not what is built), the four
-  tiles, the job this serves (the job, the vision it moves, and that the
-  project doesn't change the job), what each step unlocks for whom, the
-  user flow today and after (a Flow table on the real example,
-  plus Stat cards for the simplification), what changes by person and
-  underneath, the decisions we need, the one-way and two-way doors with the
-  top risks, and what engineering, design, sales and leadership should each
-  check and where (a Role table). Detail lives on the other pages; the
-  Overview links to it.
+  last, once the other pages exist, and condense them into a two-minute
+  read with seven sections, in this order (Beyond this RFC sits after After the MVP): The problem (the real example, the
+  diagram today beside after, a Flow table and Stat cards), The job (the Job
+  Spec, the vision it moves, what blocks it today), The MVP (tiles: who gets
+  it and when, what is in, what is left out, what must be true first, what
+  it takes, how the risk is held), After the MVP (a Timeline, a "Stop after"
+  table with build time and what stays unsolved, and the bigger picture),
+  What we need (decisions with owners, including how far to commit now) and
+  Go deeper (one row per page: what it answers and who reads it). Detail
+  lives on the other pages; the Overview links to it. Use the optional
+  `mvp.md` page when the first account's needs deserve their own page.
+- **Navigation comes from the renderer.** Every page says which page it is
+  of how many, counts the section in view, and ends with the previous and
+  next page and the question the next page answers. Open-all for Detail
+  blocks sits in the summary box. Don't hand-build any of it; write each
+  page's "This page answers" line well, because it becomes the hint on the
+  page before.
+- **Scan first, dive second.** A reader scrolling quickly should get each
+  page from its headings, bold ledes, tables and pictures. Put the working
+  in Detail blocks, and check the page still makes sense with all of them
+  closed.
 - **Screens.** Use real screenshots from the working example when one
   exists; otherwise draw plain wireframes. Mark every card live, working
   example, mock-up or proposed, and say that figures are illustrative.
 - **Plan.** Set each date by the gate that holds it (design review, code
   review, a data check, pilot weeks, a notice period, another launch), not by
-  a build estimate. Show the build weeks and, beside them, the phases
-  customers see, each with exit criteria and rollback.
+  a build estimate. Show the timeline straight through, then "Phases on
+  their own": one row per phase with build time, what it delivers, how we
+  know it's done, what it needs first and what happens if we pause there.
+  Beside them, the phases customers see, each with exit criteria and
+  rollback.
 - **Every number has a home on Evidence**, with a source ID other pages cite.
   A number you could not get is listed as a gap.
 - **Roles, not names.** Customer requests are evidence, not the design.
@@ -242,7 +323,10 @@ node tools/rfc-pages/build.mjs --check <folder>
 node tools/rfc-pages/build.mjs <folder> <out> [--theme brand.css]
 ```
 
-Open the rendered Overview at desktop and phone width before handing it on.
+Open the rendered pages at desktop and phone width before handing them on,
+and read them once in order using only the Next link at the end of each page.
+Check every diagram, timeline and table for text that wraps badly, clips or
+runs off the screen: a formatting slip costs the reader's trust in the content.
 
 ## Step 4: Hand it to the gate
 

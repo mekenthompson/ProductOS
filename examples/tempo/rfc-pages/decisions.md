@@ -22,6 +22,7 @@ title: Decisions
 | D2 | Do we show leave and contracted-hours enrichment in v1 or as a fast-follow? | Fast-follow. v1 proves trust first, and a second data source adds a second way to go stale. | Head of Product | 2026-02-26 | [open] |
 | D4 | Will FitClub run a two-week private preview on live scheduling? | Ask at the next account review. Have a second account lined up. | PM, Scheduling | 2026-02-26 | [open] |
 | D5 | New surface, or an expanded calendar? | New surface behind a flag. See [Design](design.md#decisions-to-challenge). | Design lead | 2026-02-19 | [proposed] |
+| D7 | How far do we commit now: the MVP only, or through GA? | The MVP now. Decide phase 2 when the pilot weeks are in. See [Plan](plan.md#phases-on-their-own). | Head of Product | 2026-02-26 | [open] |
 | D6 | Approve the RFC to build | Approve. The invariants and the stop trigger are named. | Head of Product | 2026-02-12 | [decided] |
 | D3 | What is the baseline reconciliation-free rate at 3+ location accounts? | Pull it before private preview. Without it we cannot read the result. | Data analyst | 2026-03-05 | [waiting] |
 
