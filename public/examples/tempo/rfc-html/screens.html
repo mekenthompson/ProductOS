@@ -44,6 +44,21 @@ pre code { background: none; padding: 0; }
 .tabs .rfc-name { font-weight: 700; margin-right: 12px; padding: 12px 0; color: var(--ink); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
 .tabs a { padding: 12px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs-list { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs-cur { display: none; }
+/* Tabs that don't fit (every phone) become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
+.tabs.compact .wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.tabs.compact .tabs-cur { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tabs-cur .pw { min-width: 0; }
+.tabs-cur small { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.tabs-cur b { display: block; font-size: 16px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
+.tabs-cur .pb { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--page); font-size: 14px; font-weight: 700; line-height: 1.3; }
+.tabs-cur .pb i { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; }
+.tabs.open .tabs-cur .pb i { transform: rotate(-135deg); margin-top: 3px; }
+.tabs.compact .tabs-list { display: none; }
+.tabs.compact.open .tabs-list { display: flex; flex-direction: column; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 60px); overflow-y: auto; padding: 8px; background: var(--page); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0,0,0,.2); }
+.tabs.compact.open .tabs-list a { padding: 12px 14px; border: 0; border-radius: 8px; font-size: 16px; white-space: normal; color: var(--ink); }
+.tabs.compact.open .tabs-list a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
 
 /* Header */
 .hero { background: var(--accent-deep); color: var(--hero-ink); padding: 36px 0 30px; }
@@ -208,7 +223,6 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
   .toc.open a { display: block; margin: 0; padding: 12px 8px; font-size: 15px; border-left: 0; border-radius: 8px; }
   .toc.open a.on { background: var(--accent-soft); color: var(--accent-deep); }
   .toc.open { max-height: 70vh; overflow-y: auto; padding-bottom: 8px; }
-  .tabs .wrap { -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
 }
 @media (max-width: 860px) and (prefers-color-scheme: dark) { .toc.open a.on { color: var(--accent); } }
 
@@ -253,21 +267,48 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
 <figure><img src="screen-unknown.svg" alt="A grid where one location's rows are hatched and labelled unknown"><figcaption>The unavailable location is hatched and labelled unknown. It is never drawn as free.</figcaption></figure>
 <div class="table-wrap"><table class=""><tbody><tr><td>Job it does</td><td>Stay honest when we cannot see a site.</td></tr><tr><td>Today</td><td>Not applicable. The scheduler sees one site.</td></tr><tr><td>Proposed</td><td>The affected location's rows are hatched and labelled &quot;unknown&quot;, with a retry. Its cells cannot be booked from the view. The other locations work as normal.</td></tr><tr><td>Smart default</td><td>Retry in the background. Clear the state when data returns.</td></tr><tr><td>Interaction guidance</td><td>Make &quot;unknown&quot; look unlike both free and booked. Do not rely on colour alone.</td></tr><tr><td>Worth challenging</td><td>Whether a long outage should push the scheduler to phone that site, and how.</td></tr></tbody></table></div></article></main>
 <footer class="wrap"><p>Rendered from <code>screens.md</code>. Edit the markdown, not this page.</p></footer>
-<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tab stays in view,
-   and on phones the section list becomes a "you are here" menu under the sticky page tabs. */
+<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
+   "All pages" button where they don't fit (every phone), and on phones the section list becomes a
+   "you are here" menu under them. */
 (function () {
   var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
   var cur = tabs && tabs.querySelector('[aria-current=page]');
-  if (cur) { var w = cur.parentElement; w.scrollLeft = cur.offsetLeft - w.clientWidth / 2 + cur.clientWidth / 2; }
   function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
+  var pages = tabs ? [].slice.call(tabs.querySelectorAll('a')) : [], list = null, pbtn = null;
+  function setPages(o) { if (!pbtn) return; tabs.classList.toggle('open', o); pbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
+  function fitPages() {
+    if (!pbtn) return;
+    tabs.classList.remove('compact');
+    var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
+    tabs.classList.toggle('compact', small);
+    if (!small) setPages(false);
+  }
+  if (pages.length > 1) {
+    var at = pages.indexOf(cur), row = pages[0].parentElement;
+    list = document.createElement('div'); list.className = 'tabs-list';
+    pages.forEach(function (a) { list.appendChild(a); });
+    pbtn = document.createElement('button');
+    pbtn.type = 'button'; pbtn.className = 'tabs-cur'; pbtn.setAttribute('aria-expanded', 'false');
+    pbtn.innerHTML = '<span class="pw"><small></small><b></b></span><span class="pb">All pages<i aria-hidden="true"></i></span>';
+    pbtn.querySelector('small').textContent = at < 0 ? pages.length + ' pages' : 'Page ' + (at + 1) + ' of ' + pages.length;
+    pbtn.querySelector('b').textContent = cur ? cur.textContent : '';
+    row.appendChild(pbtn); row.appendChild(list);
+    pbtn.onclick = function () { setPages(!tabs.classList.contains('open')); };
+    document.addEventListener('click', function (e) { if (!tabs.contains(e.target)) setPages(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tabs.classList.contains('open')) { setPages(false); pbtn.focus(); } });
+    fitPages();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPages(); setVar(); });
+  }
   setVar();
+  addEventListener('resize', function () { fitPages(); setVar(); });
   if (!toc) return;
   var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
   var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
-  btn.querySelector('small').textContent = cur ? cur.textContent : '';
+  btn.querySelector('small').textContent = 'On this page';
   toc.insertBefore(btn, toc.firstChild);
   function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
@@ -292,7 +333,7 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', function () { setVar(); onScroll(); });
+  addEventListener('resize', onScroll);
   document.addEventListener('toggle', onScroll, true);
   spy();
 })();

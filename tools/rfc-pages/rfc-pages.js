@@ -1,18 +1,45 @@
-/* RFC page sets: the section you're in stays highlighted while you scroll, the page tab stays in view,
-   and on phones the section list becomes a "you are here" menu under the sticky page tabs. */
+/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
+   "All pages" button where they don't fit (every phone), and on phones the section list becomes a
+   "you are here" menu under them. */
 (function () {
   var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
   var cur = tabs && tabs.querySelector('[aria-current=page]');
-  if (cur) { var w = cur.parentElement; w.scrollLeft = cur.offsetLeft - w.clientWidth / 2 + cur.clientWidth / 2; }
   function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
+  var pages = tabs ? [].slice.call(tabs.querySelectorAll('a')) : [], list = null, pbtn = null;
+  function setPages(o) { if (!pbtn) return; tabs.classList.toggle('open', o); pbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
+  function fitPages() {
+    if (!pbtn) return;
+    tabs.classList.remove('compact');
+    var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
+    tabs.classList.toggle('compact', small);
+    if (!small) setPages(false);
+  }
+  if (pages.length > 1) {
+    var at = pages.indexOf(cur), row = pages[0].parentElement;
+    list = document.createElement('div'); list.className = 'tabs-list';
+    pages.forEach(function (a) { list.appendChild(a); });
+    pbtn = document.createElement('button');
+    pbtn.type = 'button'; pbtn.className = 'tabs-cur'; pbtn.setAttribute('aria-expanded', 'false');
+    pbtn.innerHTML = '<span class="pw"><small></small><b></b></span><span class="pb">All pages<i aria-hidden="true"></i></span>';
+    pbtn.querySelector('small').textContent = at < 0 ? pages.length + ' pages' : 'Page ' + (at + 1) + ' of ' + pages.length;
+    pbtn.querySelector('b').textContent = cur ? cur.textContent : '';
+    row.appendChild(pbtn); row.appendChild(list);
+    pbtn.onclick = function () { setPages(!tabs.classList.contains('open')); };
+    document.addEventListener('click', function (e) { if (!tabs.contains(e.target)) setPages(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tabs.classList.contains('open')) { setPages(false); pbtn.focus(); } });
+    fitPages();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPages(); setVar(); });
+  }
   setVar();
+  addEventListener('resize', function () { fitPages(); setVar(); });
   if (!toc) return;
   var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
   var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
-  btn.querySelector('small').textContent = cur ? cur.textContent : '';
+  btn.querySelector('small').textContent = 'On this page';
   toc.insertBefore(btn, toc.firstChild);
   function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
@@ -37,7 +64,7 @@
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', function () { setVar(); onScroll(); });
+  addEventListener('resize', onScroll);
   document.addEventListener('toggle', onScroll, true);
   spy();
 })();

@@ -38,6 +38,21 @@ pre code { background: none; padding: 0; }
 .tabs .rfc-name { font-weight: 700; margin-right: 12px; padding: 12px 0; color: var(--ink); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
 .tabs a { padding: 12px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs-list { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs-cur { display: none; }
+/* Tabs that don't fit (every phone) become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
+.tabs.compact .wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.tabs.compact .tabs-cur { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tabs-cur .pw { min-width: 0; }
+.tabs-cur small { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.tabs-cur b { display: block; font-size: 16px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
+.tabs-cur .pb { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--page); font-size: 14px; font-weight: 700; line-height: 1.3; }
+.tabs-cur .pb i { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; }
+.tabs.open .tabs-cur .pb i { transform: rotate(-135deg); margin-top: 3px; }
+.tabs.compact .tabs-list { display: none; }
+.tabs.compact.open .tabs-list { display: flex; flex-direction: column; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 60px); overflow-y: auto; padding: 8px; background: var(--page); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0,0,0,.2); }
+.tabs.compact.open .tabs-list a { padding: 12px 14px; border: 0; border-radius: 8px; font-size: 16px; white-space: normal; color: var(--ink); }
+.tabs.compact.open .tabs-list a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
 
 /* Header */
 .hero { background: var(--accent-deep); color: var(--hero-ink); padding: 36px 0 30px; }
@@ -202,7 +217,6 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
   .toc.open a { display: block; margin: 0; padding: 12px 8px; font-size: 15px; border-left: 0; border-radius: 8px; }
   .toc.open a.on { background: var(--accent-soft); color: var(--accent-deep); }
   .toc.open { max-height: 70vh; overflow-y: auto; padding-bottom: 8px; }
-  .tabs .wrap { -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); mask-image: linear-gradient(90deg, #000 90%, transparent); }
 }
 @media (max-width: 860px) and (prefers-color-scheme: dark) { .toc.open a.on { color: var(--accent); } }
 
