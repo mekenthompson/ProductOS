@@ -181,10 +181,12 @@ function makeRenderer(ctx) {
     const stops = kind === 'stop after';
     const timeline = kind === 'timeline';
     const th = head.map((c) => `<th>${inline(c)}</th>`).join('');
+    // Each cell carries its column name, so a phone can stack a row as a card instead of scrolling sideways.
+    const label = head.map((c, i) => (i && c ? ` data-label="${esc(c.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, ''))}"` : ''));
     const tr = body.map((r) => `<tr>${head.map((_, i) => {
       const c = r[i] ?? '';
       const bar = timeline && /^(build|preview|live)$/i.test(c);
-      return bar ? `<td class="bar bar-${c.toLowerCase()}"><span>${esc(c)}</span></td>` : `<td>${badge(c)}</td>`;
+      return bar ? `<td class="bar bar-${c.toLowerCase()}"${label[i]}><span>${esc(c)}</span></td>` : `<td${label[i]}>${badge(c)}</td>`;
     }).join('')}</tr>`).join('');
     const thead = head.every((c) => !c) ? '' : `<thead><tr>${th}</tr></thead>`;
     return `<div class="table-wrap"><table class="${timeline ? 'timeline' : stops ? 'stops' : kind === 'beyond this rfc' ? 'beyond' : ''}">${thead}<tbody>${tr}</tbody></table></div>`;
@@ -310,6 +312,21 @@ function withoutDetail(body) {
   return out.join('\n');
 }
 
+// Words a reader sees before opening anything: tables counted, Detail blocks closed, link targets and table rules left out.
+function surfaceWords(body) {
+  return withoutDetail(body)
+    .replace(/!\[[^\]]*\]\([^)"]*(?:"([^"]*)")?\)/g, '$1').replace(/\]\([^)]*\)/g, ']')
+    .replace(/^\|[\s:|-]+\|\s*$/gm, '').replace(/[|>#*`\[\]]/g, ' ')
+    .split(/\s+/).filter(Boolean).length;
+}
+
+// The anchors a page offers: one per heading, built as the renderer builds them (status badge left out).
+function anchorsIn(body) {
+  const ids = new Set();
+  for (const m of body.matchAll(/^(?:>\s?)*#{1,6}\s+(.*?)\s*#*$/gm)) ids.add(slug(m[1].replace(/^\[[^\]]+\]\s*/, '')));
+  return ids;
+}
+
 function tablesIn(body) {
   const L = body.split(/\r?\n/);
   const res = [];
@@ -326,7 +343,11 @@ function tablesIn(body) {
 export function check(srcDir) {
   const errors = [];
   const warn = [];
+  const info = [];
   const files = new Set(fs.readdirSync(srcDir));
+  const anchors = {};
+  for (const f of files) if (f.endsWith('.md')) anchors[f] = anchorsIn(stripComments(parseFrontmatter(fs.readFileSync(path.join(srcDir, f), 'utf8')).body));
+  const surface = [];
   for (const p of PAGES) {
     if (!files.has(`${p.file}.md`)) {
       if (p.required) errors.push(`${p.file}.md is missing (the ${p.label} page).`);
@@ -342,9 +363,12 @@ export function check(srcDir) {
     for (const need of p.headings) if (!h2.includes(need.toLowerCase())) errors.push(`${p.file}.md: missing the "## ${need}" section.`);
     if (/\{\{[^}]*\}\}/.test(body)) errors.push(`${p.file}.md: a {{placeholder}} is still unfilled.`);
     for (const m of body.matchAll(/\]\(([^)\s]+)/g)) {
-      const href = m[1].split('#')[0];
-      if (!href || /^(https?:|mailto:|\/)/.test(href)) continue;
-      if (!fs.existsSync(path.resolve(srcDir, href))) errors.push(`${p.file}.md: link target not found: ${m[1]}`);
+      const [href, hash] = m[1].split('#');
+      if (/^(https?:|mailto:|\/)/.test(href)) continue;
+      if (href && !fs.existsSync(path.resolve(srcDir, href))) { errors.push(`${p.file}.md: link target not found: ${m[1]}`); continue; }
+      // A link to a section must land on a heading. Anchors are the heading in lower case with hyphens, without its status badge.
+      const target = href || `${p.file}.md`;
+      if (hash && anchors[target] && !anchors[target].has(hash)) errors.push(`${p.file}.md: link anchor not found: ${m[1]}. Anchors come from headings: lower case, hyphens, no punctuation, no status badge ("## [open] Decision log" is #decision-log).`);
     }
     const tables = tablesIn(body);
     // Every page opens with its summary: "This page answers", "Read this if", then 3-5 key points.
@@ -360,21 +384,22 @@ export function check(srcDir) {
     for (const m of body.matchAll(/^##\s+(.+)\n+(.*)$/gm)) {
       if (/^(\||>\s*\[!DETAIL|[-*]\s|\d+\.\s|!\[)/.test(m[2])) warn.push(`${p.file}.md: "## ${m[1]}" starts with a table or list; open with a one-line lede saying what it shows.`);
     }
-    const open = withoutDetail(body).replace(/^\|.*$/gm, '');
-    const words = open.split(/\s+/).filter(Boolean).length;
-    // The Overview is a scan. Count everything on its surface, tables included, with Detail blocks closed.
+    // One measure of length on every page: the words a reader sees before opening anything, tables counted.
+    const n = surfaceWords(body);
+    const budget = BUDGETS[p.file];
+    surface.push(`${p.file} ${n}${budget ? ` of ${budget}` : ''}`);
     if (p.file === 'index') {
-      const surface = withoutDetail(body)
-        .replace(/!\[[^\]]*\]\([^)"]*(?:"([^"]*)")?\)/g, '$1').replace(/\]\([^)]*\)/g, ']')
-        .replace(/^\|[\s:|-]+\|\s*$/gm, '').replace(/[|>#*`\[\]]/g, ' ');
-      const n = surface.split(/\s+/).filter(Boolean).length;
-      if (n > SURFACE_BUDGET) warn.push(`index.md: about ${n} words on the surface, tables included (budget ${SURFACE_BUDGET}). The Overview is a two-minute scan: keep each table cell to one line and fold the rest into "> [!DETAIL]" blocks.`);
+      if (n > budget) warn.push(`index.md: about ${n} words on the surface, tables included (budget ${budget}). The Overview is a two-minute scan: keep each table cell to one line and fold the rest into "> [!DETAIL]" blocks.`);
       const long = tablesIn(withoutDetail(body)).flatMap((t) => t.body.flat())
         .filter((c) => c.replace(/\]\([^)]*\)/g, ']').split(/\s+/).filter(Boolean).length > 22).length;
       if (long) warn.push(`index.md: ${long} table cell(s) on the Overview run past about 22 words. Say it in one line and move the rest to a Detail block or the page it belongs on.`);
+    } else if (budget && n > budget) warn.push(`${p.file}.md: about ${n} words on the surface, tables included (budget ${budget}). Fold the working into "> [!DETAIL]" blocks or move it to its home page.`);
+    // The summary box says who the page is for, and (off the Overview) which Overview step it details.
+    if (/^>\s*\[!SUMMARY\]/i.test(firstBlock)) {
+      const box = firstBlock.split(/\n(?!>)/)[0];
+      if (!/read this if/i.test(box)) warn.push(`${p.file}.md: the summary box has no "Read this if you're:" line saying who the page is for.`);
+      if (!['index', 'evidence', 'changelog'].includes(p.file) && !/details overview step/i.test(box)) warn.push(`${p.file}.md: the summary box has no "Details Overview step" line (for example "**Details Overview step 3:** the MVP"), so a reader can't tell which part of the Overview this page expands.`);
     }
-    const budget = BUDGETS[p.file];
-    if (budget && words > budget) warn.push(`${p.file}.md: about ${words} words outside tables and Detail blocks (budget ${budget}). Fold detail into "> [!DETAIL]" blocks or move it to its home page.`);
     if (p.file === 'index') {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
@@ -386,6 +411,16 @@ export function check(srcDir) {
       else if (!flow.body.some((r) => (r[1] || '') !== (r[2] || ''))) errors.push('index.md: the Flow table shows no step that changes.');
       if (!/^!\[/m.test(sec('The problem'))) warn.push('index.md: "The problem" has no diagram. Draw the mechanism today and after, in the shape of this problem (see Writing an RFC, "Diagrams").');
       if (!/serves|job[ -]spec/i.test(sec('The job'))) errors.push('index.md: "The job" should link the Job Spec it serves.');
+      // The Job Spec must be real, or its absence said plainly. Never a slug that points at nothing.
+      const noSpec = /^(none( yet)?|not set|missing)\b/i.test(data.serves || '');
+      if (noSpec) {
+        warn.push('index.md: no Job Spec yet ("serves" says so). The RFC can be drafted and reviewed, but it cannot be approved until the Job Spec exists or the approver accepts the gap as a decision.');
+        const ev = files.has('evidence.md') ? fs.readFileSync(path.join(srcDir, 'evidence.md'), 'utf8') : '';
+        if (!/job spec/i.test(ev)) errors.push('evidence.md: "serves" says there is no Job Spec yet, so list the missing Job Spec under "Assumptions and gaps".');
+        if (!/job spec/i.test(sec('What we need'))) warn.push('index.md: with no Job Spec, "What we need" should ask who writes it, with an owner.');
+      } else if (data.serves && !data.serves_link) warn.push('index.md: frontmatter has "serves" but no "serves_link". Link the Job Spec so a reviewer can open it; if none exists, set serves to "none yet".');
+      else if (data.serves_link && !/^(https?:|\/)/.test(data.serves_link) && !fs.existsSync(path.resolve(srcDir, data.serves_link.split('#')[0]))) warn.push(`index.md: "serves_link" does not resolve from this folder: ${data.serves_link}`);
+      if (!/\]\(/.test(sec('The job'))) warn.push('index.md: "The job" names no link. Link the Job Spec, or the vision section that defines the job when no Job Spec exists.');
       const mvp = tablesIn(sec('The MVP')).find((t) => t.head[0] === 'tile');
       if (!mvp) errors.push('index.md: "The MVP" needs a tiles table (Tile | Answer | Detail): who gets it, what is in, what is left out, what must be true first, what it takes.');
       else {
@@ -453,16 +488,22 @@ export function check(srcDir) {
       const cards = [...body.matchAll(/^###\s+(.*)$/gm)];
       if (!cards.length) warn.push('screens.md: no screen cards (### headings) yet.');
       for (const c of cards) if (!/^\s*\[(live|in testing|built, off|working example|mock-up|proposed)\]/i.test(c[1])) errors.push(`screens.md: card "${c[1]}" needs a status: [live], [working example], [mock-up] or [proposed].`);
+      if (!h2.some((h) => /system/.test(h))) warn.push('screens.md: no "## What each system sees" section. Say what API callers, agent tools and integrations see, or say plainly that nothing changes for them.');
+    }
+    if (p.file === 'evidence') {
+      const nums = tables.find((t) => t.head[0] === 'number' || t.head.includes('number'));
+      if (nums && !nums.head.some((c) => c.includes('source'))) warn.push('evidence.md: the "Key numbers" table needs a Source column, so every number can be traced.');
     }
   }
-  return { errors, warn };
+  info.push(`words on the surface (tables counted, Detail closed): ${surface.join(' · ')}`);
+  return { errors, warn, info };
 }
 
 // ---------------------------------------------------------------------------
 // Build.
 // ---------------------------------------------------------------------------
-const SURFACE_BUDGET = 1000; // Overview words a reader sees before opening anything, tables included
-const BUDGETS = { index: 900, mvp: 700, customers: 1200, design: 1500, plan: 1200, decisions: 800, evidence: 400 };
+// Words on the surface of each page: what a reader sees before opening anything, tables included.
+const BUDGETS = { index: 1000, mvp: 900, customers: 1500, design: 1800, screens: 2000, plan: 2000, decisions: 1400, evidence: 800, changelog: 600 };
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
 const NAV_JS = fs.readFileSync(new URL('./rfc-pages.js', import.meta.url), 'utf8');
 
@@ -564,11 +605,12 @@ if (isMain) {
     process.exit(2);
   }
   const srcDir = path.resolve(src);
-  const { errors, warn } = opts.noCheck ? { errors: [], warn: [] } : check(srcDir);
+  const { errors, warn, info = [] } = opts.noCheck ? { errors: [], warn: [] } : check(srcDir);
+  for (const w of info) console.log(`info  ${w}`);
   for (const w of warn) console.warn(`warn  ${w}`);
   for (const e of errors) console.error(`fail  ${e}`);
   if (errors.length) { console.error(`\n${errors.length} rule(s) failed. Fix the markdown, then run again.`); process.exit(1); }
-  if (opts.checkOnly) { console.log(`ok    ${path.relative(process.cwd(), srcDir) || '.'} passes the page-set checks.`); process.exit(0); }
+  if (opts.checkOnly) { console.log(`ok    ${path.relative(process.cwd(), srcDir) || '.'} passes the page-set checks${warn.length ? `, with ${warn.length} warning(s). A warning is a prompt, not a failure: fix it, or keep it and say why` : ''}.`); process.exit(0); }
   const n = build(srcDir, path.resolve(out), opts);
   console.log(`ok    ${n} page(s) written to ${path.relative(process.cwd(), path.resolve(out)) || '.'}`);
 }

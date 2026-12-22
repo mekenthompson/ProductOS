@@ -4,11 +4,13 @@ title: Screens
 
 # Screens
 
-<!-- What will people see? One card per screen. About 150 words per card. -->
+<!-- What will people, and other systems, see? One card per screen, about 150 words a card, then
+     what each system sees. Budget: about 2,000 words on the surface (tables counted, Detail closed). -->
 
 > [!SUMMARY]
-> **This page answers:** what people will see, and where design should push back.
+> **This page answers:** what each person and each system will see, and where design should push back.
 > **Read this if you're:** in design or product.
+> **Details Overview steps 3 and 4:** the MVP and what follows.
 >
 > - {{The screen that carries the job}} ([its card](#how-to-read-these-screens))
 > - {{The smart default that matters most}}
@@ -35,3 +37,13 @@ title: Screens
 | Smart default | {{What's pre-set so most people never change it}} |
 | Interaction guidance | {{How it should behave, not how it must look}} |
 | Worth challenging | {{Where we're least sure}} |
+
+## What each system sees
+
+**{{The takeaway, e.g. "API callers see nothing new unless they ask for it."}}** What changes for anything that isn't a person: API fields and payloads, webhooks, agent tools, integrations. Say plainly when nothing changes.
+
+| System | Asks | Gets back |
+|---|---|---|
+| {{An existing API caller}} | {{The same request as today}} | {{The same response as today}} |
+| {{A caller who opts in}} | {{…}} | {{…}} |
+

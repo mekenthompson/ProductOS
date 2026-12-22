@@ -4,12 +4,13 @@ title: Customers
 
 # Customers
 
-<!-- Who has the problem, how do we know, and what do they need? Budget: about 1,200 words
-     outside tables and Detail blocks. Every section opens with its takeaway in bold. -->
+<!-- Who has the problem, how do we know, and what do they need? Budget: about 1,500 words
+     on the surface (tables counted, Detail closed). Every section opens with its takeaway in bold. -->
 
 > [!SUMMARY]
 > **This page answers:** who has this problem, how we know, and what they need.
 > **Read this if you're:** in product, sales, customer success or design.
+> **Details Overview steps 1 and 2:** the problem and the job.
 >
 > - {{The problem in one line, from the real example}} ([The problem](#the-problem-in-one-real-example))
 > - {{Who asked, and how strongly}} ([Who asked](#who-asked-and-how-strongly))

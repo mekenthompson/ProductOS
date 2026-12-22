@@ -7,11 +7,12 @@ nav: MVP
 
 <!-- Optional. Use it when the first account's needs are specific enough to deserve their own
      page: what they asked for, the least that meets it, and what it leaves out. Budget: about
-     700 words outside tables and Detail blocks. Requests are evidence, never the design. -->
+     900 words on the surface (tables counted, Detail closed). Requests are evidence, never the design. -->
 
 > [!SUMMARY]
 > **This page answers:** what the first account needs, the least we ship to meet it, and what that leaves out.
 > **Read this if you're:** in sales, customer success or delivery, or deciding how far to commit.
+> **Details Overview step 3:** the MVP.
 >
 > - {{Their must-haves, counted}} ([What they need](#what-they-need))
 > - {{The changes and screens that meet them}} ([The minimum](#the-minimum))

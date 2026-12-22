@@ -4,13 +4,14 @@ title: Plan
 
 # Plan
 
-<!-- What ships when, and how do we know it works? Budget: about 1,200 words outside tables and
-     Detail blocks. PR lists, slice specs and earlier sizing go in Detail blocks. Every section
+<!-- What ships when, and how do we know it works? Budget: about 2,000 words on the surface
+     (tables counted, Detail closed). PR lists, slice specs and earlier sizing go in Detail blocks. Every section
      opens with its takeaway in bold. -->
 
 > [!SUMMARY]
 > **This page answers:** what ships when, how we'll know it works, and what could move the dates.
 > **Read this if you're:** in engineering, delivery or customer success.
+> **Details Overview steps 3 and 4:** the MVP and what follows.
 >
 > - {{When it starts and when customers see it}} ([Phases and dates](#phases-and-dates))
 > - {{Where we can stop, and what each phase needs first}} ([Phases on their own](#phases-on-their-own))

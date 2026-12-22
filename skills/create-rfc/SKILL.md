@@ -53,6 +53,9 @@ knowing:
    and which other products each phase reaches.
 5. **What you need from them.** The decisions, each with an owner.
 
+Five goals, seven Overview sections: "What follows" is carried by After the
+MVP and Beyond this RFC, and Go deeper is the page map.
+
 If you cannot say all five in plain sentences, the interview isn't finished.
 Go back to Step 1 before you draw or lay out anything; a better layout never
 fixes an unsettled problem.
@@ -70,7 +73,12 @@ Read, in order:
 - The **Job Spec** this RFC will `serves:`. If none exists, **stop and route
   to [create-job-spec](../create-job-spec/SKILL.md) first.** An RFC without a
   Job Spec restates the job from scratch and drifts from it; the method's
-  whole point is that the durable job lives one layer up.
+  whole point is that the durable job lives one layer up. One exception: the
+  user tells you to go on without one (the RFC already exists, or the work is
+  under way). Then set `serves: none yet`, link the vision section that
+  defines the job, list the missing Job Spec first under Evidence's
+  "Assumptions and gaps", and ask who writes it in "What we need". The RFC
+  can be drafted and reviewed like that. It can't be approved.
 - The **anchors**: which vision outcome this advances, which principles the
   guardrails come from, which invariants the work must not cross.
 - The **RFC template** ([templates/rfc.md](../../templates/rfc.md)): your
@@ -85,6 +93,34 @@ Read, in order:
 Also confirm the path is right: work of half a day to two weeks is a
 Lightweight brief, not an RFC; half a day is a Quick Win. Do not ceremonially
 inflate small work (see [Writing an RFC](../../guides/writing-an-rfc.md)).
+
+### When the RFC already exists, or there's nobody to ask
+
+Two cases change how you run Step 1. Neither changes the rules.
+
+**Rewriting an RFC that exists.** The old RFC is a source, not a draft to tidy.
+
+- Read every page, and the code it cites, before you write. Its answers
+  replace interview questions; ask only what it leaves open.
+- Keep its IDs for decisions and acceptance tests where they still fit. Say on
+  the Changelog how old names map to new ones (waves to phases, V3 to A3).
+- When two of its pages disagree, don't pick one quietly. List the
+  disagreement under "Assumptions and gaps" with both values and where each
+  came from.
+- When it disagrees with an invariant, a principle or the vision, say so on
+  the Overview and raise an open decision with an owner. Don't soften the
+  design to make the conflict disappear.
+- Number the Changelog on from the old RFC's last version. The first row says
+  what the rewrite changed.
+
+**Nobody to interview.** An agent running with no person present can't settle
+the job, the commercial mechanism or how far to commit.
+
+- Never invent the answer. Write `not set` in a Status field you can't fill,
+  and "not stated" where a number is missing.
+- Turn each interview question you couldn't ask into an open decision with an
+  owner role, or a gap on Evidence.
+- Leave Status at Draft, and list the open questions in your report.
 
 ## Step 1: Interview to shared clarity (one question at a time)
 
@@ -240,10 +276,12 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   key points linking to their sections. Open every section with a lede
   whose first sentence is the takeaway in bold. Fold long tables, full
   lists, specs and sources into `> [!DETAIL]` blocks. Give each fact one
-  home and link to it from elsewhere. Keep each page near its word budget
-  (Overview 900, Customers 1,200, Design 1,500, Plan 1,200, Decisions 800,
-  Evidence 400 outside tables and Detail). If a page runs long, split the
-  detail out before trimming what readers need.
+  home and link to it from elsewhere. Keep each page near its budget of
+  words on the surface: what a reader sees before opening anything, tables
+  included (Overview 1,000, Customers 1,500, Design 1,800, UI/UX 2,000,
+  Plan 2,000, Decisions 1,400, Evidence 800). The checker prints every
+  page's count. If a page runs long, fold the working into Detail blocks
+  before trimming what readers need.
 - **Draw the hard parts, in the shape of the problem.** Open the Overview's
   "The problem" with a diagram of the mechanism, today beside after, and
   Design's "How it works" with the system diagram. The approach is the same
@@ -253,24 +291,32 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   a ranking problem is a scale, a disagreement between systems is the same
   thing shown in each. If the diagram would still work with another RFC's
   words swapped in, it isn't drawn for this problem yet. Use plain SVG files
-  beside the markdown, and draw each panel top to bottom so it reads on a
-  phone. Two images on consecutive lines sit side by side.
+  beside the markdown, never SVG pasted into the page, and draw each panel
+  top to bottom so it reads on a phone. Draw on a light ground; the renderer
+  keeps that ground in dark mode. Two images on consecutive lines sit side by
+  side. Only the Overview and Design must open with a picture: Decisions,
+  Evidence and the Changelog are tables and need none.
 - **A diagram only shows what you can source.** Readers trust a picture
   more than a paragraph, so every box and arrow is a claim. Before you draw
   it, check each one against the code, the data or a named source, and mark
   it on the diagram as one of three things: checked in today's code, built
-  in the working example, or not proven yet. Draw the unproven part so it
-  looks unproven, or leave it out. Under the diagram say how you know: the
+  in the working example, or not proven yet. A value read off the running
+  product is "seen on a live screen", with the date. Draw the unproven part
+  so it looks unproven, or leave it out. Use the same words on screens and
+  decisions (see [one set of labels](../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages)). Under the diagram say how you know: the
   repo, branch and commit you read, and the date. Keep the full list of
   claims and sources on Evidence. When the code and a decision disagree,
   show the disagreement; don't draw the one you prefer.
-- **Give every page the same opening.** Where it sits in the Overview's
-  five steps, the question it answers, who it's written for, a short
-  summary, then its one picture. Detail goes below that. The pages differ
+- **Give every page the same opening.** The summary box carries it, as three
+  lines and then the key points: `**This page answers:**`, `**Read this if
+  you're:**` and `**Details Overview step 3:**` (the step or steps of the
+  Overview this page expands, by number and name). Then the page's one
+  picture, where it has one. Detail goes below that. The pages differ
   in audience, not in shape: Design is the system (key concepts, engineering
   diagrams, engineering decisions), and the page for what's seen covers
-  every surface a person or another system touches, so screens sit beside
-  API payloads and agent tools where the work has them. End the Overview
+  every surface a person or another system touches. It ends with "What each
+  system sees": the API fields, payloads and agent tools that change, or one
+  line saying nothing changes for them. End the Overview
   with a map of the pages: the question each answers, who it's for, and its
   picture.
 - **Keep a changelog.** An RFC is versioned and people come back to it. Add
@@ -278,7 +324,8 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   one entry, newest first: the version, the date, what changed, why, the
   pages it touched, and whether it changes a decision, a date or the scope.
   That last column tells a returning reader whether to read again. Number
-  versions from 1 at the first share, and mark the approved one. Keep the
+  versions from 1 at the first share, and mark the approved one. Before the
+  first share there is one row, "Draft", with no number. Keep the
   entry to a line or two; the diff is in the repo.
 - **The Overview is the exec summary, for the busiest reader.** Write it
   last, once the other pages exist, and condense them into a two-minute
@@ -286,7 +333,8 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   diagram today beside after, a Flow table and Stat cards), The job (the Job
   Spec, the vision it moves, what blocks it today), The MVP (tiles: who gets
   it and when, what is in, what is left out, what must be true first, what
-  it takes, how the risk is held), After the MVP (a Timeline, a "Stop after"
+  it takes, how the risk is held; when the change reaches everyone at once,
+  say so and name who we check it with first), After the MVP (a Timeline, a "Stop after"
   table with build time and what stays unsolved, and the bigger picture),
   What we need (decisions with owners, including how far to commit now) and
   Go deeper (one row per page: what it answers and who reads it). Detail
@@ -310,6 +358,12 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   a build estimate. Show the timeline straight through, then "Phases on
   their own": one row per phase with build time, what it delivers, how we
   know it's done, what it needs first and what happens if we pause there.
+  A plan that runs on gates (a go or no-go, a data check) still has phases:
+  a phase is what people can use when it finishes, and a gate is the
+  decision that releases the next one. Put each gate on the Timeline and in
+  "What we need". If nothing usable ships between two gates, they are one
+  phase. Most plans need 8 to 12 acceptance rows; the checker only warns
+  under 4 or over 16.
   Beside them, the phases customers see, each with exit criteria and
   rollback.
 - **Every number has a home on Evidence**, with a source ID other pages cite.
@@ -323,6 +377,12 @@ node tools/rfc-pages/build.mjs --check <folder>
 node tools/rfc-pages/build.mjs <folder> <out> [--theme brand.css]
 ```
 
+A warning is a prompt, not a failure. Fix it, or keep it and say why in your
+report. Don't merge two tests or cut a qualifier a reader needs just to clear
+one. The checker can't see everything review-doc will ask for, so check two
+things yourself first: every number has a source ID on Evidence, and every
+failure mode on Design has an acceptance row guarding it.
+
 Open the rendered pages at desktop and phone width before handing them on,
 and read them once in order using only the Next link at the end of each page.
 Check every diagram, timeline and table for text that wraps badly, clips or
@@ -335,6 +395,11 @@ Do not self-certify. Hand the draft to
 user the verdict with the findings. Iterate to APPROVE before the RFC enters
 In Review with a human approver. The reviewer checks what you cannot see from
 inside: whether your sections are answered or merely occupied.
+
+Some findings need a ruling only a person can give: a conflict with an
+invariant, a missing Job Spec, how far to commit. Don't iterate on those.
+Put each under "What we need" with an owner, keep Status at Draft, and report
+the verdict as it stands with the ruling it is waiting on.
 
 ## Output
 

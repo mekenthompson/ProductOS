@@ -5,12 +5,13 @@ title: Design
 # Design
 
 <!-- How does it work, and what should we challenge? Leave the how open where the solution space
-     allows it. Budget: about 1,500 words outside tables and Detail blocks; specs, field lists and
+     allows it. Budget: about 1,800 words on the surface (tables counted, Detail closed); specs, field lists and
      code paths go in Detail blocks. Every section opens with its takeaway in bold. -->
 
 > [!SUMMARY]
 > **This page answers:** how it works, and what we'd most like challenged.
 > **Read this if you're:** in design or engineering.
+> **Details Overview steps 3 and 4:** the MVP and what follows.
 >
 > - {{How it works, in one line}} ([How it works](#how-it-works-today-and-proposed))
 > - {{The decision we're least sure of}} ([Decisions to challenge](#decisions-to-challenge))

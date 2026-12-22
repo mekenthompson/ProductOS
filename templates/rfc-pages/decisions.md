@@ -4,12 +4,13 @@ title: Decisions
 
 # Decisions
 
-<!-- What's decided, what's open, and how will we know it worked? Budget: about 800 words
-     outside tables and Detail blocks. Open decisions come first. -->
+<!-- What's decided, what's open, and how will we know it worked? Budget: about 1,400 words
+     on the surface (tables counted, Detail closed). Open decisions come first. -->
 
 > [!SUMMARY]
 > **This page answers:** what's decided, what's still open, and how we'll know it worked.
 > **Read this if you're:** an approver.
+> **Details Overview step 6:** what we need.
 >
 > - {{How many are open, and the first one due}} ([Decision log](#decision-log))
 > - {{The headline measure and its target}} ([Success measures](#success-measures))

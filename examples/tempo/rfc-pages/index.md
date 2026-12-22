@@ -30,6 +30,8 @@ tracker: "TEMPO-412"
 ![Today: three calls, a stale spreadsheet and a collision](flow-today.svg "Today: the scheduler phones every site, builds a list that's already old, and books into a collision.")
 ![After: one view reads every site, and a check at booking catches a slot just taken](flow-after.svg "After: one view reads every site's current availability; the conflict check at booking catches a slot just taken.")
 
+**How we know.** Today comes from customer calls. After is proposed and not built ([sources](evidence.md#sources)).
+
 | Stat | Meaning |
 |---|---|
 | 3 calls → 0 | to fill a shift across three sites |

@@ -7,6 +7,7 @@ title: Screens
 > [!SUMMARY]
 > **This page answers:** what people will see, and where design should push back.
 > **Read this if you're:** in design or product.
+> **Details Overview steps 3 and 4:** the MVP and what follows.
 >
 > - The unified availability view carries the job: one grid of every location against one time axis ([its card](#how-to-read-these-screens))
 > - The smart default is today, all locations and the scheduler's usual shift length, so most people change nothing ([its card](#how-to-read-these-screens))
@@ -60,3 +61,12 @@ title: Screens
 | Smart default | Retry in the background. Clear the state when data returns. |
 | Interaction guidance | Make "unknown" look unlike both free and booked. Do not rely on colour alone. |
 | Worth challenging | Whether a long outage should push the scheduler to phone that site, and how. |
+
+## What each system sees
+
+**Nothing changes for other systems in the MVP.** The view is a screen for schedulers. No API field, webhook or agent tool is added or changed, and an integration that books into one location's calendar gets the same answers as today.
+
+| System | Asks | Gets back |
+|---|---|---|
+| A calendar integration | A booking at one location, as today | The same response as today |
+| The booking API | A slot that was just taken at the source | A conflict, as today. The new check runs before it, on the view only |

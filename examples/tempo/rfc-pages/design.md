@@ -7,6 +7,7 @@ title: Design
 > [!SUMMARY]
 > **This page answers:** how it works, and what we'd most like challenged.
 > **Read this if you're:** in design or engineering.
+> **Details Overview steps 3 and 4:** the MVP and what follows.
 >
 > - One view reads every location's availability for an operator, and booking checks for conflicts ([How it works](#how-it-works-today-and-proposed))
 > - Three choices to challenge; all are two-way doors ([Decisions to challenge](#decisions-to-challenge))
@@ -16,6 +17,10 @@ title: Design
 ## How it works, today and proposed
 
 **One view reads every location's availability for an operator, and booking checks the source.** How each part works now, and how it would work.
+
+![The system after the change: the scheduler asks one availability view, which reads each location's calendar; a location that doesn't answer shows as unknown; a conflict check asks the location again at booking](system.svg "After the change. The two dashed blue boxes are new and not built; how they are built is free to vary.")
+
+**How we know.** This case is fictional, so no code was read. In a real RFC this line names the repo, branch and commit behind every "checked in code" tag, and the date it was read. The [claim-by-claim list](evidence.md#assumptions-and-gaps) lives on Evidence.
 
 | Part | Today | Proposed |
 |---|---|---|

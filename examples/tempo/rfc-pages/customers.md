@@ -7,6 +7,7 @@ title: Customers
 > [!SUMMARY]
 > **This page answers:** who has this problem, how we know, and what they need.
 > **Read this if you're:** in product, sales, customer success or design.
+> **Details Overview steps 1 and 2:** the problem and the job.
 >
 > - A scheduler phones three sites to fill one shift, then collides with a local booking ([The problem](#the-problem-in-one-real-example))
 > - Three accounts asked; FitClub and BrightSmile call it a must-have ([Who asked](#who-asked-and-how-strongly))

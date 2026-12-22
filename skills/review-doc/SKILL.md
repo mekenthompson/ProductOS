@@ -74,7 +74,9 @@ Situation claims or an empty Deferrals table fails.
 
 **RFC page set:** review the markdown, never the rendered HTML, and read the
 pages as one proposal. Run `node tools/rfc-pages/build.mjs --check <folder>`
-first; every failure it prints is a finding. Then check what a machine cannot:
+first; every failure it prints is a finding. A warning is a prompt: it is a
+finding only when the author kept it without a reason a reader would accept.
+Then check what a machine cannot:
 
 - Each page can be read top-down and abandoned early: the summary box answers
   the page's question, each lede's bold sentence is a real conclusion (not a
@@ -110,6 +112,14 @@ first; every failure it prints is a finding. Then check what a machine cannot:
   estimates is a finding.
 - Every number on any page has a source ID on Evidence.
 - The page set links its Job Spec and does not restate or change the job.
+  With no Job Spec (`serves: none yet`) the verdict is REQUEST_CHANGES, not
+  BLOCK, when the gap is listed on Evidence and "What we need" asks who
+  writes it. It cannot reach APPROVE until the Job Spec exists or the
+  approver records accepting the gap. A `serves:` slug that points at nothing
+  is still a BLOCK.
+- A design that crosses an invariant is a BLOCK even when the page admits it.
+  Name the ruling that would clear it and who gives it, so the author takes
+  it to a person instead of iterating.
 
 Follow cited evidence to the specific answer. Flag broken or irrelevant
 references. Keep the decision, prediction and required checks explicit in

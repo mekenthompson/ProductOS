@@ -7,7 +7,8 @@ nav: Changelog
 
 <!-- What changed since the reader last looked, and whether they need to read again.
      One entry for every update people will see, newest first. A line or two each:
-     the diff is in the repo. Number versions from 1 at the first share. -->
+     the diff is in the repo. Number versions from 1 at the first share. Before the first
+     share, keep one row, "Draft", with no number. -->
 
 > [!SUMMARY]
 > **This page answers:** what's changed since I last read this, and do I need to read it again?

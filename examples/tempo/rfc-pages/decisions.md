@@ -7,6 +7,7 @@ title: Decisions
 > [!SUMMARY]
 > **This page answers:** what's decided, what's still open, and how we'll know it worked.
 > **Read this if you're:** an approver.
+> **Details Overview step 6:** what we need.
 >
 > - Three decisions are open and one is proposed; the first two are due 2026-02-19 ([Decision log](#decision-log))
 > - The headline measure is the reconciliation-free cross-location booking rate, from 30% to 80% ([Success measures](#success-measures))

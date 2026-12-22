@@ -286,3 +286,21 @@ table.beyond td:first-child { font-weight: 400; min-width: 200px; }
 @media (max-width: 600px) { .pager .pg-two { grid-template-columns: minmax(0, 1fr); } .pager .pg-next { order: -1; } .phases { grid-template-columns: minmax(0, 1fr); } .phase { grid-row: auto; grid-template-rows: none; } }
 @media (max-width: 820px) { .toc { margin: 0 -16px 20px; padding: 0 16px; } } /* toc bleed matches the page padding */
 @media print { .pager, .ps-all, .toc-count { display: none; } }
+
+/* Phones: a table row becomes a card with each cell under its column name, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  main .table-wrap { overflow-x: visible; border: 0; background: none; border-radius: 0; }
+  main .table-wrap table, main .table-wrap tbody, main .table-wrap tr, main .table-wrap td { display: block; width: auto; }
+  main .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main .table-wrap tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 12px; margin: 0 0 10px; background: var(--page); }
+  main .table-wrap td { border: 0; padding: 0; white-space: normal; min-width: 0; }
+  main .table-wrap td:empty { display: none; }
+  main .table-wrap td:first-child { font-weight: 700; font-size: 15.5px; }
+  main .table-wrap td[data-label] { margin-top: 8px; }
+  main .table-wrap td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+  main .table-wrap table.timeline td.bar { display: inline-flex; align-items: center; gap: 6px; margin: 8px 12px 0 0; padding: 0; }
+  main .table-wrap table.timeline td.bar::before { display: inline; margin: 0; }
+  main .table-wrap table.timeline td.bar span { display: inline-block; padding: 2px 8px; }
+}
+/* Diagrams are drawn on a light ground. In dark mode they keep it, as a card, so every line stays readable. */
+@media (prefers-color-scheme: dark) { figure img[src$=".svg"] { background: #fff; padding: 10px; border-radius: var(--radius); } }

@@ -7,6 +7,7 @@ title: Plan
 > [!SUMMARY]
 > **This page answers:** what ships when, how we'll know it works, and what could move the dates.
 > **Read this if you're:** in engineering, delivery or customer success.
+> **Details Overview steps 3 and 4:** the MVP and what follows.
 >
 > - Build finishes in week 3; private preview starts when the readiness check is all yes and FitClub agrees (D4) ([Phases and dates](#phases-and-dates))
 > - Each phase finishes on its own; we can stop after the MVP and leave five accounts running ([Phases on their own](#phases-on-their-own))
