@@ -30,6 +30,13 @@ The renderer builds the navigation, so every RFC behaves the same:
 - Every page ends with the previous page, the next page and the question the next page answers (its "This page answers" line), then every page as a numbered chip.
 - With two or more Detail blocks, the summary box gets one button that opens or closes them all. A link to anything inside a closed block opens it.
 
+## Opening one page from a link or a hub
+
+The Overview can send a reader straight to another page of the set:
+
+- **From a link:** end the Overview's link with `#page-` and the page's file name, such as `#page-plan`.
+- **From a hub page that embeds the set as a Claude artifact:** pass `input: { slug, input: { page: 'plan', id } }` to `embed.render`, with a new `id` for each click. Publish the set with a runtime contract (tested on 0.2.111). Don't use `#page-plan` in an embed: it opens, but about five seconds later.
+
 ## What the checker covers
 
 `--check` prints three kinds of line. `fail` stops the build. `warn` is a prompt: fix it, or keep it and say why. `info` reports every page's words on the surface (what a reader sees before opening anything, tables counted, Detail closed), whether or not a page is over budget, and how many links leave the set by URL. The checker can't follow those, so open each once.

@@ -673,6 +673,25 @@ const BUDGETS = { index: 1000, mvp: 900, customers: 1500, design: 1800, screens:
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
 const NAV_JS = fs.readFileSync(new URL('./rfc-pages.js', import.meta.url), 'utf8');
 
+// On the Overview only: open another page of the set from a link (index.html#page-plan), or from a hub page that
+// embeds the set as a Claude artifact and sends input { page: 'plan', id }. Each id counts once, so the Overview
+// tab still opens the Overview.
+const openPageScript = (files) => `<script type="module">
+const pages = ${JSON.stringify(files)};
+const go = (page) => { if (pages.includes(page)) location.replace(page + '.html'); };
+const linked = /^#page-([\\w-]+)$/.exec(location.hash);
+if (linked) go(linked[1]);
+else {
+  const embed = await window.claude?.use?.('embed');
+  const request = embed?.input?.();
+  if (request?.page && sessionStorage.getItem('hub-request') !== String(request.id)) {
+    sessionStorage.setItem('hub-request', String(request.id));
+    go(request.page);
+  }
+}
+</script>
+`;
+
 function build(srcDir, outDir, opts) {
   const ctx = { srcDir, repoRoot: path.resolve(opts.repoRoot || process.cwd()), outsideBase: opts.outsideBase, routes: opts.routes, servedAt: opts.servedAt };
   const r = makeRenderer(ctx);
@@ -725,7 +744,7 @@ function build(srcDir, outDir, opts) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${isIndex ? esc(index.title || data.title || 'RFC') : `${esc(data.title || p.label)} · ${esc(index.title || 'RFC')}`}</title>
+${isIndex && all.length > 1 ? openPageScript(all.filter((q) => q.file !== 'index').map((q) => q.file)) : ''}<title>${isIndex ? esc(index.title || data.title || 'RFC') : `${esc(data.title || p.label)} · ${esc(index.title || 'RFC')}`}</title>
 <meta name="description" content="${esc(about)}">
 <meta name="claude:search" content="${esc(about)}">
 <style>${BASE_CSS}\n${theme}</style>
