@@ -10,7 +10,8 @@ nav: Changelog
      the diff is in the repo. Number versions from 1 at the first share. Before the first
      share, keep one row, "Draft", with no number. On a rewrite of an RFC that has shared
      versions, the top row is "Draft (v11 when shared)" and the earlier versions fold into a
-     Detail block. Steps you had to skip go under "In the draft", on the surface. -->
+     Detail block. Steps you had to skip go under "In the draft", on the surface; they don't count towards
+     the budget. Keep the last few versions on the surface and fold the older ones. -->
 
 > [!SUMMARY]
 > **This page answers:** what's changed since I last read this, and do I need to read it again?

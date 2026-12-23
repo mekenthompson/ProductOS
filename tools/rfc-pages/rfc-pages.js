@@ -10,7 +10,10 @@
   // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
   function fitPages() {
     if (!pbtn) return;
-    tabs.classList.remove('compact');
+    tabs.classList.remove('compact', 'short-name', 'no-name');
+    // On a wide screen keep every page link in view: shorten the RFC's name, then drop it, before the links ever collapse.
+    var over = function () { return list.scrollWidth > list.clientWidth + 1; };
+    if (innerWidth > 760 && over()) { tabs.classList.add('short-name'); if (over()) tabs.classList.add('no-name'); }
     var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
     tabs.classList.toggle('compact', small);
     if (!small) setPages(false);

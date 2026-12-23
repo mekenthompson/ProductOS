@@ -68,8 +68,10 @@ occupied**. A heading with placeholder prose under it is a finding. Depth must
 match the stakes (a Quick Win answers in a line; a high-stakes doc expands),
 but the gates never disappear: a Job Spec with an empty `## Prove it`, a
 missing silent failure in Good / bad, or no Abandon signal fails regardless
-of stakes. An RFC with fewer than two evidenced struggling moments, or fewer
-than the four named user-failure modes, fails. A strategy with untagged
+of stakes. An RFC with fewer
+than the four named user-failure modes fails, and so does one with fewer than
+two evidenced struggling moments, unless the page says so and asks whether to
+go on: that is one `[RULING]`. A strategy with untagged
 Situation claims or an empty Deferrals table fails.
 
 **RFC page set:** review the markdown as the source, and read the pages as
@@ -135,6 +137,21 @@ Then check what a machine cannot:
   Design has at least one row guarding it.
 - Screens are proposals: each card has a smart default and a "worth
   challenging" line, and none prescribes a layout as a must.
+- Look at every picture as well as its caption. Each product shot shows a
+  real record with the real problem, the same one before and after, and
+  says how it was made (live, or the working example run on that record's
+  data). A sample record, a test account passed off as a customer, or a
+  picture that contradicts the sentence it supports is a CHANGE. So is a
+  "real example" heading over an illustrative case that isn't labelled, and
+  a phone drawing whose proof tags differ from its desktop twin. "No picture
+  yet", with the reason, is an honest answer.
+- On a rewrite, ask for the old RFC and run
+  `node tools/rfc-pages/inventory.mjs <old> <new>`. Anything readers used
+  that is neither carried over nor named on the Changelog is a CHANGE. The
+  tool matches words, so check a line before you report it.
+- A recorded ruling says what was ruled and no more: a question it only
+  half answers has a new open decision for the rest, and what isn't built or
+  recorded yet is said.
 - Every date on Plan names the gate that sets it. A date padded with build
   estimates is a finding.
 - Every number on any page has a source ID on Evidence.
@@ -179,7 +196,9 @@ Each layer has a working altitude, and leakage is the most common defect:
   implementation and it leaks.
 - **RFC:** the Solution Space describes an envelope (MUST / MUST NOT / free to
   vary), never a blueprint. Prescribed components, layouts, or data models are
-  findings.
+  findings. In a page set, Design's "Spec" section and the UI/UX page's
+  "What each system sees" hold contract facts on purpose (a field, a status,
+  an endpoint a caller relies on): that is their home, not a leak.
 - **Product Spec:** outcome altitude; runtime and architecture belong in docs/.
 - **Strategy:** funds jobs, does not restate them; pillars link to Job Specs
   rather than re-describing them.
@@ -249,6 +268,26 @@ author can't reach a person, the review ends at REQUEST_CHANGES with its
 rulings listed; that is a complete review, not a failed one. Say what you
 could not check (a link you couldn't open, a page you couldn't see rendered)
 under "Not checked".
+
+Count each thing once, so two reviews of one page give the same numbers:
+
+- **A gap the page admits is one ruling, not one per page.** `serves: none
+  yet`, an owner or approver that is "not set", and a decision the page says
+  nobody has recorded are each one `[RULING]`, however many pages repeat it.
+  An owner named with no source, and not marked as the author's reading, is
+  a `[CHANGE]`: a guess is worse than a gap.
+- **A crossed line splits in two.** When the page admits it crosses an
+  invariant but offers no way out, adding the ways out is a `[CHANGE]` for
+  the author; choosing between them is the `[RULING]`.
+- **With no Job Spec, there is no job line to check.** Don't ask for a quote
+  that can't exist. Check that the candidate job is named, linked to where it
+  is listed, and asked for in "What we need".
+- **A ruling's due point** is before the phase that crosses the line starts
+  building, or before that code merges where it is already written. A page
+  that sets it later is a `[CHANGE]`.
+- **A second review looks for what is wrong, not what could be better.** If
+  the first review's changes were made and nothing new is wrong, approve or
+  list only the rulings still open.
 
 ## Output
 

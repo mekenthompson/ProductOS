@@ -5,7 +5,7 @@ title: Evidence
 # Evidence
 
 <!-- Where does each claim come from? A reference page: keep the open part short (about 800
-     words on the surface, tables counted) and put the full source list and glossary in Detail blocks. -->
+     words on the surface, tables counted) and put the glossary in a Detail block; the source list is on References. -->
 
 > [!SUMMARY]
 > **This page answers:** where each claim comes from, and what we still need to check.
@@ -31,17 +31,4 @@ title: Evidence
 |---|---|---|
 | {{…}} | {{…}} | {{…}} |
 
-## Sources
-
-**{{The takeaway, e.g. "Twelve sources: interviews, tickets and two queries."}}** Every source the pages cite, with an ID the other pages use.
-
-> [!DETAIL] Detail: all sources
-> | ID | Claim it supports | Source | Date | Confidence |
-> |---|---|---|---|---|
-> | S1 | {{…}} | {{Interview, query, ticket}} | {{Date}} | {{High, Med, Low}} |
-
-## Related
-
-**The durable home of the job is the Job Spec.** Links up to the specs this RFC serves.
-
-- {{A link to the Job Spec}}: the durable job this RFC serves.
+<!-- Sources and Related live on References (references.md). Cite source IDs from there. -->

@@ -5,7 +5,10 @@ title: Decisions
 # Decisions
 
 <!-- What's decided, what's open, and how will we know it worked? Budget: about 1,400 words
-     on the surface (tables counted, Detail closed). Open decisions come first. -->
+     on the surface (tables counted, Detail closed). Open decisions come first.
+     A ruling keeps its ID. Record what was ruled and no more: the part it didn't answer becomes
+     a new open decision. A ruling with two sides keeps the question and the cost of each way in
+     its row, and the full case for each in a Detail block below the table. -->
 
 > [!SUMMARY]
 > **This page answers:** what's decided, what's still open, and how we'll know it worked.
@@ -22,7 +25,8 @@ title: Decisions
 
 | ID | Decision | Our recommendation | Owner | Due | Status |
 |---|---|---|---|---|---|
-| D1 | {{What needs deciding}} | {{…}} | {{Role}} | {{Date}} | [open] |
+| D1 | {{What needs deciding}} | {{…}} | {{Role}} | {{Date, or the event that needs the answer}} | [open] |
+| D2 | {{What was ruled, in the words used. Leaves open: D3. Not built yet.}} | {{…}} | {{Role who ruled}} | {{Date ruled}} | [decided] |
 
 ## Success measures
 

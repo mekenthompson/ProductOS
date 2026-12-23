@@ -37,8 +37,8 @@ tracker_link: "{{link to it}}"
 
 <!-- One real example, with its real cost: who has the problem, when, and what goes wrong.
      Open with a diagram drawn for this problem, today beside after: two SVG files beside this
-     page, one per panel, drawn top to bottom so they read on a phone. Tag every box as checked
-     in today's code, built in the working example, or not proven yet. When the mechanism reads
+     page, one per panel, drawn top to bottom so they read on a phone. Tag every box with how
+     you know it (the list is at the top of diagram.mjs). When the mechanism reads
      top to bottom, list the boxes in diagrams.json and run tools/rfc-pages/diagram.mjs; when
      the problem has another shape, draw that shape by hand to the same width and tags.
      ![Today: …](flow-today.svg "Today: the one claim this panel makes.")
@@ -131,7 +131,7 @@ tracker_link: "{{link to it}}"
 |---|---|---|---|
 | {{What the vision holds that this RFC does not commit to}} | {{The piece this RFC builds that it starts from}} | {{The vision, Job Spec or decision record, linked}} | {{The evidence that would earn it an RFC}} |
 
-{{Where the RFC and the vision disagree, say so in one line, link its row on Evidence, and raise it as an open decision on Decisions.}}
+{{Where the RFC and the vision disagree, say so in one line and cite the open decision that holds both sides.}}
 
 ## What we need
 

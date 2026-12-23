@@ -21,7 +21,7 @@ title: Screens
 
 ## How to read these screens
 
-**{{The takeaway, e.g. "Three screens; one is new, two gain a state."}}** These are proposals for design to test and challenge. Design owns the final layout and interaction; the [acceptance criteria](plan.md#acceptance-criteria) are what must hold. Figures in screenshots are illustrative.
+**{{The takeaway, e.g. "Three screens; one is new, two gain a state."}}** These are proposals for design to test and challenge. Design owns the final layout and interaction; the [acceptance criteria](plan.md#acceptance-criteria) are what must hold.
 
 | Screen | Status | Job it serves |
 |---|---|---|
@@ -29,8 +29,11 @@ title: Screens
 
 ### [proposed] {{Screen name}}
 
-<!-- An image on its own line becomes a figure: ![What the screen shows](screen.png "Caption: what to notice") -->
-{{Screenshot or wireframe, with a caption saying what to notice}}
+<!-- Show a real record that has the problem, the same one before and after. An image on its own
+     line becomes a figure; two on consecutive lines sit side by side:
+     ![What the live screen shows](before.png "1. Live product, date: what to notice")
+     ![What the working example shows](after.png "2. Working example on the same record: what to notice") -->
+{{The before and after pictures. When a real one can't be made yet, write "No picture yet" and what it would take.}}
 
 | | |
 |---|---|

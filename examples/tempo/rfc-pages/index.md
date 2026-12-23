@@ -31,7 +31,7 @@ tracker_link: "https://example.com/tempo/projects/TEMPO-412"
 ![Today: three calls, a stale spreadsheet and a collision](flow-today.svg "Today: the scheduler phones every site, builds a list that's already old, and books into a collision.")
 ![After: one view reads every site, and a check at booking catches a slot just taken](flow-after.svg "After: one view reads every site's current availability; the conflict check at booking catches a slot just taken.")
 
-**How we know.** Today comes from customer calls. After is proposed and not built ([sources](evidence.md#sources)).
+**How we know.** Today comes from customer calls. After is proposed and not built ([sources](references.md#sources)).
 
 | Stat | Meaning |
 |---|---|
@@ -136,6 +136,7 @@ tracker_link: "https://example.com/tempo/projects/TEMPO-412"
 | [Plan](plan.md) | What ships when, and how do we know it works? | Engineering, delivery |
 | [Decisions](decisions.md) | What's decided, and what's open? | Approvers |
 | [Evidence](evidence.md) | Where does each claim come from? | Anyone checking a claim |
+| [References](references.md) | What does this build on, and where is it? | Anyone after the earlier plan, the research, a ticket or the code |
 | [Changelog](changelog.md) | What changed since I last read this? | Anyone coming back |
 
 **The reference is the code:** no working example exists in this fictional case. When one does, its draft branches are listed on [Plan](plan.md#the-working-example).
