@@ -673,20 +673,33 @@ const BUDGETS = { index: 1000, mvp: 900, customers: 1500, design: 1800, screens:
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
 const NAV_JS = fs.readFileSync(new URL('./rfc-pages.js', import.meta.url), 'utf8');
 
-// On the Overview only: open another page of the set from a link (index.html#page-plan), or from a hub page that
-// embeds the set as a Claude artifact and sends input { page: 'plan', id }. Each id counts once, so the Overview
-// tab still opens the Overview.
-const openPageScript = (files) => `<script type="module">
-const pages = ${JSON.stringify(files)};
-const go = (page) => { if (pages.includes(page)) location.replace(page + '.html'); };
-const linked = /^#page-([\\w-]+)$/.exec(location.hash);
-if (linked) go(linked[1]);
-else {
+// On every page of a set, for a hub: a page that shows the set inside it as a Claude artifact. The hub can send
+// input { page, id, fit, menu }; the comment in the script says what each does. The styles it switches on are at the
+// end of rfc-pages.css. On its own link the Overview also opens a page from index.html#page-plan.
+const hubScript = (files, here) => `<script type="module" id="rfc-hub">
+/* A hub is a page that shows this set inside it as a Claude artifact. It can send input { page, id, fit, menu }:
+   page  open that page of the set. Each id counts once, so the Overview tab still opens the Overview.
+   fit   the hub does the scrolling, so follow this page's height and drop what needs this page to scroll.
+   menu  the hub shows the page menu, so hide this one.
+   Every page tells the hub which page it is, and the part of it a link asked for.
+   On its own link, index.html#page-plan opens a page too. */
+const PAGES = [${files.map((f) => `'${f}'`).join(', ')}], HERE = '${here}';
+const go = (page) => PAGES.includes(page) && page !== HERE && (location.replace(page + '.html'), true);
+const linked = HERE === 'index' && /^#page-([\\w-]+)$/.exec(location.hash);
+if (!(linked && go(linked[1]))) {
   const embed = await window.claude?.use?.('embed');
   const request = embed?.input?.();
-  if (request?.page && sessionStorage.getItem('hub-request') !== String(request.id)) {
-    sessionStorage.setItem('hub-request', String(request.id));
-    go(request.page);
+  const fresh = request && HERE === 'index' && request.page && sessionStorage.getItem('hub-request') !== String(request.id);
+  if (fresh) sessionStorage.setItem('hub-request', String(request.id));
+  if (request && !(fresh && go(request.page))) {
+    const root = document.documentElement;
+    if (request.fit) {
+      embed.fit?.(true);
+      root.classList.add('hub-scrolls');
+      addEventListener('click', (e) => { if (e.target.closest?.('.zl-t')) e.stopImmediatePropagation(); }, true);
+    }
+    if (request.menu) root.classList.add('hub-menu');
+    embed.emit?.({ page: HERE, anchor: location.hash.slice(1) });
   }
 }
 </script>
@@ -744,7 +757,7 @@ function build(srcDir, outDir, opts) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${isIndex && all.length > 1 ? openPageScript(all.filter((q) => q.file !== 'index').map((q) => q.file)) : ''}<title>${isIndex ? esc(index.title || data.title || 'RFC') : `${esc(data.title || p.label)} · ${esc(index.title || 'RFC')}`}</title>
+${all.length > 1 ? hubScript(all.filter((q) => q.file !== 'index').map((q) => q.file), p.file) : ''}<title>${isIndex ? esc(index.title || data.title || 'RFC') : `${esc(data.title || p.label)} · ${esc(index.title || 'RFC')}`}</title>
 <meta name="description" content="${esc(about)}">
 <meta name="claude:search" content="${esc(about)}">
 <style>${BASE_CSS}\n${theme}</style>

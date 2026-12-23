@@ -32,10 +32,18 @@ The renderer builds the navigation, so every RFC behaves the same:
 
 ## Opening one page from a link or a hub
 
-The Overview can send a reader straight to another page of the set:
+Every page of a set carries a short script for two cases:
 
 - **From a link:** end the Overview's link with `#page-` and the page's file name, such as `#page-plan`.
-- **From a hub page that embeds the set as a Claude artifact:** pass `input: { slug, input: { page: 'plan', id } }` to `embed.render`, with a new `id` for each click. Publish the set with a runtime contract (tested on 0.2.111). Don't use `#page-plan` in an embed: it opens, but about five seconds later.
+- **From a hub,** a page that shows the set inside it as a Claude artifact: pass `input: { slug, input: { … } }` to `embed.render`. Publish the set with a runtime contract (tested on 0.2.111). Don't use `#page-plan` in an embed: it opens, but about five seconds later.
+
+| Input | What the set does |
+|---|---|
+| `page: 'plan'`, `id` | Opens that page. Send a new `id` for each click. Each id counts once, so the set's own Overview tab still opens the Overview. |
+| `fit: true` | For a hub that does the scrolling, such as a phone layout. The page follows its own height, the section list stops tracking the scroll, and pictures no longer open full screen. |
+| `menu: true` | Hides the set's page bar, for a hub that shows its own page menu. |
+
+Each page then tells the hub where the reader is with `embed.emit({ page, anchor })`, which the hub hears in `onMessage`. A hub can use it to follow a reader who moves with the set's own Next link. A set built before this script went on every page stays silent, so a hub should fall back when it hears nothing.
 
 ## What the checker covers
 

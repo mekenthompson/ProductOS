@@ -310,3 +310,12 @@ table.beyond td:first-child { font-weight: 400; min-width: 200px; }
 }
 /* Diagrams are drawn on a light ground. In dark mode they keep it, as a card, so every line stays readable. */
 @media (prefers-color-scheme: dark) { figure img[src$=".svg"] { background: #fff; padding: 10px; border-radius: var(--radius); } }
+/* Inside a hub that does the scrolling (the rfc-hub script in each page's head switches these on), nothing here can
+   stay stuck or follow the scroll: the page bar goes when the hub shows its own menu, the section list stops tracking
+   the scroll, and pictures no longer open full screen. */
+html.hub-menu .tabs { display: none; }
+html.hub-scrolls, html.hub-menu { --tabsh: 0px !important; }
+html.hub-scrolls .toc-cur > span { display: none; }
+html.hub-scrolls .toc-cur::before { content: "On this page"; font-size: 15px; font-weight: 600; }
+html.hub-scrolls .toc.open a.on { background: none; color: var(--muted); font-weight: 400; }
+html.hub-scrolls .zl-t { cursor: auto; }
