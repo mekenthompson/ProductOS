@@ -292,7 +292,9 @@ Ask the user, with a recommendation:
 and nothing is defined, sized or scheduled, set the status to `Research` in
 either container. Write what is known: the problem, the vision outcome and job
 it ties to, how things work today, where they could be, and the ways forward,
-each marked as an option. Say on every page that nothing is locked in. The
+each marked as an option. A page set keeps every page and table the checker
+asks for: where a build time, a date or an owner isn't known, write `not set`
+and list it in "What we need". Say on every page that nothing is locked in. The
 page-set checker asks for an Important callout that says so, and the renderer
 repeats it in each page's header and footer. Leave out sizes, dates and owners
 nobody has given, and list them under what the RFC needs. A Research RFC is
@@ -327,7 +329,7 @@ Rules that hold while writing:
 
 ### A page set
 
-Copy the templates (seven pages, the changelog, and the optional MVP page) into a folder named with a kebab-case slug, next to
+Copy the templates (eleven pages; MVP and UI/UX are optional) into a folder named with a kebab-case slug, next to
 the Job Spec, and fill them. The sections are the RFC's, grouped for readers
 (see [Writing an RFC](../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages)).
 
@@ -345,8 +347,9 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   repeats the row.
   Keep each page near its budget of
   words on the surface: what a reader sees before opening anything, tables
-  included (Overview 1,000, Customers 1,500, Design 1,800, UI/UX 2,000, Plan
-  2,000, Decisions 1,400, Evidence 800, Changelog 600). A budget protects
+  included (Overview 1,000, Customers 1,500, Design 1,800, UI/UX 2,000, Working
+  example 900, Plan 2,000, Decisions 1,400, Evidence 800, References 800,
+  Changelog 600). A budget protects
   the reader's time, so it doesn't count what must never be squeezed out:
   captions off the Overview, the Changelog's "In the draft", and the
   Overview's Go deeper table. The checker warns past 5% over. Fold the working into Detail blocks before trimming
@@ -384,7 +387,7 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   in `diagrams.json` beside the markdown and run
   `node tools/rfc-pages/diagram.mjs <folder>`: it wraps the text and draws the
   proof tags (the top of that file has the format; Tempo's
-  [diagrams.json](../../examples/tempo/rfc-pages/diagrams.json) is a worked
+  [diagrams.json](https://github.com/mekenthompson/ProductOS/blob/main/examples/tempo/rfc-pages/diagrams.json) is a worked
   one). Draw any other shape by hand, as an SVG file beside the markdown on a
   light ground. Draw for a desktop: these pages are read on a laptop, and every
   picture and product screen is drawn, shot and checked at desktop width.

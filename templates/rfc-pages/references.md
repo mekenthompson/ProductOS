@@ -24,7 +24,7 @@ title: References
 
 | Reference | What it is | Standing | What this RFC takes from it, or leaves |
 |---|---|---|---|
-| {{[Title](link)}} | {{One line, with its date}} | {{Replaced by this RFC, still current, or not opened}} | {{…}} |
+| {{[Title](https://example.com)}} | {{One line, with its date}} | {{Replaced by this RFC, still current, or not opened}} | {{…}} |
 
 > [!DETAIL] Detail: where the earlier documents and this RFC differ
 > | Point | The earlier document | This RFC | Status |
@@ -37,7 +37,7 @@ title: References
 
 | Reference | What it is | Date | Used for |
 |---|---|---|---|
-| {{[Title](link)}} | {{Research, a walkthrough shown to a customer, a query}} | {{Date}} | {{The page or decision it supports}} |
+| {{[Title](https://example.com)}} | {{Research, a walkthrough shown to a customer, a query}} | {{Date}} | {{The page or decision it supports}} |
 
 ## Tracker
 

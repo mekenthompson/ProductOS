@@ -199,6 +199,11 @@ Each layer has a working altitude, and leakage is the most common defect:
   findings. In a page set, Design's "Spec" section and the UI/UX page's
   "What each system sees" hold contract facts on purpose (a field, a status,
   an endpoint a caller relies on): that is their home, not a leak.
+- **A Research RFC:** early thinking that nobody approves. Review it for
+  clarity: the problem, the job it ties to, how things work today, and each
+  way forward marked as an option. `not set` for a size, a date or an owner
+  is honest, not a finding, when "What we need" asks for it. A page that
+  doesn't say nothing is locked in, or one that reads as decided, is.
 - **Product Spec:** outcome altitude; runtime and architecture belong in docs/.
 - **Strategy:** funds jobs, does not restate them; pillars link to Job Specs
   rather than re-describing them.

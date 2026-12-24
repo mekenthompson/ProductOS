@@ -25,7 +25,7 @@
  * Conventions on top of plain markdown (all still read as plain markdown):
  *   - Frontmatter on index.md carries the RFC Status fields: title, headline, status, owner,
  *     approver, approval_date, advances, serves, serves_link, tracker, tracker_link, footer.
- *     status is Research, Draft, In review or Approved. Research is early thinking: every page
+ *     status is Research, Draft, In review, Approved, Building, Shipped or Archived. Research is early thinking: every page
  *     must say nothing is locked in, and the renderer says so in each page's header and footer.
  *     Other pages need only `title`.
  *   - A table whose first header cell is "Tile" renders as summary tiles (Tile | Answer | Detail).
@@ -106,6 +106,9 @@ const shown = (abs) => { const r = path.relative(process.cwd(), abs) || '.'; ret
 const UNSET = /\b(not (yet )?(set|named|stated|dated|known|recorded)|unknown|tbc|tbd)\b|^none\b|^[?–—-]?$/i;
 // Research: the stage before Draft. Nothing is defined, approved, sized or scheduled yet.
 const isResearch = (status) => /^research$/i.test(String(status || '').trim());
+const STATUSES = ['Research', 'Draft', 'In review', 'Approved', 'Building', 'Shipped', 'Archived'];
+// The line under a table's header: one or more dashes per column, as GitHub reads it. One test for the renderer and the checker.
+const isTableSep = (s) => /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(s || '');
 // The tables the renderer draws as something else. Matched on their columns, so an ordinary table that happens to
 // start with "Flow" or "Role" keeps every column.
 const isFlow = (head) => head.length === 3 && /^flow$/i.test(head[0]) && /^today\b/i.test(head[1]) && /^after\b/i.test(head[2]);
@@ -122,6 +125,7 @@ const FAILURE_TYPES = ['hard', 'soft', 'silent', 'adoption'];
 const stripComments = (s) => s.replace(/<!--[\s\S]*?-->/g, '');
 
 function parseFrontmatter(text) {
+  text = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n'); // a BOM or Windows line ends change no rule
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return { data: {}, body: text };
   const data = {};
@@ -248,7 +252,9 @@ function makeRenderer(ctx) {
       }
       return html + (ordered ? '</ol>' : '</ul>');
     }
-    return walk(lines[0].indent);
+    let html = '';
+    while (i < lines.length) html += walk(lines[i].indent); // a first item indented more than the rest starts its own list; nothing is dropped
+    return html;
   }
 
   function blocks(md) {
@@ -256,7 +262,6 @@ function makeRenderer(ctx) {
     const out = [];
     const toc = [];
     let i = 0;
-    const isTableSep = (s) => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(s || '');
     const listRe = /^(\s*)([-*]|\d+[.)])\s+(.*)$/;
     while (i < L.length) {
       const line = L[i];
@@ -327,6 +332,7 @@ function makeRenderer(ctx) {
       }
       const buf = [];
       while (i < L.length && L[i].trim() && !/^(#{1,6}\s|```|\s*>|\s*\|)/.test(L[i]) && !listRe.test(L[i])) buf.push(L[i++].trim());
+      if (!buf.length) buf.push(L[i++].trim()); // a line no block took (a "|" line that isn't a table): keep it as text and move on
       out.push(`<p>${inline(buf.join(' '))}</p>`);
     }
     return { html: out.join('\n'), toc };
@@ -360,6 +366,21 @@ function surfaceWords(body, captions = false) {
     .split(/\s+/).filter(Boolean).length;
 }
 
+// The Important callouts a reader sees without opening anything: each starts its own blockquote, outside code fences.
+// Read as the renderer reads them, so a callout glued under the summary box, folded in a Detail block or shown as code doesn't count.
+function importantCallouts(body) {
+  const L = body.replace(/^```[\s\S]*?^```/gm, '').split(/\r?\n/);
+  const found = [];
+  for (let i = 0; i < L.length; i++) {
+    if (!/^\s*>/.test(L[i])) continue;
+    const buf = [];
+    while (i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ''));
+    if (/^\[!IMPORTANT\]/i.test(buf[0])) found.push(buf.join(' ').replace(/[*_`]/g, '').replace(/\s+/g, ' '));
+  }
+  return found;
+}
+const LOCKED = /nothing (here )?is locked in/i;
+
 // The anchors a page offers: one per heading, built as the renderer builds them (status badge left out).
 function anchorsIn(body) {
   const ids = new Set();
@@ -383,7 +404,7 @@ function tablesIn(body) {
   const L = body.split(/\r?\n/);
   const res = [];
   for (let i = 0; i < L.length; i++) {
-    if (/^\s*\|/.test(L[i]) && /^\s*\|?\s*:?-{3,}/.test(L[i + 1] || '')) {
+    if (/^\s*\|/.test(L[i]) && isTableSep(L[i + 1])) {
       const rows = [];
       while (i < L.length && /^\s*\|/.test(L[i])) rows.push(splitRow(L[i++]));
       res.push({ head: rows[0].map((c) => c.toLowerCase()), body: rows.slice(2) });
@@ -428,6 +449,11 @@ export function check(srcDir) {
   // Research is the stage before Draft: early thinking that others can already open.
   const research = files.has('index.md') && isResearch(parseFrontmatter(fs.readFileSync(path.join(srcDir, 'index.md'), 'utf8')).data.status);
   const waiting = new Set();
+  // A reader can land on any page of a research-stage RFC, so every page says how far along it is, extra pages too.
+  if (research) for (const f of [...files].filter((x) => x.endsWith('.md')).sort()) {
+    const said = importantCallouts(stripComments(parseFrontmatter(fs.readFileSync(path.join(srcDir, f), 'utf8')).body));
+    if (!said.some((c) => LOCKED.test(c))) errors.push(`${f}: the RFC's status is Research, so this page needs a "> [!IMPORTANT]" callout that says nothing is locked in, for example "**Research: nothing is locked in.** This is early thinking, not a proposal ready for review." Start it on its own line after a blank line, outside any Detail block or code fence. A reader can land on any page.`);
+  }
   let acRows = null;
   let outside = 0;
   for (const p of PAGES) {
@@ -445,11 +471,11 @@ export function check(srcDir) {
     const h2 = [...body.matchAll(/^##\s+(.*?)\s*$/gm)].map((m) => m[1].replace(/^\[[^\]]+\]\s*/, '').toLowerCase());
     const moved = p.file === 'evidence' && files.has('references.md') ? ['sources', 'related'] : [];
     for (const need of p.headings) if (!moved.includes(need.toLowerCase()) && !h2.includes(need.toLowerCase())) errors.push(`${p.file}.md: missing the "## ${need}" section.`);
-    if (/\{\{[^}]*\}\}/.test(body)) errors.push(`${p.file}.md: a {{placeholder}} is still unfilled.`);
+    if (/\{\{[^}]*\}\}/.test(body) || Object.values(data).some((v) => /\{\{[^}]*\}\}/.test(String(v)))) errors.push(`${p.file}.md: a {{placeholder}} is still unfilled.`);
     for (const m of body.matchAll(/\]\(([^)\s]+)/g)) {
       const [href, hash] = m[1].split('#');
       if (/^(https?:|mailto:|\/)/.test(href)) { if (/^https?:/.test(href)) outside++; continue; }
-      if (href && !fs.existsSync(path.resolve(srcDir, href))) { errors.push(`${p.file}.md: link target not found: ${m[1]}`); continue; }
+      if (href && (!fs.existsSync(path.resolve(srcDir, href)) || (!/[\\/]/.test(href) && !files.has(href)))) { errors.push(`${p.file}.md: link target not found: ${m[1]}${!/[\\/]/.test(href) && fs.existsSync(path.resolve(srcDir, href)) ? ' (the file name differs in upper and lower case)' : ''}`); continue; }
       // A link to a section must land on a heading. Anchors are the heading in lower case with hyphens, without its status badge.
       const target = href || `${p.file}.md`;
       if (hash && anchors[target] && !anchors[target].has(hash)) errors.push(`${p.file}.md: link anchor not found: ${m[1]}. Anchors come from headings: lower case, hyphens, no punctuation, no status badge ("## [open] Decision log" is #decision-log).`);
@@ -497,8 +523,6 @@ export function check(srcDir) {
     if (nums.length > 1 && slip >= 0) warn.push(`${p.file}.md: caption numbers run ${nums.slice(0, slip + 1).join(', ')}, so number ${slip + 1} is out of order. Number a page's pictures from 1, in the order a reader meets them.`);
     // A timeline wider than the page scrolls sideways on a desktop.
     for (const t of allTables) if (t.head[0] === 'timeline' && t.head.length > 8) warn.push(`${p.file}.md: the timeline has ${t.head.length - 1} time columns; more than seven scrolls sideways on a desktop. Group weeks ("Weeks 5 to 8") until it fits.`);
-    // A reader can land on any page of a research-stage RFC, so each page says how far along it is.
-    if (research && !(body.match(/^>\s*\[!IMPORTANT\][^\n]*(?:\n>[^\n]*)*/gim) || []).some((c) => /nothing (here )?is locked in/i.test(c))) errors.push(`${p.file}.md: the RFC's status is Research, so this page needs a "> [!IMPORTANT]" callout that says nothing is locked in, for example "**Research: nothing is locked in.** This is early thinking, not a proposal ready for review." A reader can land on any page.`);
     // Every page opens with its summary: "This page answers", "Read this if", then 3-5 key points.
     const firstBlock = body.replace(/^#\s.*$/m, '').trim();
     if (!/^>\s*\[!SUMMARY\]/i.test(firstBlock)) errors.push(`${p.file}.md: open the page with a "> [!SUMMARY]" box: what the page answers, who should read it, and 3-5 key points.`);
@@ -538,7 +562,9 @@ export function check(srcDir) {
     if (p.file === 'index') {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
-      if (data.status && !/^(research|draft|in review)$/i.test(data.status.trim()) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
+      if (data.status && !STATUSES.some((x) => x.toLowerCase() === data.status.trim().toLowerCase())) errors.push(`index.md: "status" is "${data.status}". Use one of ${STATUSES.join(', ')}, with nothing after it.`);
+      else if (data.status && !/^(research|draft|in review)$/i.test(data.status.trim()) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
+      if (isResearch(data.status) && data.approval_date) errors.push('index.md: a Research RFC has no "approval_date", because nothing in it is approved. Remove the date, or move the status on.');
       for (const f of ['owner', 'approver']) if (UNSET.test(data[f] || 'x') && asks[f]) waiting.add(`an ${f}`);
       else if (UNSET.test(data[f] || 'x')) warn.push(`index.md: "${f}" is "${data[f]}". The RFC can be drafted and reviewed, but it cannot be approved until a role is named: ask for it in "What we need".`);
       if (data.tracker && !UNSET.test(data.tracker) && !data.tracker_link) warn.push('index.md: frontmatter has "tracker" but no "tracker_link". Link the project or parent issue so a reader can open it.');
@@ -790,7 +816,7 @@ ${all.length > 1 ? hubScript(all.filter((q) => q.file !== 'index').map((q) => q.
 ${header}
 <main class="wrap">${tocHtml}<article>${html}</article></main>
 ${pager}
-<footer class="wrap"><p>${index.footer ? esc(index.footer) + ' · ' : ''}${research && !/research/i.test(index.footer || '') ? 'Research: early thinking, nothing locked in · ' : ''}Rendered from <code>${esc(p.file)}.md</code>. Edit the markdown, not this page.</p></footer>
+<footer class="wrap"><p>${index.footer ? esc(index.footer) + ' · ' : ''}${research && !/nothing (is )?locked in/i.test(index.footer || '') ? 'Research: early thinking, nothing locked in · ' : ''}Rendered from <code>${esc(p.file)}.md</code>. Edit the markdown, not this page.</p></footer>
 <script>${NAV_JS}</script>
 </body>
 </html>
@@ -798,7 +824,7 @@ ${pager}
     fs.writeFileSync(path.join(outDir, `${p.file}.html`), page);
   }
   for (const f of fs.readdirSync(srcDir)) {
-    if (f.endsWith('.md') || f.startsWith('.') || f === 'diagrams.json' || f === 'diagrams.py') continue; // diagrams.json and diagrams.py are the drawings' source, not page assets
+    if (f.endsWith('.md') || f.startsWith('.') || f === 'diagrams.json' || f.endsWith('.py') || f === '__pycache__') continue; // diagrams.json and the Python that draws the pictures are their source, not page assets
     const from = path.join(srcDir, f);
     if (fs.statSync(from).isFile()) fs.copyFileSync(from, path.join(outDir, f));
     // A folder beside the pages holds reference files (a branch's diff): copied as it is.

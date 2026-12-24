@@ -167,12 +167,14 @@ tracker_link: "{{link to it}}"
 | Page | What it answers | Read it if you're |
 |---|---|---|
 | [Customers](customers.md) | Who has this problem, and how do we know? | Product, sales, customer success |
+| [MVP](mvp.md) | What does the first account need, and what is the least that meets it? | Sales, customer success |
 | [Design](design.md) | How does it work, and what should we challenge? | Engineering, design |
 | [UI/UX](screens.md) | What will people see? | Design, product |
 | [Working example](example.md) | Which code sits behind each screen, and what can engineering replace? | Engineering |
 | [Plan](plan.md) | What ships when, and how do we know it works? | Engineering, delivery |
 | [Decisions](decisions.md) | What's decided, and what's open? | Approvers |
 | [Evidence](evidence.md) | Where does each claim come from? | Anyone checking a claim |
+| [References](references.md) | What does this build on, and where is it? | Anyone after the earlier plan, the research, a ticket or the code |
 | [Changelog](changelog.md) | What changed since I last read this? | Anyone coming back |
 
 **The reference is the code:** {{the working example's working branches, listed on [Working example](example.md), and this RFC's markdown}}.

@@ -112,13 +112,14 @@ function rewriteTarget(target, srcRelDir) {
   return routeFor(resolvedSrc) + hashPart;
 }
 
-const ALERT_TYPE = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'note', WARNING: 'caution', CAUTION: 'caution' };
+// SUMMARY and DETAIL are the RFC page sets' own boxes: here they read as notes, so their markers never print.
+const ALERT_TYPE = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'note', WARNING: 'caution', CAUTION: 'caution', SUMMARY: 'note', DETAIL: 'note' };
 // Matches the marker at the very start of the blockquote's first text node.
 // Lazy continuation means the marker can be followed, on the same text node
 // or the same paragraph, by the rest of the alert body (no blank line
 // between `> [!NOTE]` and the following `> ...` lines), so we only anchor
 // on the start and strip whatever whitespace/newline follows the marker.
-const ALERT_RE = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i;
+const ALERT_RE = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|SUMMARY|DETAIL)\]\s*/i;
 
 function alertsToAsides(tree) {
   visit(tree, 'blockquote', (node, index, parent) => {
