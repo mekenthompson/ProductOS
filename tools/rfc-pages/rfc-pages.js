@@ -1,5 +1,5 @@
-/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
-   "All pages" button where they don't fit (every phone), and on phones the section list becomes a
+/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs wrap on a desktop and become one
+   "All pages" button on a phone, and on phones the section list becomes a
    "you are here" menu under them. */
 (function () {
   var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
@@ -7,14 +7,15 @@
   function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
   var pages = tabs ? [].slice.call(tabs.querySelectorAll('a')) : [], list = null, pbtn = null;
   function setPages(o) { if (!pbtn) return; tabs.classList.toggle('open', o); pbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-  // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
+  // Tabs that don't fit would scroll out of sight, so measure whether they do.
   function fitPages() {
     if (!pbtn) return;
-    tabs.classList.remove('compact', 'short-name', 'no-name');
-    // On a wide screen keep every page link in view: shorten the RFC's name, then drop it, before the links ever collapse.
+    tabs.classList.remove('compact', 'short-name', 'no-name', 'tight', 'wraps');
+    // Only a phone gets the button. On a desktop, however narrow the window, every page link stays in view:
+    // shorten the RFC's name, drop it, tighten the links, then wrap them onto a second row.
+    var small = innerWidth <= 480 || (innerWidth <= 760 && matchMedia('(pointer: coarse)').matches);
     var over = function () { return list.scrollWidth > list.clientWidth + 1; };
-    if (innerWidth > 760 && over()) { tabs.classList.add('short-name'); if (over()) tabs.classList.add('no-name'); }
-    var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
+    if (!small) ['short-name', 'no-name', 'tight', 'wraps'].forEach(function (c) { if (over()) tabs.classList.add(c); });
     tabs.classList.toggle('compact', small);
     if (!small) setPages(false);
   }

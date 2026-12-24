@@ -77,7 +77,11 @@ pre code { background: none; padding: 0; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 .tabs-list { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .tabs-cur { display: none; }
-/* Tabs that don't fit (every phone) become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
+/* On a desktop the tabs never fold away: they tighten, then wrap onto a second row. rfc-pages.js sets .tight and .wraps. */
+.tabs.tight .tabs-list a { padding-left: 8px; padding-right: 8px; font-size: 14px; }
+.tabs.wraps .tabs-list { flex-wrap: wrap; overflow: visible; }
+.tabs.wraps .tabs-list a { padding-top: 6px; padding-bottom: 6px; }
+/* On a phone they become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
 .tabs.compact .wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .tabs.compact .tabs-cur { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .tabs-cur .pw { min-width: 0; }
@@ -402,8 +406,8 @@ html.hub-scrolls .zl-t { cursor: auto; }
 <ol class="pg-all" aria-label="All pages"><li><a href="index.html" aria-current="page"><i>1</i>Overview</a></li><li><a href="customers.html"><i>2</i>Customers</a></li><li><a href="design.html"><i>3</i>Design</a></li><li><a href="screens.html"><i>4</i>UI/UX</a></li><li><a href="example.html"><i>5</i>Working example</a></li><li><a href="plan.html"><i>6</i>Plan</a></li><li><a href="decisions.html"><i>7</i>Decisions</a></li><li><a href="evidence.html"><i>8</i>Evidence</a></li><li><a href="references.html"><i>9</i>References</a></li><li><a href="changelog.html"><i>10</i>Changelog</a></li></ol>
 </div></nav>
 <footer class="wrap"><p>Rendered from <code>index.md</code>. Edit the markdown, not this page.</p></footer>
-<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
-   "All pages" button where they don't fit (every phone), and on phones the section list becomes a
+<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs wrap on a desktop and become one
+   "All pages" button on a phone, and on phones the section list becomes a
    "you are here" menu under them. */
 (function () {
   var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
@@ -411,14 +415,15 @@ html.hub-scrolls .zl-t { cursor: auto; }
   function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
   var pages = tabs ? [].slice.call(tabs.querySelectorAll('a')) : [], list = null, pbtn = null;
   function setPages(o) { if (!pbtn) return; tabs.classList.toggle('open', o); pbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-  // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
+  // Tabs that don't fit would scroll out of sight, so measure whether they do.
   function fitPages() {
     if (!pbtn) return;
-    tabs.classList.remove('compact', 'short-name', 'no-name');
-    // On a wide screen keep every page link in view: shorten the RFC's name, then drop it, before the links ever collapse.
+    tabs.classList.remove('compact', 'short-name', 'no-name', 'tight', 'wraps');
+    // Only a phone gets the button. On a desktop, however narrow the window, every page link stays in view:
+    // shorten the RFC's name, drop it, tighten the links, then wrap them onto a second row.
+    var small = innerWidth <= 480 || (innerWidth <= 760 && matchMedia('(pointer: coarse)').matches);
     var over = function () { return list.scrollWidth > list.clientWidth + 1; };
-    if (innerWidth > 760 && over()) { tabs.classList.add('short-name'); if (over()) tabs.classList.add('no-name'); }
-    var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
+    if (!small) ['short-name', 'no-name', 'tight', 'wraps'].forEach(function (c) { if (over()) tabs.classList.add(c); });
     tabs.classList.toggle('compact', small);
     if (!small) setPages(false);
   }

@@ -27,6 +27,7 @@ node tools/rfc-pages/build.mjs <src> <out> --theme brand.css
 The renderer builds the navigation, so every RFC behaves the same:
 
 - The header and the page menu say which page this is of how many.
+- On a desktop the page menu shows every page. When the links don't fit, they tighten, then wrap onto a second row. Only a phone gets one "All pages" button.
 - The section list highlights the section in view and counts it ("Section 3 of 6").
 - Every page ends with the previous page, the next page and the question the next page answers (its "This page answers" line), then every page as a numbered chip.
 - With two or more Detail blocks, the summary box gets one button that opens or closes them all. A link to anything inside a closed block opens it.
