@@ -18,6 +18,7 @@ node tools/rfc-pages/build.mjs <src> <out> --theme brand.css
 |---|---|---|
 | `build.mjs` | Checks the markdown and renders the pages | Node |
 | `diagram.mjs` | Draws diagrams from a list of boxes, and adds a proof strip to one drawn elsewhere | Node |
+| `diagram-set/kit.py` | Draws the five pictures every Design page shares: the system today and proposed, the journey, what we store, and the states | Python 3; Pillow for measured text |
 | `inventory.mjs` | On a rewrite, lists what the old RFC carries and what the new one hasn't accounted for | Node |
 | `browser-test.mjs` | Checks every label fits its box, and walks the rendered pages at desktop and phone width | Playwright and Chrome |
 
@@ -86,6 +87,8 @@ node tools/rfc-pages/diagram.mjs <src-dir> [--accent "#hex"] [--font "family"]
 It reads `<src-dir>/diagrams.json` and writes one SVG file per diagram beside it. Each box says what it is and how you know: `code` (checked in code), `seen` (seen on a live screen, with the date, or "date not recorded"), `built` (built in the working example), `data` (counted in our data, with the date), `public` (from a public page, with the date), `test` (running in test, not live), `unproven` (not proven yet, drawn dashed) or `vision` (no date, size or RFC yet). A box with no proof is refused; only a panel's last box, its result, may go without. A `date` prints after any proof, so an inherited check can say "18/12/2026, not re-read". A `row` puts two to four small boxes side by side for a fan-out. The format is at the top of the file, and [Tempo's diagrams.json](../../examples/tempo/rfc-pages/diagrams.json) is a worked one.
 
 For a picture drawn some other way, a `stamp` entry adds its proof tags as a strip beneath it and leaves the drawing alone.
+
+`diagram-set/kit.py` draws the set a team's RFCs share, 960 wide, for a desktop: `lanes()` for the system today and proposed, `journey()`, `data()` for what we store and `states()`. Write the calls in a `diagrams.py` beside the markdown (the renderer leaves that file out of the pages) and run it; [Tempo's](../../examples/tempo/rfc-pages/diagrams.py) is a worked one. `kit.theme(accent, soft, font)` applies your brand. Then run the label check below on the folder.
 
 ```
 node tools/rfc-pages/browser-test.mjs labels <src-dir> [--webfont "Your Font"] [--shots <dir>]

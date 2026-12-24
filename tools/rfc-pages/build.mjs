@@ -788,7 +788,7 @@ ${pager}
     fs.writeFileSync(path.join(outDir, `${p.file}.html`), page);
   }
   for (const f of fs.readdirSync(srcDir)) {
-    if (f.endsWith('.md') || f.startsWith('.') || f === 'diagrams.json') continue; // diagrams.json is the drawing's source, not a page asset
+    if (f.endsWith('.md') || f.startsWith('.') || f === 'diagrams.json' || f === 'diagrams.py') continue; // diagrams.json and diagrams.py are the drawings' source, not page assets
     const from = path.join(srcDir, f);
     if (fs.statSync(from).isFile()) fs.copyFileSync(from, path.join(outDir, f));
     // A folder beside the pages holds reference files (a branch's diff): copied as it is.

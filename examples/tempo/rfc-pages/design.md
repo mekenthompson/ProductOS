@@ -18,7 +18,9 @@ title: Design
 
 **One view reads every location's availability for an operator, and booking checks the source.** How each part works now, and how it would work.
 
-![The system after the change: the scheduler asks one availability view, which reads each location's calendar; a location that doesn't answer shows as unknown; a conflict check asks the location again at booking](system.svg "After the change. The two dashed blue boxes are new and not built; how they are built is free to vary.")
+![The system today: the scheduler opens one location's calendar, phones the other sites, phones again to confirm, then books from a single location's calendar; nothing checks the source at the moment of booking](system-today.svg "1. Today. Three problems, numbered where they happen.")
+
+![The system proposed: the scheduler opens one availability view, which reads every location for one operator; a location that doesn't answer shows as unknown; booking asks the location again](system-proposed.svg "2. Proposed. The same parts in the same places. The three dashed boxes are new and not built; how they are built is free to vary.")
 
 **How we know.** This case is fictional, so no code was read. In a real RFC this line names the repo, branch and commit behind every "checked in code" tag, and the date it was read. The [claim-by-claim list](evidence.md#assumptions-and-gaps) lives on Evidence.
 
@@ -29,6 +31,18 @@ title: Design
 | A location with no data | Not applicable. The scheduler sees one site. | Shown as "unknown". Never shown as free. |
 | Scope | Per location, per operator. | Per operator, enforced server-side. No cross-operator view. |
 | Single-location accounts | The calendar. | The calendar. Nothing changes. |
+
+**The same shift, for the scheduler.** What they do, what the screen shows and what runs behind it, today and proposed.
+
+![The journey today: to fill one shift across three sites the scheduler opens one location's calendar, phones the other sites, phones to confirm and books; a collision shows up later](journey-today.svg "3. Today. Three calls to fill one shift, and still a double-booking.")
+
+![The journey proposed: the scheduler opens the availability view, selects a free cell and books with no call; a location with no data shows as unknown; a slot just taken is refused](journey-proposed.svg "4. Proposed. Each screen box names its card on UI/UX. Dashed boxes are mock-ups.")
+
+**The states of a cell.** A free cell is checked against its location when the scheduler books it.
+
+![The states of a cell in the availability view: free, checked at booking, then booked or refused; a cell can also be booked already, or unknown when its location doesn't answer](states.svg "5. Proposed. An unknown cell never shows as free.")
+
+**No "what we store" picture.** How availability is held (push, pull or a materialised view) is free to vary, so there is no record to draw yet. These five are the [shared set](../../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages), drawn by `diagrams.py`, beside this page's markdown.
 
 > [!DETAIL] Detail: the solution space
 > **The solution must:**

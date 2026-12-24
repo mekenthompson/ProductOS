@@ -12,3 +12,6 @@ npm-debug.log*
 # templates/, examples/, skills/, pm-playbook/, AGENTS.md) plus the
 # hand-written homepage (index.mdx). All of those are tracked; nothing under
 # src/content/docs/ is generated anymore.
+
+# Python bytecode from tools/rfc-pages/diagram-set
+__pycache__/

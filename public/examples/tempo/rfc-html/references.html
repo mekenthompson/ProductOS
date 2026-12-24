@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" id="rfc-hub">
+/* A hub is a page that shows this set inside it as a Claude artifact. It can send input { page, id, fit, menu }:
+   page  open that page of the set. Each id counts once, so the Overview tab still opens the Overview.
+   fit   the hub does the scrolling, so follow this page's height and drop what needs this page to scroll.
+   menu  the hub shows the page menu, so hide this one.
+   Every page tells the hub which page it is, and the part of it a link asked for.
+   On its own link, index.html#page-plan opens a page too. */
+const PAGES = ['customers', 'design', 'screens', 'example', 'plan', 'decisions', 'evidence', 'references', 'changelog'], HERE = 'references';
+const go = (page) => PAGES.includes(page) && page !== HERE && (location.replace(page + '.html'), true);
+const linked = HERE === 'index' && /^#page-([\w-]+)$/.exec(location.hash);
+if (!(linked && go(linked[1]))) {
+  const embed = await window.claude?.use?.('embed');
+  const request = embed?.input?.();
+  const fresh = request && HERE === 'index' && request.page && sessionStorage.getItem('hub-request') !== String(request.id);
+  if (fresh) sessionStorage.setItem('hub-request', String(request.id));
+  if (request && !(fresh && go(request.page))) {
+    const root = document.documentElement;
+    if (request.fit) {
+      embed.fit?.(true);
+      root.classList.add('hub-scrolls');
+      addEventListener('click', (e) => { if (e.target.closest?.('.zl-t')) e.stopImmediatePropagation(); }, true);
+    }
+    if (request.menu) root.classList.add('hub-menu');
+    embed.emit?.({ page: HERE, anchor: location.hash.slice(1) });
+  }
+}
+</script>
+<title>References · Tempo: one view of everyone's free time</title>
+<meta name="description" content="Tempo: one view of everyone's free time is a product RFC (a request for comments, or product spec). This is its References page: What this RFC builds on, what it replaces, and where to open each thing. One of 10 linked pages with diagrams, tables and sections that open for detail.">
+<meta name="claude:search" content="Tempo: one view of everyone's free time is a product RFC (a request for comments, or product spec). This is its References page: What this RFC builds on, what it replaces, and where to open each thing. One of 10 linked pages with diagrams, tables and sections that open for detail.">
+<style>/* RFC page set: base styles. Override the variables in a --theme file for your brand. */
+:root {
+  --accent: #1466f8;
+  --accent-deep: #0b2b6b;
+  --accent-soft: #dce8ff;
+  --ink: #0b1120;
+  --muted: #4a5468;
+  --line: #dde3ee;
+  --surface: #f4f6fb;
+  --page: #ffffff;
+  --hero-ink: #ffffff;
+  --ok: #1f7a4d; --ok-soft: #dff3e8;
+  --warn: #8a5a00; --warn-soft: #fff1d6;
+  --off: #4a5468; --off-soft: #e8ecf3;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #9ec0ff; --accent-deep: #0a1f52; --accent-soft: #14264d;
+    --ink: #e8edf7; --muted: #a9b3c6; --line: #2a3447; --surface: #151b27; --page: #0e131d;
+    --ok: #7ad3a3; --ok-soft: #12321f; --warn: #f2c66b; --warn-soft: #3a2c0c; --off: #a9b3c6; --off-soft: #222b3b;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--font); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .9em; background: var(--surface); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--surface); padding: 14px; border-radius: var(--radius); overflow-x: auto; }
+pre code { background: none; padding: 0; }
+
+/* Page tabs */
+.tabs { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
+.tabs .wrap { display: flex; gap: 4px; align-items: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.tabs.no-name .rfc-name { display: none; }
+.tabs.short-name .rfc-name { max-width: 16ch; flex: none; }
+.tabs .rfc-name { font-weight: 700; margin-right: 12px; padding: 12px 0; color: var(--ink); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
+.tabs a { padding: 12px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs-list { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs-cur { display: none; }
+/* Tabs that don't fit (every phone) become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
+.tabs.compact .wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.tabs.compact .tabs-cur { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tabs-cur .pw { min-width: 0; }
+.tabs-cur small { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+.tabs-cur b { display: block; font-size: 16px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
+.tabs-cur .pb { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--page); font-size: 14px; font-weight: 700; line-height: 1.3; }
+.tabs-cur .pb i { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; }
+.tabs.open .tabs-cur .pb i { transform: rotate(-135deg); margin-top: 3px; }
+.tabs.compact .tabs-list { display: none; }
+.tabs.compact.open .tabs-list { display: flex; flex-direction: column; gap: 2px; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 60px); overflow-y: auto; padding: 8px; background: var(--page); border-bottom: 1px solid var(--line); box-shadow: 0 16px 32px rgba(0,0,0,.2); }
+.tabs.compact.open .tabs-list a { padding: 12px 14px; border: 0; border-radius: 8px; font-size: 16px; white-space: normal; color: var(--ink); }
+.tabs.compact.open .tabs-list a[aria-current="page"] { background: var(--accent-soft); color: var(--ink); }
+
+/* Header */
+.hero { background: var(--accent-deep); color: var(--hero-ink); padding: 36px 0 30px; }
+@media (prefers-color-scheme: light) { .hero { background: linear-gradient(135deg, var(--accent-deep), var(--accent)); } }
+.hero.small { padding: 22px 0 18px; }
+.hero .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; opacity: .85; }
+.hero h1 { margin: 6px 0 8px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; }
+.hero.small h1 { font-size: 26px; margin-bottom: 0; }
+.hero .headline { font-size: 19px; max-width: 70ch; margin: 0 0 16px; }
+.hero a { color: inherit; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; opacity: .95; }
+.status b { font-weight: 600; opacity: .75; margin-right: 4px; }
+
+/* Body */
+main.wrap { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; padding-top: 28px; padding-bottom: 40px; }
+main.wrap:not(:has(.toc)) { grid-template-columns: minmax(0, 1fr); }
+.toc { position: sticky; top: 64px; align-self: start; display: flex; flex-direction: column; gap: 2px; font-size: 14px; border-left: 2px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; padding: 4px 12px; }
+.toc a:hover { color: var(--ink); }
+article { min-width: 0; max-width: 860px; }
+article h2 { font-size: 24px; margin: 40px 0 10px; padding-top: 8px; scroll-margin-top: 60px; }
+article h2:first-child { margin-top: 0; }
+article h3 { font-size: 18px; margin: 28px 0 8px; scroll-margin-top: 60px; }
+article p, article li { max-width: 75ch; }
+article li { margin: 4px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--line); color: var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0 20px; border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { background: var(--surface); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+
+/* Summary tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.tile-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.tile-answer { font-size: 19px; font-weight: 700; margin: 4px 0 6px; line-height: 1.3; }
+.tile-detail { font-size: 14.5px; color: var(--muted); }
+
+/* Timeline */
+table.timeline td.bar { padding: 6px 4px; }
+table.timeline td.bar span { display: block; border-radius: 6px; padding: 4px 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+table.timeline td.bar-build span { background: var(--accent-soft); color: var(--accent-deep); }
+table.timeline td.bar-preview span { background: var(--warn-soft); color: var(--warn); }
+table.timeline td.bar-live span { background: var(--ok-soft); color: var(--ok); }
+table.timeline td.bar-wait span { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
+table.timeline td.bar-gate span { background: var(--ink); color: var(--page); text-align: center; }
+@media (prefers-color-scheme: dark) { table.timeline td.bar-build span { color: var(--accent); } }
+
+/* Badges */
+.badge { display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+.b-live { background: var(--ok-soft); color: var(--ok); }
+.b-test, .b-open { background: var(--warn-soft); color: var(--warn); }
+.b-off, .b-mock { background: var(--off-soft); color: var(--off); }
+.b-example, .b-proposed { background: var(--accent-soft); color: var(--accent-deep); }
+@media (prefers-color-scheme: dark) { .b-example, .b-proposed { color: var(--accent); } }
+
+/* Callouts */
+.callout { margin: 18px 0; padding: 12px 16px; border-radius: var(--radius); background: var(--surface); border-left: 4px solid var(--accent); }
+.callout-title { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.callout p { margin: 6px 0; }
+.c-warning, .c-caution { border-left-color: var(--warn); }
+.c-tip { border-left-color: var(--ok); }
+
+/* Figures (screens) */
+figure { margin: 16px 0 22px; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding-top: 14px; padding-bottom: 40px; }
+
+@media (max-width: 820px) {
+  main.wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; }
+  .wrap { padding: 0 16px; }
+  .tabs .rfc-name { display: none; }
+}
+@media print {
+  .tabs, .toc { display: none; }
+  main.wrap { display: block; }
+  .hero { background: none; color: var(--ink); }
+}
+
+/* Today and after (Flow table) */
+.flow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 18px; }
+.flow-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--surface); }
+.flow-col h3 { margin: 0 0 10px; font-size: 17px; }
+.flow-today { border-top: 4px solid var(--warn); }
+.flow-after { border-top: 4px solid var(--ok); }
+.flow-step { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--page); font-size: 14.5px; line-height: 1.45; }
+.flow-step b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+.flow-step.today { border-color: var(--warn); background: var(--warn-soft); }
+.flow-step.after { border-color: var(--ok); background: var(--ok-soft); }
+.flow-arrow { text-align: center; color: var(--muted); font-size: 13px; line-height: 1; padding: 4px 0; }
+.flow-result { margin: 10px 0 0; font-weight: 600; font-size: 14.5px; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+.stat span { display: block; font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 2px; }
+
+/* Check it by role */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+.role { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.role-name { font-weight: 700; margin-bottom: 4px; }
+.role-confirm { font-size: 14.5px; margin-bottom: 6px; }
+.role-where { font-size: 14px; }
+
+/* Door badges */
+/* Not proven: dashed, like an unproven box in a diagram */
+.b-unproven { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
+.b-oneway { background: var(--warn-soft); color: var(--warn); }
+.b-twoway { background: var(--ok-soft); color: var(--ok); }
+
+@media (max-width: 760px) { .flow { grid-template-columns: 1fr; } }
+
+/* On this page: every page opens with its summary */
+.page-summary { margin: 0 0 32px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.page-summary .ps-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.page-summary p { margin: 2px 0; max-width: none; }
+.page-summary p strong { font-weight: 600; }
+.page-summary ul { margin: 12px 0 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.page-summary li { position: relative; padding-left: 18px; margin: 0; max-width: none; }
+.page-summary li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.page-summary li a { white-space: nowrap; font-size: 14px; }
+
+/* Section ledes: the first sentence is the takeaway */
+article h2 + p { font-size: 17px; color: var(--muted); }
+article h2 + p strong:first-child { display: block; color: var(--ink); font-size: 18px; line-height: 1.4; margin-bottom: 2px; }
+
+/* Detail: folded by default */
+details.detail { margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+details.detail > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+details.detail > summary::-webkit-details-marker { display: none; }
+details.detail > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s ease; flex: none; }
+details.detail[open] > summary::before { transform: rotate(45deg); }
+details.detail > summary:hover { background: var(--surface); border-radius: var(--radius); }
+details.detail .detail-body { padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+details.detail .table-wrap { margin: 12px 0; }
+@media print { details.detail .detail-body { display: block; } }
+
+/* Navigation: page tabs stay on top; the section you're in is highlighted while you scroll. */
+:root { --tabsh: 49px; }
+html { scroll-padding-top: calc(var(--tabsh) + 16px); }
+[id] { scroll-margin-top: calc(var(--tabsh) + 16px); }
+.toc { top: calc(var(--tabsh) + 20px); }
+.toc a { border-left: 2px solid transparent; margin-left: -2px; transition: color .15s, border-color .15s; }
+.toc a.on { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+.toc-cur { display: none; }
+html, body { overflow-x: clip; }
+article img, article svg[viewBox] { max-width: 100%; height: auto; }
+@media (max-width: 860px) {
+  main.wrap { display: block; padding-top: 0; }
+  .toc { position: sticky; top: var(--tabsh); z-index: 4; margin: 0 -24px 20px; padding: 0 24px; border-left: 0; border-bottom: 1px solid var(--line); background: var(--page); display: block; }
+  .toc-cur { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px; background: none; border: 0; padding: 4px 0; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
+  .toc-cur small { display: block; font-size: 12px; color: var(--muted); }
+  .toc-cur b { font-size: 15px; font-weight: 600; }
+  .toc-cur i { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px 0; transition: transform .15s; flex: none; }
+  .toc.open .toc-cur i { transform: rotate(-135deg); margin-bottom: -4px; }
+  .toc a { display: none; }
+  .toc.open { box-shadow: 0 12px 24px rgba(0,0,0,.12); }
+  .toc.open a { display: block; margin: 0; padding: 12px 8px; font-size: 15px; border-left: 0; border-radius: 8px; }
+  .toc.open a.on { background: var(--accent-soft); color: var(--accent-deep); }
+  .toc.open { max-height: 70vh; overflow-y: auto; padding-bottom: 8px; }
+}
+@media (max-width: 860px) and (prefers-color-scheme: dark) { .toc.open a.on { color: var(--accent); } }
+
+/* Diagrams: Today and After side by side, stacked on phones */
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 24px; }
+.fig-row figure { margin: 0; }
+/* A diagram keeps the size it was drawn at: stretched text reads as a bug. Give every SVG a width and height. */
+figure img[src$=".svg"] { width: auto; max-width: 100%; border: 0; }
+/* Four phase cards sit two by two, never three and one. */
+@media (min-width: 601px) { .phases:has(> .phase:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Click to enlarge */
+.zl-t{cursor:zoom-in}
+html.zl-lock, html.zl-lock body{overflow:hidden}
+.zl{position:fixed;inset:0;z-index:3000;display:none;align-items:center;justify-content:center;padding:56px 24px 24px;background:rgba(16,18,24,.86)}
+.zl.open{display:flex}
+.zl-in{max-width:min(1600px,100%);max-height:100%;overflow:auto;background:#fff;border-radius:12px;padding:16px;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.zl-media img,.zl-media svg{display:block;margin:0 auto;border-radius:8px}
+.zl-media img{cursor:zoom-in}
+.zl-media.full img{cursor:zoom-out}
+.zl-cap{margin:10px 2px 0;font-size:13px;line-height:1.45;color:var(--muted);max-width:none}
+.zl-cap:empty{display:none}
+.zl-x{position:fixed;top:12px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:24px;line-height:40px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+@media (max-width:760px){.zl{padding:56px 8px 8px}.zl-in{padding:8px}}
+@media print{.zl{display:none!important}}
+
+/* rfc-nav2: where you are, and what to read next */
+.pager { margin-top: 56px; padding: 28px 0 24px; border-top: 1px solid var(--line); background: var(--surface); }
+.pager .wrap { display: grid; gap: 16px; }
+.pager p { margin: 0; max-width: none; }
+.pager .pg-here { font-size: 14px; color: var(--muted); }
+.pager .pg-here b { color: var(--ink); }
+.pager .pg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px; }
+.pager .pg-prev, .pager .pg-next { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); color: var(--ink); text-decoration: none; }
+.pager .pg-none { border-style: dashed; background: transparent; color: var(--muted); }
+.pager a.pg-next { background: var(--accent); border-color: var(--accent); color: var(--page); }
+.pager a.pg-prev:hover { border-color: var(--accent); }
+.pager a:focus-visible, .ps-all:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.pager small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.pager a.pg-next small, .pager a.pg-next span { color: inherit; opacity: .92; }
+.pager .pg-two b { font-size: 20px; line-height: 1.25; color: inherit; }
+.pager a.pg-prev b::before { content: "\2190\00a0"; }
+.pager a.pg-next b::after { content: "\00a0\2192"; }
+.pager .pg-next span { font-size: 14.5px; line-height: 1.45; }
+.pager .pg-all { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pager .pg-all li { margin: 0; max-width: none; }
+.pager .pg-all a { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pager .pg-all i { font-style: normal; font-size: 12px; font-weight: 700; width: 20px; height: 20px; border-radius: 999px; background: var(--surface); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.pager .pg-all a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.pager .pg-all a[aria-current="page"] i { background: var(--page); color: var(--ink); }
+.pager + footer.wrap { border-top: 0; }
+.ps-all { margin-top: 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--page); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.ps-all:hover { border-color: var(--accent); }
+.toc-count { font-size: 12px; color: var(--muted); padding: 0 12px 6px; }
+/* Phases on their own: one card per phase, rows aligned across cards */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.phase { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+.phase h4 { margin: 0; font-size: 17px; }
+.phase p { margin: 0; max-width: none; font-size: 14px; color: var(--muted); }
+.phase p b { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.phase p:first-of-type { color: var(--accent); font-weight: 700; }
+.phase p:first-of-type b { display: none; }
+table.stops td:first-child { font-weight: 700; white-space: nowrap; }
+/* Beyond this RFC: the first cell is a bold name, then a plain sentence. */
+table.beyond td:first-child { font-weight: 400; min-width: 200px; }
+@media (max-width: 860px) { .toc-count { display: none; } }
+@media (max-width: 600px) { .pager .pg-two { grid-template-columns: minmax(0, 1fr); } .pager .pg-next { order: -1; } .phases { grid-template-columns: minmax(0, 1fr); } .phase { grid-row: auto; grid-template-rows: none; } }
+@media (max-width: 820px) { .toc { margin: 0 -16px 20px; padding: 0 16px; } } /* toc bleed matches the page padding */
+@media print { .pager, .ps-all, .toc-count { display: none; } }
+
+/* Phones: a table row becomes a card with each cell under its column name, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  main .table-wrap { overflow-x: visible; border: 0; background: none; border-radius: 0; }
+  main .table-wrap table, main .table-wrap tbody, main .table-wrap tr, main .table-wrap td { display: block; width: auto; }
+  main .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main .table-wrap tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 12px; margin: 0 0 10px; background: var(--page); }
+  main .table-wrap td { border: 0; padding: 0; white-space: normal; min-width: 0; }
+  main .table-wrap td:empty { display: none; }
+  main .table-wrap td:first-child { font-weight: 700; font-size: 15.5px; }
+  main .table-wrap td[data-label] { margin-top: 8px; }
+  main .table-wrap td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+  main .table-wrap table.timeline td.bar { display: inline-flex; align-items: center; gap: 6px; margin: 8px 12px 0 0; padding: 0; }
+  main .table-wrap table.timeline td.bar::before { display: inline; margin: 0; }
+  main .table-wrap table.timeline td.bar span { display: inline-block; padding: 2px 8px; }
+}
+/* Diagrams are drawn on a light ground. In dark mode they keep it, as a card, so every line stays readable. */
+@media (prefers-color-scheme: dark) { figure img[src$=".svg"] { background: #fff; padding: 10px; border-radius: var(--radius); } }
+/* Inside a hub that does the scrolling (the rfc-hub script in each page's head switches these on), nothing here can
+   stay stuck or follow the scroll: the page bar goes when the hub shows its own menu, the section list stops tracking
+   the scroll, and pictures no longer open full screen. */
+html.hub-menu .tabs { display: none; }
+html.hub-scrolls, html.hub-menu { --tabsh: 0px !important; }
+html.hub-scrolls .toc-cur > span { display: none; }
+html.hub-scrolls .toc-cur::before { content: "On this page"; font-size: 15px; font-weight: 600; }
+html.hub-scrolls .toc.open a.on { background: none; color: var(--muted); font-weight: 400; }
+html.hub-scrolls .zl-t { cursor: auto; }
+
+</style>
+</head>
+<body>
+<nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html">UI/UX</a><a href="example.html">Example</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a><a href="references.html" aria-current="page">References</a><a href="changelog.html">Changelog</a></div></nav>
+<header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building · page 9 of 10</div><h1>References</h1></div></header>
+<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#earlier-plans-and-artifacts">Earlier plans and artifacts</a><a href="#research-and-what-customers-saw">Research and what customers saw</a><a href="#tracker">Tracker</a><a href="#code-and-the-product-record">Code and the product record</a><a href="#sources">Sources</a><a href="#related">Related</a></nav><article><aside class="page-summary"><div class="ps-label">On this page</div><p><strong>This page answers:</strong> what this RFC builds on, what it replaces, and where to open each thing.</p>
+<p><strong>Read this if you're:</strong> new to the work, or after the research, the specs or the single-file version.</p>
+<ul><li>Nothing earlier is replaced: this is the first RFC for the job (<a href="#earlier-plans-and-artifacts">Earlier plans</a>)</li><li>The single-file RFC holds the same content as one document (<a href="#earlier-plans-and-artifacts">Earlier plans</a>)</li><li>Five sources carry the claims (<a href="#sources">Sources</a>)</li></ul></aside>
+<h2 id="earlier-plans-and-artifacts">Earlier plans and artifacts</h2>
+<p><strong>No earlier plan exists for this job.</strong> One sibling document holds the same content.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Reference</th><th>What it is</th><th>Standing</th><th>What this RFC takes from it, or leaves</th></tr></thead><tbody><tr><td><a href="../rfc/">Single-file RFC</a></td><td data-label="What it is">The same RFC as one document</td><td data-label="Standing">Current, kept in step with these pages</td><td data-label="What this RFC takes from it, or leaves">Everything</td></tr></tbody></table></div>
+<h2 id="research-and-what-customers-saw">Research and what customers saw</h2>
+<p><strong>Interviews, a ticket trend and renewal notes; no customer has seen a design.</strong> Detail is in <a href="#sources">Sources</a>.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Reference</th><th>What it is</th><th>Date</th><th>Used for</th></tr></thead><tbody><tr><td>Five scheduler discovery interviews</td><td data-label="What it is">What schedulers do today (S1)</td><td data-label="Date">Q4 2025</td><td data-label="Used for"><a href="customers.html">Customers</a></td></tr><tr><td>Support ticket trend</td><td data-label="What it is">How often the gap is raised (S2)</td><td data-label="Date">Two quarters to Q1 2026</td><td data-label="Used for"><a href="evidence.html#key-numbers">Evidence</a></td></tr><tr><td>Renewal call notes</td><td data-label="What it is">Who names a competitor (S3)</td><td data-label="Date">Q1 2026</td><td data-label="Used for"><a href="customers.html">Customers</a></td></tr></tbody></table></div>
+<h2 id="tracker">Tracker</h2>
+<p><strong>No tracker project is recorded for this example.</strong></p>
+<div class="table-wrap"><table class=""><thead><tr><th>Issue</th><th>What it covers</th><th>Status</th></tr></thead><tbody><tr><td>None</td><td data-label="What it covers">Not recorded</td><td data-label="Status">Not recorded</td></tr></tbody></table></div>
+<h2 id="code-and-the-product-record">Code and the product record</h2>
+<p><strong>The product record is the Job Spec and Product Spec beside this folder.</strong> No working example is recorded.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Reference</th><th>What it is</th><th>State</th></tr></thead><tbody><tr><td><a href="../job-spec/">Job Spec</a> and <a href="../product-spec/">Product Spec</a></td><td data-label="What it is">The durable job and the outcome this RFC advances</td><td data-label="State">Current</td></tr><tr><td><a href="../job-links/">Job Links</a></td><td data-label="What it is">Accounts and demand behind the job (S4)</td><td data-label="State">Snapshot of 2026-05-06</td></tr></tbody></table></div>
+<h2 id="sources">Sources</h2>
+<p><strong>Five sources: interviews, a ticket trend, renewal notes, an account snapshot and the Job Spec.</strong> Every source the pages cite, with an ID the other pages use.</p>
+<details class="detail"><summary>Detail: all sources</summary><div class="detail-body"><div class="table-wrap"><table class=""><thead><tr><th>ID</th><th>Claim it supports</th><th>Source</th><th>Date</th><th>Confidence</th></tr></thead><tbody><tr><td>S1</td><td data-label="Claim it supports">The job is interruption-reduction, not a prettier calendar. Schedulers phone sites and keep spreadsheets.</td><td data-label="Source">Five scheduler discovery interviews at FitClub and BrightSmile</td><td data-label="Date">Q4 2025</td><td data-label="Confidence">Med (n=5)</td></tr><tr><td>S2</td><td data-label="Claim it supports">&quot;Can't see across locations&quot; contacts are up 40% over two quarters, concentrated at 3+ location accounts.</td><td data-label="Source">Support ticket trend</td><td data-label="Date">Two quarters to Q1 2026</td><td data-label="Confidence">High</td></tr><tr><td>S3</td><td data-label="Claim it supports">Gridline is named in three of the last eight renewal calls, including FitClub's.</td><td data-label="Source">Renewal call notes</td><td data-label="Date">Q1 2026</td><td data-label="Confidence">Med</td></tr><tr><td>S4</td><td data-label="Claim it supports">Accounts, ARR, demand size and renewal dates behind the job.</td><td data-label="Source"><a href="../job-links/">Job Links</a> snapshot</td><td data-label="Date">2026-05-06</td><td data-label="Confidence">Med (ages quickly)</td></tr><tr><td>S5</td><td data-label="Claim it supports">The job, its bar and its abandon signal.</td><td data-label="Source"><a href="../job-spec/">Job Spec</a></td><td data-label="Date">2026-02-12</td><td data-label="Confidence">High</td></tr></tbody></table></div></div></details>
+<h2 id="related">Related</h2>
+<p><strong>The durable home of the job is the Job Spec.</strong> Links up to the specs this RFC serves.</p>
+<ul><li><a href="../job-spec/">Job Spec</a>: the durable job this RFC serves.</li><li><a href="../product-spec/">Product Spec</a>: the <code>cross-location-visibility</code> outcome this RFC advances.</li><li><a href="../rfc/">Single-file RFC</a>: the same content as one document.</li><li><a href="../../../templates/rfc-pages/">RFC page templates</a>: the blank pages this set fills in.</li><li><a href="../../../guides/writing-an-rfc/">Writing an RFC</a>: how to write one.</li></ul></article></main>
+<nav class="pager" aria-label="Continue reading"><div class="wrap">
+<p class="pg-here">You've reached the end of <b>References</b>, page 9 of 10.</p>
+<div class="pg-two"><a class="pg-prev" href="evidence.html" rel="prev"><small>Previous · page 8 of 10</small><b>Evidence</b></a><a class="pg-next" href="changelog.html" rel="next"><small>Next · page 10 of 10</small><b>Changelog</b><span>What's changed since I last read this, and do I need to read it again?</span></a></div>
+<ol class="pg-all" aria-label="All pages"><li><a href="index.html"><i>1</i>Overview</a></li><li><a href="customers.html"><i>2</i>Customers</a></li><li><a href="design.html"><i>3</i>Design</a></li><li><a href="screens.html"><i>4</i>UI/UX</a></li><li><a href="example.html"><i>5</i>Working example</a></li><li><a href="plan.html"><i>6</i>Plan</a></li><li><a href="decisions.html"><i>7</i>Decisions</a></li><li><a href="evidence.html"><i>8</i>Evidence</a></li><li><a href="references.html" aria-current="page"><i>9</i>References</a></li><li><a href="changelog.html"><i>10</i>Changelog</a></li></ol>
+</div></nav>
+<footer class="wrap"><p>Rendered from <code>references.md</code>. Edit the markdown, not this page.</p></footer>
+<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
+   "All pages" button where they don't fit (every phone), and on phones the section list becomes a
+   "you are here" menu under them. */
+(function () {
+  var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
+  var cur = tabs && tabs.querySelector('[aria-current=page]');
+  function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
+  var pages = tabs ? [].slice.call(tabs.querySelectorAll('a')) : [], list = null, pbtn = null;
+  function setPages(o) { if (!pbtn) return; tabs.classList.toggle('open', o); pbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
+  function fitPages() {
+    if (!pbtn) return;
+    tabs.classList.remove('compact', 'short-name', 'no-name');
+    // On a wide screen keep every page link in view: shorten the RFC's name, then drop it, before the links ever collapse.
+    var over = function () { return list.scrollWidth > list.clientWidth + 1; };
+    if (innerWidth > 760 && over()) { tabs.classList.add('short-name'); if (over()) tabs.classList.add('no-name'); }
+    var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
+    tabs.classList.toggle('compact', small);
+    if (!small) setPages(false);
+  }
+  if (pages.length > 1) {
+    var at = pages.indexOf(cur), row = pages[0].parentElement;
+    list = document.createElement('div'); list.className = 'tabs-list';
+    pages.forEach(function (a) { list.appendChild(a); });
+    pbtn = document.createElement('button');
+    pbtn.type = 'button'; pbtn.className = 'tabs-cur'; pbtn.setAttribute('aria-expanded', 'false');
+    pbtn.innerHTML = '<span class="pw"><small></small><b></b></span><span class="pb">All pages<i aria-hidden="true"></i></span>';
+    pbtn.querySelector('small').textContent = at < 0 ? pages.length + ' pages' : 'Page ' + (at + 1) + ' of ' + pages.length;
+    pbtn.querySelector('b').textContent = cur ? cur.textContent : '';
+    row.appendChild(pbtn); row.appendChild(list);
+    pbtn.onclick = function () { setPages(!tabs.classList.contains('open')); };
+    document.addEventListener('click', function (e) { if (!tabs.contains(e.target)) setPages(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tabs.classList.contains('open')) { setPages(false); pbtn.focus(); } });
+    fitPages();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPages(); setVar(); });
+  }
+  setVar();
+  addEventListener('resize', function () { fitPages(); setVar(); });
+  if (!toc) return;
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
+  btn.querySelector('small').textContent = 'On this page';
+  var count = document.createElement('div'); count.className = 'toc-count'; toc.insertBefore(count, toc.firstChild);
+  toc.insertBefore(btn, toc.firstChild);
+  function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
+  document.addEventListener('click', function (e) { if (!toc.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+  function topOf(el) { for (var p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open && p !== el) el = p; return el.getBoundingClientRect().top; }
+  var current = null, ticking = false, picked = -1;
+  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { addEventListener(ev, function () { picked = -1; }, { passive: true }); });
+  links.forEach(function (a, k) { a.addEventListener('click', function () { picked = k; }); });
+  function spy() {
+    ticking = false;
+    var line = (tabs ? tabs.getBoundingClientRect().height : 0) + (getComputedStyle(toc).position === 'sticky' && window.innerWidth <= 860 ? toc.getBoundingClientRect().height : 0) + Math.min(180, innerHeight * 0.25), idx = -1;
+    if (picked >= 0 && targets[picked] && Math.abs(topOf(targets[picked])) < innerHeight) { idx = picked; } else
+    for (var i = 0; i < targets.length; i++) if (targets[i] && topOf(targets[i]) <= line) idx = i;
+    var h = document.documentElement;
+    if (picked < 0 && h.scrollTop >= h.scrollHeight - h.clientHeight - 4) for (var j = targets.length - 1; j >= 0; j--) if (targets[j]) { if (topOf(targets[j]) < h.clientHeight) idx = Math.max(idx, j); break; }
+    if (idx === current) return;
+    current = idx;
+    links.forEach(function (a, k) { var on = k === idx; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    btn.querySelector('b').textContent = idx >= 0 ? links[idx].textContent : 'Jump to a section';
+    var lab = idx >= 0 ? (idx + 1) + ' of ' + links.length : ''; btn.querySelector('small').textContent = 'On this page' + (lab ? ' · ' + lab : ''); count.textContent = lab ? 'Section ' + lab : links.length + ' sections';
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  document.addEventListener('toggle', onScroll, true);
+  spy();
+})();
+
+/* Click any screenshot or diagram to see it larger. Esc, the close button or the backdrop closes it. */
+(function () {
+  var main = document.querySelector('main') || document.body;
+  var hasOwnViewer = !!document.getElementById('lb');
+  function eligible(el) {
+    if (el.closest('nav, button, .zl, header .rfc-name')) return false;
+    if (hasOwnViewer && el.closest('.shot, .cv-shot, #lb')) return false;
+    var a = el.closest('a');
+    if (a && el.tagName === 'IMG' && a.getAttribute('href') && a.href.split('#')[0] !== el.currentSrc && a.getAttribute('href') !== el.getAttribute('src')) return false;
+    var r = el.getBoundingClientRect();
+    if (el.tagName === 'IMG') return (el.naturalWidth || r.width) >= 240;
+    return r.width >= 240 || (el.viewBox && el.viewBox.baseVal && el.viewBox.baseVal.width >= 240);
+  }
+  var box = document.createElement('div');
+  box.className = 'zl'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Enlarged image');
+  box.innerHTML = '<button type="button" class="zl-x" aria-label="Close">×</button><div class="zl-in"><div class="zl-media"></div><p class="zl-cap"></p></div>';
+  document.body.appendChild(box);
+  var media = box.querySelector('.zl-media'), cap = box.querySelector('.zl-cap'), last = null;
+  function close() { box.classList.remove('open'); media.innerHTML = ''; document.documentElement.classList.remove('zl-lock'); if (last) last.focus && last.focus(); }
+  function open(el) {
+    last = el;
+    var node;
+    if (el.tagName === 'IMG') { node = new Image(); node.src = el.currentSrc || el.src; node.alt = el.alt || ''; }
+    else { node = el.cloneNode(true); node.removeAttribute('width'); node.removeAttribute('height'); node.style.cssText = ''; }
+    media.innerHTML = ''; media.appendChild(node); media.classList.remove('full');
+    fit(node, el);
+    var fig = el.closest('figure'), fc = fig && fig.querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent.trim() : (el.getAttribute('alt') || el.getAttribute('aria-label') || '');
+    box.classList.add('open'); document.documentElement.classList.add('zl-lock');
+    box.querySelector('.zl-x').focus();
+  }
+  // Fit to the screen, scaling up to twice the original so small shots get bigger.
+  function fit(node, el) {
+    var w, h;
+    if (el.tagName === 'IMG') { w = el.naturalWidth || el.width; h = el.naturalHeight || el.height; }
+    else { var vb = el.viewBox && el.viewBox.baseVal; w = vb && vb.width || el.getBoundingClientRect().width; h = vb && vb.height || el.getBoundingClientRect().height; }
+    if (!w || !h) return;
+    var small = innerWidth <= 760, maxW = innerWidth - (small ? 32 : 96), maxH = innerHeight - (small ? 120 : 170);
+    var scale = Math.min(maxW / w, maxH / h, el.tagName === 'IMG' ? 2 : 2.5);
+    node.style.width = Math.round(w * scale) + 'px'; node.style.height = Math.round(h * scale) + 'px';
+    node.style.maxWidth = 'none'; node.style.maxHeight = 'none';
+    node.dataset.fitW = node.style.width; node.dataset.fitH = node.style.height; node.dataset.natW = w; node.dataset.natH = h;
+  }
+  function mark() {
+    main.querySelectorAll('img, figure svg, svg[role="img"]').forEach(function (el) {
+      if (el.dataset.zl) return;
+      if (!eligible(el)) return;
+      el.dataset.zl = '1'; el.classList.add('zl-t');
+      if (el.tagName === 'IMG') el.setAttribute('title', el.getAttribute('title') || 'Click to enlarge');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.zl-t');
+    if (t && !box.contains(t)) { e.preventDefault(); open(t); return; }
+    if (!box.classList.contains('open')) return;
+    if (e.target === box || e.target.closest('.zl-x')) { close(); return; }
+    var m = e.target.closest('.zl-media img');
+    if (m && +m.dataset.natW > parseFloat(m.dataset.fitW)) {
+      var full = media.classList.toggle('full');
+      m.style.width = full ? m.dataset.natW + 'px' : m.dataset.fitW; m.style.height = full ? m.dataset.natH + 'px' : m.dataset.fitH;
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+  if (document.readyState === 'complete') mark(); else addEventListener('load', mark);
+  document.addEventListener('toggle', function () { setTimeout(mark, 50); }, true);
+})();
+
+/* rfc-nav2: a link to anything inside a closed Detail block opens it, and one button opens or closes them all. */
+(function () {
+  function reveal(id) {
+    var t = id && document.getElementById(id), opened = false; if (!t) return false;
+    for (var e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS' && !e.open) { e.open = true; opened = true; }
+    return opened;
+  }
+  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (reveal(id)) document.getElementById(id).scrollIntoView(); }
+  addEventListener('hashchange', fromHash); fromHash();
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="#"]'); if (!a || a.pathname !== location.pathname || !a.hash) return;
+    var id = decodeURIComponent(a.hash.slice(1));
+    if (reveal(id)) requestAnimationFrame(function () { document.getElementById(id).scrollIntoView(); });
+  });
+  var all = [].slice.call(document.querySelectorAll('details')), box = document.querySelector('.page-summary');
+  if (all.length < 2 || !box) return;
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ps-all';
+  function label() { var open = all.every(function (d) { return d.open; }); btn.textContent = open ? 'Close all detail' : 'Open all ' + all.length + ' detail sections'; btn.setAttribute('aria-pressed', open ? 'true' : 'false'); return open; }
+  btn.onclick = function () { var to = !label(); all.forEach(function (d) { d.open = to; }); label(); };
+  document.addEventListener('toggle', label, true);
+  label(); box.appendChild(btn);
+})();
+</script>
+</body>
+</html>

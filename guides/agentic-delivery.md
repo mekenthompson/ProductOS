@@ -66,6 +66,8 @@ A product manager may build a working version on localhost with agents before wr
 
 The working example is evidence and a starting point. Engineering may keep, change or replace any part of it. It is never the implementation of record, and its sizes are indicative.
 
+Build it in the product's own repos, not in a throwaway prototype, so product and design settle how the change looks, reads and behaves in the real product before anyone commits to a build. Keep it on working branches, pushed so anyone can pull the code, run it and share it. It needs no pull request: the code may be thrown away, and nobody in engineering should have to act on it. The RFC's [Working example page](../templates/rfc-pages/example.md) maps each screen to its branch and says what engineering should challenge.
+
 ---
 
 ## 4. Outcome UAT: validate the job, not the diff

@@ -3,7 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" id="rfc-hub">
+/* A hub is a page that shows this set inside it as a Claude artifact. It can send input { page, id, fit, menu }:
+   page  open that page of the set. Each id counts once, so the Overview tab still opens the Overview.
+   fit   the hub does the scrolling, so follow this page's height and drop what needs this page to scroll.
+   menu  the hub shows the page menu, so hide this one.
+   Every page tells the hub which page it is, and the part of it a link asked for.
+   On its own link, index.html#page-plan opens a page too. */
+const PAGES = ['customers', 'design', 'screens', 'example', 'plan', 'decisions', 'evidence', 'references', 'changelog'], HERE = 'plan';
+const go = (page) => PAGES.includes(page) && page !== HERE && (location.replace(page + '.html'), true);
+const linked = HERE === 'index' && /^#page-([\w-]+)$/.exec(location.hash);
+if (!(linked && go(linked[1]))) {
+  const embed = await window.claude?.use?.('embed');
+  const request = embed?.input?.();
+  const fresh = request && HERE === 'index' && request.page && sessionStorage.getItem('hub-request') !== String(request.id);
+  if (fresh) sessionStorage.setItem('hub-request', String(request.id));
+  if (request && !(fresh && go(request.page))) {
+    const root = document.documentElement;
+    if (request.fit) {
+      embed.fit?.(true);
+      root.classList.add('hub-scrolls');
+      addEventListener('click', (e) => { if (e.target.closest?.('.zl-t')) e.stopImmediatePropagation(); }, true);
+    }
+    if (request.menu) root.classList.add('hub-menu');
+    embed.emit?.({ page: HERE, anchor: location.hash.slice(1) });
+  }
+}
+</script>
 <title>Plan · Tempo: one view of everyone's free time</title>
+<meta name="description" content="Tempo: one view of everyone's free time is a product RFC (a request for comments, or product spec). This is its Plan page: What ships when, how we'll know it works, and what could move the dates. One of 10 linked pages with diagrams, tables and sections that open for detail.">
+<meta name="claude:search" content="Tempo: one view of everyone's free time is a product RFC (a request for comments, or product spec). This is its Plan page: What ships when, how we'll know it works, and what could move the dates. One of 10 linked pages with diagrams, tables and sections that open for detail.">
 <style>/* RFC page set: base styles. Override the variables in a --theme file for your brand. */
 :root {
   --accent: #1466f8;
@@ -41,6 +70,8 @@ pre code { background: none; padding: 0; }
 /* Page tabs */
 .tabs { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
 .tabs .wrap { display: flex; gap: 4px; align-items: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.tabs.no-name .rfc-name { display: none; }
+.tabs.short-name .rfc-name { max-width: 16ch; flex: none; }
 .tabs .rfc-name { font-weight: 700; margin-right: 12px; padding: 12px 0; color: var(--ink); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
 .tabs a { padding: 12px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
@@ -108,6 +139,8 @@ table.timeline td.bar span { display: block; border-radius: 6px; padding: 4px 8p
 table.timeline td.bar-build span { background: var(--accent-soft); color: var(--accent-deep); }
 table.timeline td.bar-preview span { background: var(--warn-soft); color: var(--warn); }
 table.timeline td.bar-live span { background: var(--ok-soft); color: var(--ok); }
+table.timeline td.bar-wait span { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
+table.timeline td.bar-gate span { background: var(--ink); color: var(--page); text-align: center; }
 @media (prefers-color-scheme: dark) { table.timeline td.bar-build span { color: var(--accent); } }
 
 /* Badges */
@@ -170,6 +203,8 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 .role-where { font-size: 14px; }
 
 /* Door badges */
+/* Not proven: dashed, like an unproven box in a diagram */
+.b-unproven { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
 .b-oneway { background: var(--warn-soft); color: var(--warn); }
 .b-twoway { background: var(--ok-soft); color: var(--ok); }
 
@@ -229,7 +264,10 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
 /* Diagrams: Today and After side by side, stacked on phones */
 .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 24px; }
 .fig-row figure { margin: 0; }
-figure img[src$=".svg"] { width: 100%; border: 0; }
+/* A diagram keeps the size it was drawn at: stretched text reads as a bug. Give every SVG a width and height. */
+figure img[src$=".svg"] { width: auto; max-width: 100%; border: 0; }
+/* Four phase cards sit two by two, never three and one. */
+@media (min-width: 601px) { .phases:has(> .phase:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Click to enlarge */
 .zl-t{cursor:zoom-in}
@@ -246,34 +284,115 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
 @media (max-width:760px){.zl{padding:56px 8px 8px}.zl-in{padding:8px}}
 @media print{.zl{display:none!important}}
 
+/* rfc-nav2: where you are, and what to read next */
+.pager { margin-top: 56px; padding: 28px 0 24px; border-top: 1px solid var(--line); background: var(--surface); }
+.pager .wrap { display: grid; gap: 16px; }
+.pager p { margin: 0; max-width: none; }
+.pager .pg-here { font-size: 14px; color: var(--muted); }
+.pager .pg-here b { color: var(--ink); }
+.pager .pg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px; }
+.pager .pg-prev, .pager .pg-next { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); color: var(--ink); text-decoration: none; }
+.pager .pg-none { border-style: dashed; background: transparent; color: var(--muted); }
+.pager a.pg-next { background: var(--accent); border-color: var(--accent); color: var(--page); }
+.pager a.pg-prev:hover { border-color: var(--accent); }
+.pager a:focus-visible, .ps-all:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.pager small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.pager a.pg-next small, .pager a.pg-next span { color: inherit; opacity: .92; }
+.pager .pg-two b { font-size: 20px; line-height: 1.25; color: inherit; }
+.pager a.pg-prev b::before { content: "\2190\00a0"; }
+.pager a.pg-next b::after { content: "\00a0\2192"; }
+.pager .pg-next span { font-size: 14.5px; line-height: 1.45; }
+.pager .pg-all { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pager .pg-all li { margin: 0; max-width: none; }
+.pager .pg-all a { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pager .pg-all i { font-style: normal; font-size: 12px; font-weight: 700; width: 20px; height: 20px; border-radius: 999px; background: var(--surface); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.pager .pg-all a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.pager .pg-all a[aria-current="page"] i { background: var(--page); color: var(--ink); }
+.pager + footer.wrap { border-top: 0; }
+.ps-all { margin-top: 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--page); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.ps-all:hover { border-color: var(--accent); }
+.toc-count { font-size: 12px; color: var(--muted); padding: 0 12px 6px; }
+/* Phases on their own: one card per phase, rows aligned across cards */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.phase { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+.phase h4 { margin: 0; font-size: 17px; }
+.phase p { margin: 0; max-width: none; font-size: 14px; color: var(--muted); }
+.phase p b { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.phase p:first-of-type { color: var(--accent); font-weight: 700; }
+.phase p:first-of-type b { display: none; }
+table.stops td:first-child { font-weight: 700; white-space: nowrap; }
+/* Beyond this RFC: the first cell is a bold name, then a plain sentence. */
+table.beyond td:first-child { font-weight: 400; min-width: 200px; }
+@media (max-width: 860px) { .toc-count { display: none; } }
+@media (max-width: 600px) { .pager .pg-two { grid-template-columns: minmax(0, 1fr); } .pager .pg-next { order: -1; } .phases { grid-template-columns: minmax(0, 1fr); } .phase { grid-row: auto; grid-template-rows: none; } }
+@media (max-width: 820px) { .toc { margin: 0 -16px 20px; padding: 0 16px; } } /* toc bleed matches the page padding */
+@media print { .pager, .ps-all, .toc-count { display: none; } }
+
+/* Phones: a table row becomes a card with each cell under its column name, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  main .table-wrap { overflow-x: visible; border: 0; background: none; border-radius: 0; }
+  main .table-wrap table, main .table-wrap tbody, main .table-wrap tr, main .table-wrap td { display: block; width: auto; }
+  main .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main .table-wrap tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 12px; margin: 0 0 10px; background: var(--page); }
+  main .table-wrap td { border: 0; padding: 0; white-space: normal; min-width: 0; }
+  main .table-wrap td:empty { display: none; }
+  main .table-wrap td:first-child { font-weight: 700; font-size: 15.5px; }
+  main .table-wrap td[data-label] { margin-top: 8px; }
+  main .table-wrap td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+  main .table-wrap table.timeline td.bar { display: inline-flex; align-items: center; gap: 6px; margin: 8px 12px 0 0; padding: 0; }
+  main .table-wrap table.timeline td.bar::before { display: inline; margin: 0; }
+  main .table-wrap table.timeline td.bar span { display: inline-block; padding: 2px 8px; }
+}
+/* Diagrams are drawn on a light ground. In dark mode they keep it, as a card, so every line stays readable. */
+@media (prefers-color-scheme: dark) { figure img[src$=".svg"] { background: #fff; padding: 10px; border-radius: var(--radius); } }
+/* Inside a hub that does the scrolling (the rfc-hub script in each page's head switches these on), nothing here can
+   stay stuck or follow the scroll: the page bar goes when the hub shows its own menu, the section list stops tracking
+   the scroll, and pictures no longer open full screen. */
+html.hub-menu .tabs { display: none; }
+html.hub-scrolls, html.hub-menu { --tabsh: 0px !important; }
+html.hub-scrolls .toc-cur > span { display: none; }
+html.hub-scrolls .toc-cur::before { content: "On this page"; font-size: 15px; font-weight: 600; }
+html.hub-scrolls .toc.open a.on { background: none; color: var(--muted); font-weight: 400; }
+html.hub-scrolls .zl-t { cursor: auto; }
+
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html">Screens</a><a href="plan.html" aria-current="page">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
-<header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Plan</h1></div></header>
-<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#phases-and-dates">Phases and dates</a><a href="#acceptance-criteria">Acceptance criteria</a><a href="#what-customers-see">What customers see</a><a href="#the-working-example">The working example</a><a href="#what-could-move-the-dates">What could move the dates</a></nav><article><aside class="page-summary"><div class="ps-label">On this page</div><p><strong>This page answers:</strong> what ships when, how we'll know it works, and what could move the dates.</p>
+<nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html">Design</a><a href="screens.html">UI/UX</a><a href="example.html">Example</a><a href="plan.html" aria-current="page">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a><a href="references.html">References</a><a href="changelog.html">Changelog</a></div></nav>
+<header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building · page 6 of 10</div><h1>Plan</h1></div></header>
+<main class="wrap"><nav class="toc" aria-label="On this page"><a href="#phases-and-dates">Phases and dates</a><a href="#phases-on-their-own">Phases on their own</a><a href="#acceptance-criteria">Acceptance criteria</a><a href="#what-customers-see">What customers see</a><a href="#the-working-example">The working example</a><a href="#what-could-move-the-dates">What could move the dates</a></nav><article><aside class="page-summary"><div class="ps-label">On this page</div><p><strong>This page answers:</strong> what ships when, how we'll know it works, and what could move the dates.</p>
 <p><strong>Read this if you're:</strong> in engineering, delivery or customer success.</p>
-<ul><li>Build finishes in week 3; private preview starts when the readiness check is all yes and FitClub agrees (D4) (<a href="#phases-and-dates">Phases and dates</a>)</li><li>Ten tests a person runs on a test account; A9 checks nothing changes for single-location accounts (<a href="#acceptance-criteria">Acceptance criteria</a>)</li><li>Five named accounts see it first, and the flag turns it off (<a href="#what-customers-see">What customers see</a>)</li><li>A freshness target that needs more than a polling change (D1) adds build weeks (<a href="#what-could-move-the-dates">What could move the dates</a>)</li></ul></aside>
+<p><strong>Details Overview steps 3 and 4:</strong> the MVP and what follows.</p>
+<ul><li>Build finishes in week 3; private preview starts when the readiness check is all yes and FitClub agrees (D4) (<a href="#phases-and-dates">Phases and dates</a>)</li><li>Each phase finishes on its own; we can stop after the MVP and leave five accounts running (<a href="#phases-on-their-own">Phases on their own</a>)</li><li>Ten tests a person runs on a test account; A9 checks nothing changes for single-location accounts (<a href="#acceptance-criteria">Acceptance criteria</a>)</li><li>Five named accounts see it first, and the flag turns it off (<a href="#what-customers-see">What customers see</a>)</li><li>A freshness target that needs more than a polling change (D1) adds build weeks (<a href="#what-could-move-the-dates">What could move the dates</a>)</li></ul></aside>
 <h2 id="phases-and-dates">Phases and dates</h2>
 <p><strong>Three build weeks behind a flag, then gates, not code, set each date.</strong> Build bars merge with the flag off. Nothing reaches customers until a phase in <a href="#what-customers-see">What customers see</a> starts.</p>
-<div class="table-wrap"><table class="timeline"><thead><tr><th>Timeline</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr></thead><tbody><tr><td>Availability core, behind a flag</td><td class="bar bar-build"><span>build</span></td><td class="bar bar-build"><span>build</span></td><td></td><td></td></tr><tr><td>Conflict check at booking</td><td></td><td class="bar bar-build"><span>build</span></td><td></td><td></td></tr><tr><td>Screens and &quot;unknown&quot; state</td><td></td><td class="bar bar-build"><span>build</span></td><td class="bar bar-build"><span>build</span></td><td></td></tr><tr><td>Measures and alerts</td><td></td><td></td><td class="bar bar-build"><span>build</span></td><td></td></tr><tr><td>Load test at maximum operator size</td><td></td><td></td><td class="bar bar-build"><span>build</span></td><td class="bar bar-build"><span>build</span></td></tr></tbody></table></div>
-<div class="table-wrap"><table class=""><thead><tr><th>Date</th><th>The gate that sets it</th></tr></thead><tbody><tr><td>Week 1</td><td>Design review with engineering: freshness target (D1) and the new-surface choice.</td></tr><tr><td>Week 3</td><td>Code review and the independent run of the acceptance criteria.</td></tr><tr><td>Private preview start</td><td>The readiness check, and FitClub agreeing to a preview on live scheduling (D4).</td></tr><tr><td>Public preview</td><td>Pilot weeks: enough days with zero stale bookings, and the baseline pulled (D3).</td></tr><tr><td>GA</td><td>A 30-day hold on public preview, the price decision, and a notice period for the price change.</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="timeline"><thead><tr><th>Timeline</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th></tr></thead><tbody><tr><td>Availability core, behind a flag</td><td class="bar bar-build" data-label="Week 1"><span>build</span></td><td class="bar bar-build" data-label="Week 2"><span>build</span></td><td data-label="Week 3"></td><td data-label="Week 4"></td></tr><tr><td>Conflict check at booking</td><td data-label="Week 1"></td><td class="bar bar-build" data-label="Week 2"><span>build</span></td><td data-label="Week 3"></td><td data-label="Week 4"></td></tr><tr><td>Screens and &quot;unknown&quot; state</td><td data-label="Week 1"></td><td class="bar bar-build" data-label="Week 2"><span>build</span></td><td class="bar bar-build" data-label="Week 3"><span>build</span></td><td data-label="Week 4"></td></tr><tr><td>Measures and alerts</td><td data-label="Week 1"></td><td data-label="Week 2"></td><td class="bar bar-build" data-label="Week 3"><span>build</span></td><td data-label="Week 4"></td></tr><tr><td>Load test at maximum operator size</td><td data-label="Week 1"></td><td data-label="Week 2"></td><td class="bar bar-build" data-label="Week 3"><span>build</span></td><td class="bar bar-build" data-label="Week 4"><span>build</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Date</th><th>The gate that sets it</th></tr></thead><tbody><tr><td>Week 1</td><td data-label="The gate that sets it">Design review with engineering: freshness target (D1) and the new-surface choice.</td></tr><tr><td>Week 3</td><td data-label="The gate that sets it">Code review and the independent run of the acceptance criteria.</td></tr><tr><td>Private preview start</td><td data-label="The gate that sets it">The readiness check, and FitClub agreeing to a preview on live scheduling (D4).</td></tr><tr><td>Public preview</td><td data-label="The gate that sets it">Pilot weeks: enough days with zero stale bookings, and the baseline pulled (D3).</td></tr><tr><td>GA</td><td data-label="The gate that sets it">A 30-day hold on public preview, the price decision, and a notice period for the price change.</td></tr></tbody></table></div>
 <p>Writing the code does not set any of these. Gates do.</p>
+<h2 id="phases-on-their-own">Phases on their own</h2>
+<p><strong>Each phase finishes on its own, and the MVP is the only one with real build in it.</strong> One card per phase: what it delivers alone, how we know it's done, what it needs first, and what stays unsolved if we pause after it.</p>
+<div class="phases"><div class="phase"><h4>MVP: private preview</h4><p><b>Build time</b>About 3 weeks, two engineers</p><p><b>Delivers</b>Five named accounts book across sites from one view, with a conflict check at booking.</p><p><b>Done when</b>A1 to A10 pass on a test account, and the readiness check is all yes.</p><p><b>Needs first</b>The freshness target (D1) and FitClub's yes (D4).</p><p><b>If we pause here</b>Five accounts stop phoning. Every other multi-location account works as it does today.</p></div><div class="phase"><h4>Phase 2: public preview</h4><p><b>Build time</b>About 1 week: the load test and opt-in</p><p><b>Delivers</b>Any multi-location account can opt in.</p><p><b>Done when</b>The load test passes at the largest operator, with zero stale bookings through the pilot weeks.</p><p><b>Needs first</b>The MVP, and the baseline (D3).</p><p><b>If we pause here</b>Opted-in accounts keep the view under a preview label. No price, no service guarantee.</p></div><div class="phase"><h4>Phase 3: GA</h4><p><b>Build time</b>No build: a 30-day hold</p><p><b>Delivers</b>The view is on by default, with a price and the standard service agreement.</p><p><b>Done when</b>Public preview holds for 30 days and the price is decided.</p><p><b>Needs first</b>Phase 2, the price decision and the notice period.</p><p><b>If we pause here</b>Nothing in this RFC is left. Leave and contracted hours are a separate fast-follow (D2).</p></div></div>
+<p>If another project comes first, the MVP is safe to leave running: the flag stays on for five accounts and the alert keeps watching. Waiting more than a quarter before phase 2 means re-running the load test.</p>
 <h2 id="acceptance-criteria">Acceptance criteria</h2>
 <p><strong>Ten tests a person runs on a test account; one checks that nothing changes for single-location accounts.</strong> The outcome UAT and the contract with engineering.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>#</th><th>Who</th><th>Does this</th><th>Sees this</th><th>Where to look</th><th>Ships</th></tr></thead><tbody><tr><td>A1</td><td>Scheduler at an operator with 3 locations</td><td>Opens the availability view</td><td>Every location's staff and free slots in one grid, for the same time range.</td><td>Availability view</td><td>Week 2</td></tr><tr><td>A2</td><td>Scheduler</td><td>Books a free slot from the view</td><td>The booking is made and appears in that location's calendar. No second screen.</td><td>Availability view, then the location calendar</td><td>Week 2</td></tr><tr><td>A3</td><td>Location manager at one site</td><td>Marks a staff member booked at that site, then the scheduler reloads the view</td><td>The slot is no longer shown as free. guards: silent: no stale free slot</td><td>Availability view</td><td>Week 2</td></tr><tr><td>A4</td><td>Scheduler, with a slot just taken at the source</td><td>Tries to book that slot from an open view</td><td>The booking is refused with a clear message, and the view updates. No double-booking is created. guards: silent: no stale free slot</td><td>Booking dialog, then the location calendar</td><td>Week 2</td></tr><tr><td>A5</td><td>Scheduler, with one location's data unavailable</td><td>Opens the view</td><td>That location shows as &quot;unknown&quot;, never as free. The other locations still load. guards: silent: unavailable shown as free</td><td>Availability view</td><td>Week 3</td></tr><tr><td>A6</td><td>Scheduler, with a location the system cannot classify</td><td>Opens the view</td><td>That location shows as &quot;unknown&quot; with the same wording as A5. Its slots cannot be booked from the view.</td><td>Availability view</td><td>Week 3</td></tr><tr><td>A7</td><td>Admin at operator A</td><td>Opens the view, and tries a direct link to operator B's view</td><td>Only operator A's staff appear. The direct link is refused. guards: availability never leaks across operators</td><td>Availability view, and the link</td><td>Week 2</td></tr><tr><td>A8</td><td>Scheduler at the largest supported operator</td><td>Opens the view</td><td>The grid loads fast enough to be used as a live view, not run as a report.</td><td>Availability view, load-test results</td><td>Week 3</td></tr><tr><td>A9</td><td>Scheduler at a single-location account</td><td>Uses Tempo as usual</td><td>Nothing changes. No new menu item, no new screen, no extra step.</td><td>Navigation and the calendar</td><td>Week 2</td></tr><tr><td>A10</td><td>Scheduler in the first preview account</td><td>Books across locations for a week</td><td>Each booking that starts in the view is logged with its origin. A &quot;left to reconcile&quot; event is logged if they leave.</td><td>Booking log and dashboard</td><td>Week 3</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>#</th><th>Who</th><th>Does this</th><th>Sees this</th><th>Where to look</th><th>Ships</th></tr></thead><tbody><tr><td>A1</td><td data-label="Who">Scheduler at an operator with 3 locations</td><td data-label="Does this">Opens the availability view</td><td data-label="Sees this">Every location's staff and free slots in one grid, for the same time range.</td><td data-label="Where to look">Availability view</td><td data-label="Ships">Week 2</td></tr><tr><td>A2</td><td data-label="Who">Scheduler</td><td data-label="Does this">Books a free slot from the view</td><td data-label="Sees this">The booking is made and appears in that location's calendar. No second screen.</td><td data-label="Where to look">Availability view, then the location calendar</td><td data-label="Ships">Week 2</td></tr><tr><td>A3</td><td data-label="Who">Location manager at one site</td><td data-label="Does this">Marks a staff member booked at that site, then the scheduler reloads the view</td><td data-label="Sees this">The slot is no longer shown as free. guards: silent: no stale free slot</td><td data-label="Where to look">Availability view</td><td data-label="Ships">Week 2</td></tr><tr><td>A4</td><td data-label="Who">Scheduler, with a slot just taken at the source</td><td data-label="Does this">Tries to book that slot from an open view</td><td data-label="Sees this">The booking is refused with a clear message, and the view updates. No double-booking is created. guards: silent: no stale free slot</td><td data-label="Where to look">Booking dialog, then the location calendar</td><td data-label="Ships">Week 2</td></tr><tr><td>A5</td><td data-label="Who">Scheduler, with one location's data unavailable</td><td data-label="Does this">Opens the view</td><td data-label="Sees this">That location shows as &quot;unknown&quot;, never as free. The other locations still load. guards: silent: unavailable shown as free</td><td data-label="Where to look">Availability view</td><td data-label="Ships">Week 3</td></tr><tr><td>A6</td><td data-label="Who">Scheduler, with a location the system cannot classify</td><td data-label="Does this">Opens the view</td><td data-label="Sees this">That location shows as &quot;unknown&quot; with the same wording as A5. Its slots cannot be booked from the view.</td><td data-label="Where to look">Availability view</td><td data-label="Ships">Week 3</td></tr><tr><td>A7</td><td data-label="Who">Admin at operator A</td><td data-label="Does this">Opens the view, and tries a direct link to operator B's view</td><td data-label="Sees this">Only operator A's staff appear. The direct link is refused. guards: availability never leaks across operators</td><td data-label="Where to look">Availability view, and the link</td><td data-label="Ships">Week 2</td></tr><tr><td>A8</td><td data-label="Who">Scheduler at the largest supported operator</td><td data-label="Does this">Opens the view</td><td data-label="Sees this">The grid loads fast enough to be used as a live view, not run as a report.</td><td data-label="Where to look">Availability view, load-test results</td><td data-label="Ships">Week 3</td></tr><tr><td>A9</td><td data-label="Who">Scheduler at a single-location account</td><td data-label="Does this">Uses Tempo as usual</td><td data-label="Sees this">Nothing changes. No new menu item, no new screen, no extra step.</td><td data-label="Where to look">Navigation and the calendar</td><td data-label="Ships">Week 2</td></tr><tr><td>A10</td><td data-label="Who">Scheduler in the first preview account</td><td data-label="Does this">Books across locations for a week</td><td data-label="Sees this">Each booking that starts in the view is logged with its origin. A &quot;left to reconcile&quot; event is logged if they leave.</td><td data-label="Where to look">Booking log and dashboard</td><td data-label="Ships">Week 3</td></tr></tbody></table></div>
 <h2 id="what-customers-see">What customers see</h2>
 <p><strong>Five named accounts see it first, and the flag turns it off.</strong> Who sees it at each phase, what we promise, and how we roll back.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>Phase</th><th>Audience</th><th>Flag state</th><th>Commitments</th><th>Exit criteria</th><th>Rollback</th></tr></thead><tbody><tr><td>Private preview</td><td>Five named accounts including FitClub and BrightSmile</td><td>On for opted-in</td><td>Preview label, no price shown, no service guarantee</td><td>Zero stale-slot bookings observed. Schedulers report they stopped confirming by phone.</td><td>Flag off, no data left behind</td></tr><tr><td>Public preview</td><td>Opted-in multi-location accounts</td><td>On for self-selected</td><td>Preview label, indicative price, no service guarantee</td><td>View-origin booking share rising. No critical conflicts.</td><td>Flag off, notify opted-in accounts</td></tr><tr><td>GA</td><td>All multi-location accounts</td><td>On by default</td><td>Standard service agreement, price confirmed, label removed</td><td>Held 30 days. Reconciliation-free rate moving.</td><td>Incident process only, then review</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Phase</th><th>Audience</th><th>Flag state</th><th>Commitments</th><th>Exit criteria</th><th>Rollback</th></tr></thead><tbody><tr><td>Private preview</td><td data-label="Audience">Five named accounts including FitClub and BrightSmile</td><td data-label="Flag state">On for opted-in</td><td data-label="Commitments">Preview label, no price shown, no service guarantee</td><td data-label="Exit criteria">Zero stale-slot bookings observed. Schedulers report they stopped confirming by phone.</td><td data-label="Rollback">Flag off, no data left behind</td></tr><tr><td>Public preview</td><td data-label="Audience">Opted-in multi-location accounts</td><td data-label="Flag state">On for self-selected</td><td data-label="Commitments">Preview label, indicative price, no service guarantee</td><td data-label="Exit criteria">View-origin booking share rising. No critical conflicts.</td><td data-label="Rollback">Flag off, notify opted-in accounts</td></tr><tr><td>GA</td><td data-label="Audience">All multi-location accounts</td><td data-label="Flag state">On by default</td><td data-label="Commitments">Standard service agreement, price confirmed, label removed</td><td data-label="Exit criteria">Held 30 days. Reconciliation-free rate moving.</td><td data-label="Rollback">Incident process only, then review</td></tr></tbody></table></div>
 <details class="detail"><summary>Detail: Launch Readiness Check</summary><div class="detail-body"><p>Each phase starts only when every line is a yes:</p>
 <ul><li><input type="checkbox" disabled> The customer path is walked through the acceptance criteria</li><li><input type="checkbox" disabled> Tests are green</li><li><input type="checkbox" disabled> The kill switch is tested</li><li><input type="checkbox" disabled> The measures are live</li><li><input type="checkbox" disabled> A monitoring owner is named</li><li><input type="checkbox" disabled> Support and Sales are ready</li><li><input type="checkbox" disabled> The approval is recorded</li></ul>
 <p>Before private preview, these must also be live: the <code>booking_originated_in_unified_view</code> event, the <code>reconciliation_event</code> event, a dashboard of booking origin, booking-conflict rate and view p95, and an alert when the conflict rate passes 0.1%.</p></div></details>
 <h2 id="the-working-example">The working example</h2>
-<p><strong>There isn't one in this fictional case; no branch has been built.</strong> So there are no sizes or checks to report. The dates above come from the gates, not from a build estimate. When engineering builds a working example, record its branches, indicative size and what was checked here.</p>
-<details class="detail"><summary>Detail: branches, PRs and what was checked</summary><div class="detail-body"><p>None yet. Record one row per branch or PR here: what it holds, size, tests and review findings.</p></div></details>
+<p><strong>There isn't one in this fictional case; no branch has been built.</strong> So there are no sizes or checks to report. The dates above come from the gates, not from a build estimate. When engineering builds a working example, record its branches, indicative size and what was checked here, and map each screen to its code on <a href="example.html">Working example</a>.</p>
+<details class="detail"><summary>Detail: branches, sizes and what was checked</summary><div class="detail-body"><p>None yet. Record one row per branch here: what it holds, size, tests and review findings.</p></div></details>
 <h2 id="what-could-move-the-dates">What could move the dates</h2>
 <p><strong>The freshness target (D1) and FitClub's agreement (D4) are the two biggest.</strong> What would make a date slip, and what we'd do.</p>
 <ul><li>The freshness target needs more than a polling change (D1). That adds build weeks.</li><li>FitClub will not run a preview on live scheduling (D4). We would need another account and a longer pilot.</li><li>A confirmed stale booking in private preview. We stop and investigate before any wider phase.</li><li>The load test fails at the largest operator. We fix it or degrade the view before public preview.</li><li>The notice period on a price change runs past the 30-day hold.</li></ul></article></main>
+<nav class="pager" aria-label="Continue reading"><div class="wrap">
+<p class="pg-here">You've reached the end of <b>Plan</b>, page 6 of 10.</p>
+<div class="pg-two"><a class="pg-prev" href="example.html" rel="prev"><small>Previous · page 5 of 10</small><b>Working example</b></a><a class="pg-next" href="decisions.html" rel="next"><small>Next · page 7 of 10</small><b>Decisions</b><span>What's decided, what's still open, and how we'll know it worked.</span></a></div>
+<ol class="pg-all" aria-label="All pages"><li><a href="index.html"><i>1</i>Overview</a></li><li><a href="customers.html"><i>2</i>Customers</a></li><li><a href="design.html"><i>3</i>Design</a></li><li><a href="screens.html"><i>4</i>UI/UX</a></li><li><a href="example.html"><i>5</i>Working example</a></li><li><a href="plan.html" aria-current="page"><i>6</i>Plan</a></li><li><a href="decisions.html"><i>7</i>Decisions</a></li><li><a href="evidence.html"><i>8</i>Evidence</a></li><li><a href="references.html"><i>9</i>References</a></li><li><a href="changelog.html"><i>10</i>Changelog</a></li></ol>
+</div></nav>
 <footer class="wrap"><p>Rendered from <code>plan.md</code>. Edit the markdown, not this page.</p></footer>
 <script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
    "All pages" button where they don't fit (every phone), and on phones the section list becomes a
@@ -287,7 +406,10 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
   function fitPages() {
     if (!pbtn) return;
-    tabs.classList.remove('compact');
+    tabs.classList.remove('compact', 'short-name', 'no-name');
+    // On a wide screen keep every page link in view: shorten the RFC's name, then drop it, before the links ever collapse.
+    var over = function () { return list.scrollWidth > list.clientWidth + 1; };
+    if (innerWidth > 760 && over()) { tabs.classList.add('short-name'); if (over()) tabs.classList.add('no-name'); }
     var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
     tabs.classList.toggle('compact', small);
     if (!small) setPages(false);
@@ -317,6 +439,7 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
   btn.querySelector('small').textContent = 'On this page';
+  var count = document.createElement('div'); count.className = 'toc-count'; toc.insertBefore(count, toc.firstChild);
   toc.insertBefore(btn, toc.firstChild);
   function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
@@ -338,6 +461,7 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
     current = idx;
     links.forEach(function (a, k) { var on = k === idx; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     btn.querySelector('b').textContent = idx >= 0 ? links[idx].textContent : 'Jump to a section';
+    var lab = idx >= 0 ? (idx + 1) + ' of ' + links.length : ''; btn.querySelector('small').textContent = 'On this page' + (lab ? ' · ' + lab : ''); count.textContent = lab ? 'Section ' + lab : links.length + ' sections';
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
   addEventListener('scroll', onScroll, { passive: true });
@@ -411,6 +535,29 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
   if (document.readyState === 'complete') mark(); else addEventListener('load', mark);
   document.addEventListener('toggle', function () { setTimeout(mark, 50); }, true);
+})();
+
+/* rfc-nav2: a link to anything inside a closed Detail block opens it, and one button opens or closes them all. */
+(function () {
+  function reveal(id) {
+    var t = id && document.getElementById(id), opened = false; if (!t) return false;
+    for (var e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS' && !e.open) { e.open = true; opened = true; }
+    return opened;
+  }
+  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (reveal(id)) document.getElementById(id).scrollIntoView(); }
+  addEventListener('hashchange', fromHash); fromHash();
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="#"]'); if (!a || a.pathname !== location.pathname || !a.hash) return;
+    var id = decodeURIComponent(a.hash.slice(1));
+    if (reveal(id)) requestAnimationFrame(function () { document.getElementById(id).scrollIntoView(); });
+  });
+  var all = [].slice.call(document.querySelectorAll('details')), box = document.querySelector('.page-summary');
+  if (all.length < 2 || !box) return;
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ps-all';
+  function label() { var open = all.every(function (d) { return d.open; }); btn.textContent = open ? 'Close all detail' : 'Open all ' + all.length + ' detail sections'; btn.setAttribute('aria-pressed', open ? 'true' : 'false'); return open; }
+  btn.onclick = function () { var to = !label(); all.forEach(function (d) { d.open = to; }); label(); };
+  document.addEventListener('toggle', label, true);
+  label(); box.appendChild(btn);
 })();
 </script>
 </body>

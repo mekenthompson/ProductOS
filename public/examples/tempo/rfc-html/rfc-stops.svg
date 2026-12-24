@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 418" width="400" height="418" role="img" aria-label="This RFC on the three steps of filling a shift: one view of every site to find who's free, a conflict check at booking, and no confirmation call. None of it is built yet." font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" fill="none">
+<defs><marker id="rfcstopssvg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#52525b"/></marker></defs>
+<rect x="0.5" y="0.5" width="399" height="417" rx="12" fill="#ffffff" stroke="#e4e4e7"/>
+<rect x="20" y="18" width="267" height="22" rx="11" fill="#f4f4f5"/><text x="32" y="33" font-size="12" font-weight="600" fill="#18181b">This RFC, on the scheduler's three steps</text>
+<text x="20" y="66" font-size="11.5" font-weight="700" fill="#52525b">1 · Find who's free</text>
+<rect x="20" y="76" width="360" height="93" rx="8" fill="#eaf1fe" stroke="#52525b" stroke-dasharray="5 4"/>
+<text x="34" y="97" font-size="13" font-weight="600" fill="#1466f8">One view of every site's current availability</text>
+<text x="34" y="113" font-size="11.5" fill="#18181b">MVP, for five named accounts. Opt-in in phase 2, on by</text>
+<text x="34" y="128" font-size="11.5" fill="#18181b">default in phase 3.</text>
+<rect x="34" y="138" width="94" height="18" rx="9" fill="#ffffff" stroke="#52525b" stroke-dasharray="3 3"/><text x="43" y="151" font-size="10.5" font-weight="600" fill="#52525b">Not proven yet</text>
+<text x="20" y="189" font-size="11.5" font-weight="700" fill="#52525b">2 · Book</text>
+<rect x="20" y="199" width="360" height="78" rx="8" fill="#eaf1fe" stroke="#52525b" stroke-dasharray="5 4"/>
+<text x="34" y="220" font-size="13" font-weight="600" fill="#1466f8">A conflict check at the moment of booking</text>
+<text x="34" y="236" font-size="11.5" fill="#18181b">MVP. A slot just taken is refused, with alternatives.</text>
+<rect x="34" y="246" width="94" height="18" rx="9" fill="#ffffff" stroke="#52525b" stroke-dasharray="3 3"/><text x="43" y="259" font-size="10.5" font-weight="600" fill="#52525b">Not proven yet</text>
+<text x="20" y="297" font-size="11.5" font-weight="700" fill="#52525b">3 · Confirm</text>
+<rect x="20" y="307" width="360" height="93" rx="8" fill="#eaf1fe" stroke="#52525b" stroke-dasharray="5 4"/>
+<text x="34" y="328" font-size="13" font-weight="600" fill="#1466f8">No call to confirm</text>
+<text x="34" y="344" font-size="11.5" fill="#18181b">MVP. A site that doesn't answer shows as unknown, never</text>
+<text x="34" y="359" font-size="11.5" fill="#18181b">as free.</text>
+<rect x="34" y="369" width="94" height="18" rx="9" fill="#ffffff" stroke="#52525b" stroke-dasharray="3 3"/><text x="43" y="382" font-size="10.5" font-weight="600" fill="#52525b">Not proven yet</text>
+</svg>

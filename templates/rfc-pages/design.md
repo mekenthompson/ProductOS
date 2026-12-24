@@ -22,13 +22,18 @@ title: Design
 
 **{{The takeaway, e.g. "One view reads every site's availability; nothing is copied."}}** How each part works now, checked in the code, and how it would work.
 
-<!-- Open with the system diagram: the parts the change touches, what flows between them, and the
-     edge that's added or removed. ![The system after the change](system.svg "The one claim it makes.")
+<!-- Open with the system pair: the parts the change touches and what flows between them, today,
+     then the same parts in the same places with each change highlighted. Leave a blank line between
+     two wide pictures so each gets the full width:
+     ![The system today](system-today.svg "1. Today. The one claim it makes.")
+
+     ![The system proposed](system-proposed.svg "2. Proposed. The one claim it makes.")
      Across a team's RFCs, draw the same set in the same order and look, so a reader who has seen
      one can read the next: the system today, the system proposed (same parts, same places), the
      journey today and proposed (one person, one real record: what they do, what the screen
      shows, what runs behind it), what we store, and the states a record moves through. Leave one
-     out only when the RFC has nothing to show for it, and say so. -->
+     out only when the RFC has nothing to show for it, and say so. `tools/rfc-pages/diagram-set/kit.py`
+     draws all five; Tempo's `diagrams.py` is a worked set. -->
 
 | Part | Today | Proposed |
 |---|---|---|
