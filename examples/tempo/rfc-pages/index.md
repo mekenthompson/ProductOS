@@ -24,6 +24,9 @@ tracker_link: "https://example.com/tempo/projects/TEMPO-412"
 > - It stops at phase 3: leave and contracted hours stay with the outcome ([Beyond this RFC](#beyond-this-rfc))
 > - One decision blocks the start: how fresh the view must be (D1), due 2026-02-19 ([What we need](#what-we-need))
 
+> [!TIP] No working example yet
+> **This RFC has no working example, because Tempo is a fictional company.** A real RFC carries working code on the production codebases, so product and design can settle how it looks, reads and behaves in the real product, and engineering then builds it their way. [Working example](example.md)
+
 ## The problem
 
 **A scheduler at a multi-location operator makes three calls to fill one shift, and still books into a collision.** The Saturday shift from [Customers](customers.md#the-problem-in-one-real-example), today and after:
@@ -133,10 +136,11 @@ tracker_link: "https://example.com/tempo/projects/TEMPO-412"
 | [Customers](customers.md) | Who has this problem, and how do we know? | Product, sales, customer success |
 | [Design](design.md) | How does it work, and what should we challenge? | Engineering, design |
 | [UI/UX](screens.md) | What will people see? | Design, product |
+| [Working example](example.md) | Which code sits behind each screen, and what can engineering replace? | Engineering |
 | [Plan](plan.md) | What ships when, and how do we know it works? | Engineering, delivery |
 | [Decisions](decisions.md) | What's decided, and what's open? | Approvers |
 | [Evidence](evidence.md) | Where does each claim come from? | Anyone checking a claim |
 | [References](references.md) | What does this build on, and where is it? | Anyone after the earlier plan, the research, a ticket or the code |
 | [Changelog](changelog.md) | What changed since I last read this? | Anyone coming back |
 
-**The reference is the code:** no working example exists in this fictional case. When one does, its draft branches are listed on [Plan](plan.md#the-working-example).
+**The reference is the code:** no working example exists in this fictional case. When one does, its working branches are listed on [Working example](example.md).

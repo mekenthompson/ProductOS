@@ -53,7 +53,7 @@ title: References
 
 | Reference | What it is | State |
 |---|---|---|
-| {{Repo and branch, pull request, design file, Job Spec, vision}} | {{…}} | {{Draft, merged, read not run}} |
+| {{Repo and branch, design file, Job Spec, vision}} | {{…}} | {{Working branch, merged, read not run}} |
 
 ## Sources
 

@@ -34,6 +34,6 @@ nav: Changelog
 
 **The pages are the summary.** The reference is the documented code and design.
 
-- **Working example:** {{the draft branch or pull request, per repo}}.
+- **Working example:** {{the working branches, per repo}}, on [Working example](example.md).
 - **This RFC's markdown:** {{the folder and branch}}.
 - **Decisions:** [the decision log](decisions.md).

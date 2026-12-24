@@ -33,6 +33,11 @@ tracker_link: "{{link to it}}"
 > - {{What each later phase adds, and where we can stop}} ([After the MVP](#after-the-mvp))
 > - {{The decision that blocks the start}} ([What we need](#what-we-need))
 
+<!-- Say on the front page what the working example is for. With none yet, title the callout
+     "No working example yet" and say so in its first sentence. -->
+> [!TIP] A working example, not the build
+> **This RFC comes with a working example on our production codebases.** {{How many screens on [UI/UX](screens.md) run on real branches, in which repos}}, so product and design can settle how it looks, reads and behaves in the real product. It's a worked example, not the build: engineering reviews it, then keeps, changes or replaces any part. [Working example](example.md)
+
 ## The problem
 
 <!-- One real example, with its real cost: who has the problem, when, and what goes wrong.
@@ -156,9 +161,10 @@ tracker_link: "{{link to it}}"
 | [Customers](customers.md) | Who has this problem, and how do we know? | Product, sales, customer success |
 | [Design](design.md) | How does it work, and what should we challenge? | Engineering, design |
 | [UI/UX](screens.md) | What will people see? | Design, product |
+| [Working example](example.md) | Which code sits behind each screen, and what can engineering replace? | Engineering |
 | [Plan](plan.md) | What ships when, and how do we know it works? | Engineering, delivery |
 | [Decisions](decisions.md) | What's decided, and what's open? | Approvers |
 | [Evidence](evidence.md) | Where does each claim come from? | Anyone checking a claim |
 | [Changelog](changelog.md) | What changed since I last read this? | Anyone coming back |
 
-**The reference is the code:** {{the working example's draft branches or pull request, and this RFC's markdown}}.
+**The reference is the code:** {{the working example's working branches, listed on [Working example](example.md), and this RFC's markdown}}.

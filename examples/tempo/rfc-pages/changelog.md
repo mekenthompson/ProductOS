@@ -26,6 +26,6 @@ nav: Changelog
 
 **The pages are the summary.** The reference is the documented code and design.
 
-- **Working example:** none in this fictional case. Record its draft branches on [Plan](plan.md#the-working-example).
+- **Working example:** none in this fictional case. Record its working branches on [Working example](example.md).
 - **This RFC's markdown:** `examples/tempo/rfc-pages/`.
 - **Decisions:** [the decision log](decisions.md).

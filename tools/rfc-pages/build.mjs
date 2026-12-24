@@ -3,7 +3,7 @@
  * RFC page set: markdown for agents, HTML for humans.
  *
  * Renders a folder of RFC pages written in markdown (index.md, customers.md, mvp.md,
- * design.md, screens.md, plan.md, decisions.md, evidence.md, changelog.md) into a linked,
+ * design.md, screens.md, example.md, plan.md, decisions.md, evidence.md, changelog.md) into a linked,
  * styled HTML page set people can review, and checks the markdown against the
  * page-set rules. No dependencies: Node 18 or later.
  *
@@ -75,6 +75,11 @@ export const PAGES = [
     'How it works, today and proposed', 'Decisions to challenge', 'How it fails for the user', 'Lines we hold',
     'Risks', 'Spec', "What we deliberately don't build"] },
   { file: 'screens', label: 'UI/UX', required: false, headings: ['How to read these screens'] },
+  // The working example: the code behind the screens, on working branches in the product's own repos.
+  // It settles the experience; it is not the build. `label` is the tab, kept short so every tab fits; `name` is the page.
+  { file: 'example', label: 'Example', name: 'Working example', required: true, headings: [
+    "What it is, and what it isn't", 'Where it stands', 'From screen to code', 'Behind the screens',
+    'What engineering should challenge', "What's missing"] },
   { file: 'plan', label: 'Plan', required: true, headings: [
     'Phases and dates', 'Phases on their own', 'Acceptance criteria', 'What customers see', 'The working example', 'What could move the dates'] },
   { file: 'decisions', label: 'Decisions', required: true, headings: [
@@ -421,7 +426,7 @@ export function check(srcDir) {
   let outside = 0;
   for (const p of PAGES) {
     if (!files.has(`${p.file}.md`)) {
-      if (p.required) errors.push(`${p.file}.md is missing (the ${p.label} page).`);
+      if (p.required) errors.push(`${p.file}.md is missing (the ${p.name || p.label} page).${p.file === 'example' ? ' Every RFC has one: with no working example yet, the page says so and what one would need to show.' : ''}`);
       else if (p.file === 'references') warn.push('references.md is missing. Add it so a reader can open the earlier plans, research, tracker and code this RFC builds on, and see which of them it replaces.');
       else if (p.file === 'changelog') warn.push('changelog.md is missing. Add it before the second shared version, so returning readers can see what changed.');
       continue;
@@ -577,6 +582,8 @@ export function check(srcDir) {
       const need = tablesIn(sec('What we need')).find((t) => t.head.some((c) => c.includes('owner')));
       if (!need) errors.push('index.md: "What we need" needs a table with an Owner column.');
       else if (!need.body.some((r) => /how far|commit/i.test(r.join(' ')))) warn.push('index.md: "What we need" does not ask how far to commit now (the MVP only, or further). Add it unless the RFC has one phase.');
+      // The front page says what the working example is for, before the first section.
+      if (files.has('example.md') && !body.split(/^## /m)[0].includes('(example.md')) errors.push('index.md: before "The problem", add a "> [!TIP]" callout saying the RFC comes with a working example on the production codebases (or has none yet), that it is not the build, and linking example.md.');
       const deeper = sec('Go deeper');
       for (const q of PAGES) if (q.file !== 'index' && files.has(`${q.file}.md`) && !deeper.includes(`(${q.file}.md`)) errors.push(`index.md: "Go deeper" should link ${q.file}.md and say what it answers.`);
     }
@@ -614,6 +621,12 @@ export function check(srcDir) {
     if (p.file === 'decisions') {
       const log = tables.find((t) => t.head.some((c) => c.includes('owner')) && t.head.some((c) => c.includes('due') || c.includes('by when')));
       if (!log) errors.push('decisions.md: the decision log needs Owner and Due columns.');
+    }
+    if (p.file === 'example') {
+      const map = tables.find((t) => t.head.some((c) => c.includes('screen')) && t.head.some((c) => c.includes('branch')));
+      if (!map) errors.push('example.md: "From screen to code" needs a table with Screen and Branch columns, one row per card on UI/UX, saying what ran.');
+      // The branch is the deliverable. A working example needs no pull request, so a missing one is not a gap.
+      if (/\b(has|have|with) no (draft )?pull requests?\b|\bno (draft )?pull requests? (yet|opened)\b/i.test(prose(body))) warn.push('example.md: a missing pull request is written up as a gap. A working example lives on working branches, pushed so others can pull and run them; engineering may throw the code away. Say which code is not on a pushed branch instead.');
     }
     if (p.file === 'screens') {
       const cards = [...body.matchAll(/^###\s+(.*)$/gm)];
@@ -669,7 +682,7 @@ export function check(srcDir) {
 // Words on the surface of each page: what a reader sees before opening anything, tables included.
 // A budget is a guide to length, not a target to land on: up to 5% over is noise, so the warning starts past that.
 const SLACK = 1.05;
-const BUDGETS = { index: 1000, mvp: 900, customers: 1500, design: 1800, screens: 2000, plan: 2000, decisions: 1400, evidence: 800, references: 800, changelog: 600 };
+const BUDGETS = { index: 1000, mvp: 900, customers: 1500, design: 1800, screens: 2000, example: 900, plan: 2000, decisions: 1400, evidence: 800, references: 800, changelog: 600 };
 const BASE_CSS = fs.readFileSync(new URL('./rfc-pages.css', import.meta.url), 'utf8');
 const NAV_JS = fs.readFileSync(new URL('./rfc-pages.js', import.meta.url), 'utf8');
 
@@ -739,25 +752,25 @@ function build(srcDir, outDir, opts) {
     const prevP = at > 0 ? all[at - 1] : null;
     const nextP = at < all.length - 1 ? all[at + 1] : null;
     const pager = all.length < 2 ? '' : `<nav class="pager" aria-label="Continue reading"><div class="wrap">
-<p class="pg-here">You've reached the end of <b>${esc(p.label)}</b>, page ${at + 1} of ${all.length}.</p>
-<div class="pg-two">${prevP ? `<a class="pg-prev" href="${prevP.file}.html" rel="prev"><small>Previous · page ${at} of ${all.length}</small><b>${esc(prevP.label)}</b></a>` : `<span class="pg-prev pg-none"><small>Page 1 of ${all.length}</small><b>Start of the RFC</b></span>`}${nextP
-  ? `<a class="pg-next" href="${nextP.file}.html" rel="next"><small>Next · page ${at + 2} of ${all.length}</small><b>${esc(nextP.label)}</b><span>${esc(answers[nextP.file])}</span></a>`
+<p class="pg-here">You've reached the end of <b>${esc(p.name || p.label)}</b>, page ${at + 1} of ${all.length}.</p>
+<div class="pg-two">${prevP ? `<a class="pg-prev" href="${prevP.file}.html" rel="prev"><small>Previous · page ${at} of ${all.length}</small><b>${esc(prevP.name || prevP.label)}</b></a>` : `<span class="pg-prev pg-none"><small>Page 1 of ${all.length}</small><b>Start of the RFC</b></span>`}${nextP
+  ? `<a class="pg-next" href="${nextP.file}.html" rel="next"><small>Next · page ${at + 2} of ${all.length}</small><b>${esc(nextP.name || nextP.label)}</b><span>${esc(answers[nextP.file])}</span></a>`
   : `<a class="pg-next" href="${all[0].file}.html"><small>End of the RFC · back to page 1</small><b>${esc(all[0].label)}</b><span>${esc(answers[all[0].file])}</span></a>`}</div>
-<ol class="pg-all" aria-label="All pages">${all.map((q, k) => `<li><a href="${q.file}.html"${q.file === p.file ? ' aria-current="page"' : ''}><i>${k + 1}</i>${esc(q.label)}</a></li>`).join('')}</ol>
+<ol class="pg-all" aria-label="All pages">${all.map((q, k) => `<li><a href="${q.file}.html"${q.file === p.file ? ' aria-current="page"' : ''}><i>${k + 1}</i>${esc(q.name || q.label)}</a></li>`).join('')}</ol>
 </div></nav>`;
     const isIndex = p.file === 'index';
     const header = isIndex
       ? `<header class="hero"><div class="wrap"><div class="kicker">RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(index.title || data.title)}</h1>${index.headline ? `<p class="headline">${esc(index.headline)}</p>` : ''}${statusLine()}</div></header>`
-      : `<header class="hero small"><div class="wrap"><div class="kicker">${esc(index.title || '')} · RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(data.title || p.label)}</h1></div></header>`;
+      : `<header class="hero small"><div class="wrap"><div class="kicker">${esc(index.title || '')} · RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(data.title || p.name || p.label)}</h1></div></header>`;
     const tocHtml = toc.length > 2 ? `<nav class="toc" aria-label="On this page">${toc.map((t) => `<a href="#${t.id}">${esc(t.text)}</a>`).join('')}</nav>` : '';
     // Said plainly for search and link previews: what the set is, and which page this is.
-    const about = `${index.title || 'This'} is a product RFC (a request for comments, or product spec). This is its ${p.label} page${answers[p.file] ? `: ${answers[p.file].replace(/[.?!]+$/, '')}` : ''}. One of ${all.length} linked pages with diagrams, tables and sections that open for detail.`.slice(0, 590);
+    const about = `${index.title || 'This'} is a product RFC (a request for comments, or product spec). This is its ${p.name || p.label} page${answers[p.file] ? `: ${answers[p.file].replace(/[.?!]+$/, '')}` : ''}. One of ${all.length} linked pages with diagrams, tables and sections that open for detail.`.slice(0, 590);
     const page = `<!DOCTYPE html>
 <html lang="${esc(index.lang || 'en')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${all.length > 1 ? hubScript(all.filter((q) => q.file !== 'index').map((q) => q.file), p.file) : ''}<title>${isIndex ? esc(index.title || data.title || 'RFC') : `${esc(data.title || p.label)} · ${esc(index.title || 'RFC')}`}</title>
+${all.length > 1 ? hubScript(all.filter((q) => q.file !== 'index').map((q) => q.file), p.file) : ''}<title>${isIndex ? esc(index.title || data.title || 'RFC') : `${esc(data.title || p.name || p.label)} · ${esc(index.title || 'RFC')}`}</title>
 <meta name="description" content="${esc(about)}">
 <meta name="claude:search" content="${esc(about)}">
 <style>${BASE_CSS}\n${theme}</style>
@@ -778,7 +791,7 @@ ${pager}
     if (f.endsWith('.md') || f.startsWith('.') || f === 'diagrams.json') continue; // diagrams.json is the drawing's source, not a page asset
     const from = path.join(srcDir, f);
     if (fs.statSync(from).isFile()) fs.copyFileSync(from, path.join(outDir, f));
-    // A folder beside the pages holds reference files (a branch's diff, pull request drafts): copied as it is.
+    // A folder beside the pages holds reference files (a branch's diff): copied as it is.
     else fs.cpSync(from, path.join(outDir, f), { recursive: true });
   }
   return all.length;

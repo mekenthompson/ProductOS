@@ -63,7 +63,7 @@ fixes an unsettled problem.
 **The pages are the summary; the repo holds the detail.** People read the
 rendered pages to get context quickly, so optimise them for that: condense,
 then link. The documented code and design are the reference: the working
-example on its draft branch or draft pull request, the markdown beside the
+example on its working branches, the markdown beside the
 Job Spec, and the commit history. Link to them instead of copying them in.
 
 ## Step 0: Ground yourself before asking anything
@@ -95,10 +95,16 @@ Read, in order:
 - Any **working example** (branches, a prototype running locally): read the
   diffs, note every screen it touches, and size it, counting code and tests
   apart and leaving out generated files. It is evidence of what is possible,
-  never the design of record. The code is still the reference: put each
-  branch's diff and any pull request drafts in a folder beside the pages
-  (`code/`), and link them from the Plan's working example, so the code is
-  one click from the claim. The renderer copies folders as they are.
+  never the design of record, and never the build: engineering may keep,
+  change or replace any part. It lives on working branches, pushed so others
+  can pull and run them. It needs no pull request, so never open one for it
+  unasked and never list a missing one as a gap. Map every screen to its
+  branch on the Working example page (`example.md`), and say on the Overview,
+  before the first section, what the working example is for. With none yet,
+  keep the page and say so. The code is still the reference: put each
+  branch's diff in a folder beside the pages (`code/`), and link it from the
+  Plan's working example, so the code is one click from the claim. The
+  renderer copies folders as they are.
 
 Also confirm the path is right: work of half a day to two weeks is a
 Lightweight brief, not an RFC; half a day is a Quick Win. Do not ceremonially
@@ -376,6 +382,14 @@ the Job Spec, and fill them. The sections are the RFC's, grouped for readers
   the same facts and the same tags: it never claims more than its twin. Then run
   `node tools/rfc-pages/browser-test.mjs labels <folder>`, which checks that
   every label fits its box in three fonts.
+- **One set of pictures across a team's RFCs.** On Design, draw the same five
+  in the same order and the same look: the system today, the system proposed
+  (same parts, same places, the change highlighted), the journey today and
+  proposed (one person, one real record: what they do, what the screen shows,
+  what runs behind it), what we store, and the states a record moves through.
+  Leave one out only when the RFC has nothing to show for it, and say so on
+  the page. A picture of the RFC's own earns its place only where it explains
+  something the five can't.
 - **A diagram only shows what you can source.** Readers trust a picture
   more than a paragraph, so every box and arrow is a claim, and so is every
   price, rule or quote on a label. Check each against the code, the data or a

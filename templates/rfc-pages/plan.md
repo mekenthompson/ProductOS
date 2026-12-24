@@ -89,10 +89,10 @@ title: Plan
 
 **{{The takeaway, e.g. "Four branches, about 2,000 lines; engineering may keep, change or replace any part."}}** What's already built, how big it is (indicative), and what was checked.
 
-{{Branches and sizes in a sentence or two.}}
+{{Branches and sizes in a sentence or two.}} Each screen is mapped to its code on [Working example](example.md), with what engineering should challenge.
 
-> [!DETAIL] Detail: branches, PRs and what was checked
-> {{One row per branch or PR: what it holds, size, tests, review findings.}}
+> [!DETAIL] Detail: branches, sizes and what was checked
+> {{One row per branch: what it holds, size, tests, review findings.}}
 
 ## What could move the dates
 

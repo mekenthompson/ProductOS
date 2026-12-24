@@ -91,10 +91,10 @@ If another project comes first, the MVP is safe to leave running: the flag stays
 
 ## The working example
 
-**There isn't one in this fictional case; no branch has been built.** So there are no sizes or checks to report. The dates above come from the gates, not from a build estimate. When engineering builds a working example, record its branches, indicative size and what was checked here.
+**There isn't one in this fictional case; no branch has been built.** So there are no sizes or checks to report. The dates above come from the gates, not from a build estimate. When engineering builds a working example, record its branches, indicative size and what was checked here, and map each screen to its code on [Working example](example.md).
 
-> [!DETAIL] Detail: branches, PRs and what was checked
-> None yet. Record one row per branch or PR here: what it holds, size, tests and review findings.
+> [!DETAIL] Detail: branches, sizes and what was checked
+> None yet. Record one row per branch here: what it holds, size, tests and review findings.
 
 ## What could move the dates
 
