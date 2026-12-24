@@ -129,8 +129,11 @@ tracker_link: "{{link to it}}"
 
 **{{This RFC stops at phase N. It commits to delivery; the product vision sets direction and carries no dates.}}** {{One sentence naming the vision, and the frame both pictures share.}}
 
-![{{This RFC, drawn on the product's own frame: its stages or jobs}}](rfc-stops.svg "{{This RFC. Everything here has a phase, a test and a stop point.}}")
-![{{The vision on the same frame}}](vision-goes.svg "{{The vision. Nothing here has a date, a size or an RFC yet.}}")
+<!-- Two pictures on the same frame, side by side. They sit in this comment because the files don't
+     exist until you draw them; move both lines out when they do:
+     ![This RFC, drawn on the product's own frame: its stages or jobs](rfc-stops.svg "This RFC. Everything here has a phase, a test and a stop point.")
+     ![The vision on the same frame](vision-goes.svg "The vision. Nothing here has a date, a size or an RFC yet.") -->
+{{The two pictures: this RFC, then the vision, on the same frame.}}
 
 | Beyond this RFC | What this RFC leaves ready | Where it lives | What would start its RFC |
 |---|---|---|---|
