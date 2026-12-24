@@ -72,4 +72,4 @@ Give [review-doc](../skills/review-doc/SKILL.md) to a separate reviewer. Wait fo
 
 Before customers get access, walk through the [release checks](../product-playbook/gates.md). Book the two-week review. [Tempo’s pilot](../examples/tempo/release-record.md) shows why that appointment matters.
 
-For a real reference, see [Switchroom's jobs](https://github.com/switchroom/switchroom/tree/main/reference/jobs). Each file distinguishes intended behaviour from available evidence.
+For a real reference, see [Switchroom's jobs](https://github.com/switchroom/switchroom/tree/main/reference/jobs). Each file distinguishes intended behaviour from available evidence. Its [delivery RFC](https://github.com/switchroom/switchroom/blob/main/reference/rfcs/durable-work-execution/index.md) is written as a page set.

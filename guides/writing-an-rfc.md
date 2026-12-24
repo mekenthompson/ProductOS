@@ -131,7 +131,7 @@ node tools/rfc-pages/build.mjs --check rfcs/<slug>        # the page-set rules, 
 node tools/rfc-pages/build.mjs rfcs/<slug> out/<slug>     # the HTML pages people review
 ```
 
-The renderer is one file with no dependencies, so any team or agent can run it. Pass `--theme brand.css` to apply your brand. Host the output wherever your team reads pages: the docs site, a static host or a shared-page tool. [See Tempo's page set](../examples/tempo/rfc-pages/index.md) beside the [same RFC as one file](../examples/tempo/rfc.md).
+The renderer is one file with no dependencies, so any team or agent can run it. Pass `--theme brand.css` to apply your brand. Host the output wherever your team reads pages: the docs site, a static host or a shared-page tool. [See Tempo's page set](../examples/tempo/rfc-pages/index.md) beside the [same RFC as one file](../examples/tempo/rfc.md). For a real product, see [Switchroom's delivery RFC](https://github.com/switchroom/switchroom/blob/main/reference/rfcs/durable-work-execution/index.md): its Working example page maps each screen to merged code and says what has and hasn't run.
 
 **Two layers, two speeds.** The durable specs ([Product Spec](../templates/product-spec.md), [Job Specs](../templates/job-spec.md), the anchors) are short and change rarely, through decision records. They keep long-running products and platforms aligned while many projects move through them. The page set is big, fast and temporary. It exists so people can collaborate, align and decide on one project, and it archives when the project ships. The page set links up to the Job Spec. It never restates or rewrites the job, and the job's wording never changes from inside an RFC.
 

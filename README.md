@@ -52,7 +52,7 @@ There’s nothing to install. [Adopt the method](./guides/adopting.md) at the de
 
 The [Product Playbook](./product-playbook/README.md) covers discovery, design, commercial decisions and learning. The [skills](./skills/README.md) and [operating contract](./AGENTS.md) tell agents how to work within those decisions.
 
-For a real example, see [Switchroom's public jobs](https://github.com/switchroom/switchroom/tree/main/reference/jobs). Read the coverage notes as well as the scenarios.
+For a real example, see [Switchroom's public jobs](https://github.com/switchroom/switchroom/tree/main/reference/jobs). Read the coverage notes as well as the scenarios. Its [delivery RFC is a page set](https://github.com/switchroom/switchroom/blob/main/reference/rfcs/durable-work-execution/index.md), with a Working example page that maps each screen to the code behind it.
 
 ## Work on this site
 
