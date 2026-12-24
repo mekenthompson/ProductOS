@@ -3,7 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="module" id="rfc-hub">
+/* A hub is a page that shows this set inside it as a Claude artifact. It can send input { page, id, fit, menu }:
+   page  open that page of the set. Each id counts once, so the Overview tab still opens the Overview.
+   fit   the hub does the scrolling, so follow this page's height and drop what needs this page to scroll.
+   menu  the hub shows the page menu, so hide this one.
+   Every page tells the hub which page it is, and the part of it a link asked for.
+   On its own link, index.html#page-plan opens a page too. */
+const PAGES = ['customers', 'design', 'screens', 'plan', 'decisions', 'evidence', 'references', 'changelog'], HERE = 'design';
+const go = (page) => PAGES.includes(page) && page !== HERE && (location.replace(page + '.html'), true);
+const linked = HERE === 'index' && /^#page-([\w-]+)$/.exec(location.hash);
+if (!(linked && go(linked[1]))) {
+  const embed = await window.claude?.use?.('embed');
+  const request = embed?.input?.();
+  const fresh = request && HERE === 'index' && request.page && sessionStorage.getItem('hub-request') !== String(request.id);
+  if (fresh) sessionStorage.setItem('hub-request', String(request.id));
+  if (request && !(fresh && go(request.page))) {
+    const root = document.documentElement;
+    if (request.fit) {
+      embed.fit?.(true);
+      root.classList.add('hub-scrolls');
+      addEventListener('click', (e) => { if (e.target.closest?.('.zl-t')) e.stopImmediatePropagation(); }, true);
+    }
+    if (request.menu) root.classList.add('hub-menu');
+    embed.emit?.({ page: HERE, anchor: location.hash.slice(1) });
+  }
+}
+</script>
 <title>Design · Tempo: one view of everyone's free time</title>
+<meta name="description" content="Tempo: one view of everyone's free time is a product RFC (a request for comments, or product spec). This is its Design page: How it works, and what we'd most like challenged. One of 9 linked pages with diagrams, tables and sections that open for detail.">
+<meta name="claude:search" content="Tempo: one view of everyone's free time is a product RFC (a request for comments, or product spec). This is its Design page: How it works, and what we'd most like challenged. One of 9 linked pages with diagrams, tables and sections that open for detail.">
 <style>/* RFC page set: base styles. Override the variables in a --theme file for your brand. */
 :root {
   --accent: #1466f8;
@@ -41,12 +70,18 @@ pre code { background: none; padding: 0; }
 /* Page tabs */
 .tabs { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
 .tabs .wrap { display: flex; gap: 4px; align-items: center; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.tabs.no-name .rfc-name { display: none; }
+.tabs.short-name .rfc-name { max-width: 16ch; flex: none; }
 .tabs .rfc-name { font-weight: 700; margin-right: 12px; padding: 12px 0; color: var(--ink); max-width: 30ch; overflow: hidden; text-overflow: ellipsis; }
 .tabs a { padding: 12px 10px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 .tabs-list { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .tabs-cur { display: none; }
-/* Tabs that don't fit (every phone) become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
+/* On a desktop the tabs never fold away: they tighten, then wrap onto a second row. rfc-pages.js sets .tight and .wraps. */
+.tabs.tight .tabs-list a { padding-left: 8px; padding-right: 8px; font-size: 14px; }
+.tabs.wraps .tabs-list { flex-wrap: wrap; overflow: visible; }
+.tabs.wraps .tabs-list a { padding-top: 6px; padding-bottom: 6px; }
+/* On a phone they become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
 .tabs.compact .wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .tabs.compact .tabs-cur { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .tabs-cur .pw { min-width: 0; }
@@ -108,6 +143,8 @@ table.timeline td.bar span { display: block; border-radius: 6px; padding: 4px 8p
 table.timeline td.bar-build span { background: var(--accent-soft); color: var(--accent-deep); }
 table.timeline td.bar-preview span { background: var(--warn-soft); color: var(--warn); }
 table.timeline td.bar-live span { background: var(--ok-soft); color: var(--ok); }
+table.timeline td.bar-wait span { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
+table.timeline td.bar-gate span { background: var(--ink); color: var(--page); text-align: center; }
 @media (prefers-color-scheme: dark) { table.timeline td.bar-build span { color: var(--accent); } }
 
 /* Badges */
@@ -170,6 +207,8 @@ footer.wrap { border-top: 1px solid var(--line); color: var(--muted); font-size:
 .role-where { font-size: 14px; }
 
 /* Door badges */
+/* Not proven: dashed, like an unproven box in a diagram */
+.b-unproven { background: transparent; color: var(--off); outline: 1px dashed currentColor; outline-offset: -1px; }
 .b-oneway { background: var(--warn-soft); color: var(--warn); }
 .b-twoway { background: var(--ok-soft); color: var(--ok); }
 
@@ -229,7 +268,10 @@ article img, article svg[viewBox] { max-width: 100%; height: auto; }
 /* Diagrams: Today and After side by side, stacked on phones */
 .fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 24px; }
 .fig-row figure { margin: 0; }
-figure img[src$=".svg"] { width: 100%; border: 0; }
+/* A diagram keeps the size it was drawn at: stretched text reads as a bug. Give every SVG a width and height. */
+figure img[src$=".svg"] { width: auto; max-width: 100%; border: 0; }
+/* Four phase cards sit two by two, never three and one. */
+@media (min-width: 601px) { .phases:has(> .phase:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Click to enlarge */
 .zl-t{cursor:zoom-in}
@@ -246,17 +288,91 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
 @media (max-width:760px){.zl{padding:56px 8px 8px}.zl-in{padding:8px}}
 @media print{.zl{display:none!important}}
 
+/* rfc-nav2: where you are, and what to read next */
+.pager { margin-top: 56px; padding: 28px 0 24px; border-top: 1px solid var(--line); background: var(--surface); }
+.pager .wrap { display: grid; gap: 16px; }
+.pager p { margin: 0; max-width: none; }
+.pager .pg-here { font-size: 14px; color: var(--muted); }
+.pager .pg-here b { color: var(--ink); }
+.pager .pg-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px; }
+.pager .pg-prev, .pager .pg-next { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); color: var(--ink); text-decoration: none; }
+.pager .pg-none { border-style: dashed; background: transparent; color: var(--muted); }
+.pager a.pg-next { background: var(--accent); border-color: var(--accent); color: var(--page); }
+.pager a.pg-prev:hover { border-color: var(--accent); }
+.pager a:focus-visible, .ps-all:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.pager small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.pager a.pg-next small, .pager a.pg-next span { color: inherit; opacity: .92; }
+.pager .pg-two b { font-size: 20px; line-height: 1.25; color: inherit; }
+.pager a.pg-prev b::before { content: "\2190\00a0"; }
+.pager a.pg-next b::after { content: "\00a0\2192"; }
+.pager .pg-next span { font-size: 14.5px; line-height: 1.45; }
+.pager .pg-all { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pager .pg-all li { margin: 0; max-width: none; }
+.pager .pg-all a { display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--page); color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pager .pg-all i { font-style: normal; font-size: 12px; font-weight: 700; width: 20px; height: 20px; border-radius: 999px; background: var(--surface); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; }
+.pager .pg-all a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.pager .pg-all a[aria-current="page"] i { background: var(--page); color: var(--ink); }
+.pager + footer.wrap { border-top: 0; }
+.ps-all { margin-top: 12px; font: inherit; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--page); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.ps-all:hover { border-color: var(--accent); }
+.toc-count { font-size: 12px; color: var(--muted); padding: 0 12px 6px; }
+/* Phases on their own: one card per phase, rows aligned across cards */
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 24px; }
+.phase { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); }
+.phase h4 { margin: 0; font-size: 17px; }
+.phase p { margin: 0; max-width: none; font-size: 14px; color: var(--muted); }
+.phase p b { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.phase p:first-of-type { color: var(--accent); font-weight: 700; }
+.phase p:first-of-type b { display: none; }
+table.stops td:first-child { font-weight: 700; white-space: nowrap; }
+/* Beyond this RFC: the first cell is a bold name, then a plain sentence. */
+table.beyond td:first-child { font-weight: 400; min-width: 200px; }
+@media (max-width: 860px) { .toc-count { display: none; } }
+@media (max-width: 600px) { .pager .pg-two { grid-template-columns: minmax(0, 1fr); } .pager .pg-next { order: -1; } .phases { grid-template-columns: minmax(0, 1fr); } .phase { grid-row: auto; grid-template-rows: none; } }
+@media (max-width: 820px) { .toc { margin: 0 -16px 20px; padding: 0 16px; } } /* toc bleed matches the page padding */
+@media print { .pager, .ps-all, .toc-count { display: none; } }
+
+/* Phones: a table row becomes a card with each cell under its column name, so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  main .table-wrap { overflow-x: visible; border: 0; background: none; border-radius: 0; }
+  main .table-wrap table, main .table-wrap tbody, main .table-wrap tr, main .table-wrap td { display: block; width: auto; }
+  main .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  main .table-wrap tr { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px 12px; margin: 0 0 10px; background: var(--page); }
+  main .table-wrap td { border: 0; padding: 0; white-space: normal; min-width: 0; }
+  main .table-wrap td:empty { display: none; }
+  main .table-wrap td:first-child { font-weight: 700; font-size: 15.5px; }
+  main .table-wrap td[data-label] { margin-top: 8px; }
+  main .table-wrap td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 1px; }
+  main .table-wrap table.timeline td.bar { display: inline-flex; align-items: center; gap: 6px; margin: 8px 12px 0 0; padding: 0; }
+  main .table-wrap table.timeline td.bar::before { display: inline; margin: 0; }
+  main .table-wrap table.timeline td.bar span { display: inline-block; padding: 2px 8px; }
+}
+/* Diagrams are drawn on a light ground. In dark mode they keep it, as a card, so every line stays readable. */
+@media (prefers-color-scheme: dark) { figure img[src$=".svg"] { background: #fff; padding: 10px; border-radius: var(--radius); } }
+/* Inside a hub that does the scrolling (the rfc-hub script in each page's head switches these on), nothing here can
+   stay stuck or follow the scroll: the page bar goes when the hub shows its own menu, the section list stops tracking
+   the scroll, and pictures no longer open full screen. */
+html.hub-menu .tabs { display: none; }
+html.hub-scrolls, html.hub-menu { --tabsh: 0px !important; }
+html.hub-scrolls .toc-cur > span { display: none; }
+html.hub-scrolls .toc-cur::before { content: "On this page"; font-size: 15px; font-weight: 600; }
+html.hub-scrolls .toc.open a.on { background: none; color: var(--muted); font-weight: 400; }
+html.hub-scrolls .zl-t { cursor: auto; }
+
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html" aria-current="page">Design</a><a href="screens.html">Screens</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a></div></nav>
-<header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building</div><h1>Design</h1></div></header>
+<nav class="tabs" aria-label="RFC pages"><div class="wrap"><span class="rfc-name">Tempo: one view of everyone's free time</span><a href="index.html">Overview</a><a href="customers.html">Customers</a><a href="design.html" aria-current="page">Design</a><a href="screens.html">UI/UX</a><a href="plan.html">Plan</a><a href="decisions.html">Decisions</a><a href="evidence.html">Evidence</a><a href="references.html">References</a><a href="changelog.html">Changelog</a></div></nav>
+<header class="hero small"><div class="wrap"><div class="kicker">Tempo: one view of everyone's free time · RFC · Building · page 3 of 9</div><h1>Design</h1></div></header>
 <main class="wrap"><nav class="toc" aria-label="On this page"><a href="#how-it-works-today-and-proposed">How it works, today and proposed</a><a href="#decisions-to-challenge">Decisions to challenge</a><a href="#how-it-fails-for-the-user">How it fails for the user</a><a href="#lines-we-hold">Lines we hold</a><a href="#risks">Risks</a><a href="#spec">Spec</a><a href="#what-we-deliberately-dont-build">What we deliberately don't build</a></nav><article><aside class="page-summary"><div class="ps-label">On this page</div><p><strong>This page answers:</strong> how it works, and what we'd most like challenged.</p>
 <p><strong>Read this if you're:</strong> in design or engineering.</p>
+<p><strong>Details Overview steps 3 and 4:</strong> the MVP and what follows.</p>
 <ul><li>One view reads every location's availability for an operator, and booking checks for conflicts (<a href="#how-it-works-today-and-proposed">How it works</a>)</li><li>Three choices to challenge; all are two-way doors (<a href="#decisions-to-challenge">Decisions to challenge</a>)</li><li>The dangerous failure is silent: a slot that looks free and isn't (<a href="#how-it-fails-for-the-user">How it fails</a>)</li><li>The load-bearing bet is that we can keep the view current; one confirmed stale booking in the pilot disproves it (<a href="#risks">Risks</a>)</li></ul></aside>
 <h2 id="how-it-works-today-and-proposed">How it works, today and proposed</h2>
 <p><strong>One view reads every location's availability for an operator, and booking checks the source.</strong> How each part works now, and how it would work.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>Part</th><th>Today</th><th>Proposed</th></tr></thead><tbody><tr><td>Availability</td><td>One location at a time.</td><td>One view across all of an operator's locations, for the same time range.</td></tr><tr><td>Booking</td><td>Books from a single location's calendar.</td><td>Books from the view. A conflict check runs at the moment of booking.</td></tr><tr><td>A location with no data</td><td>Not applicable. The scheduler sees one site.</td><td>Shown as &quot;unknown&quot;. Never shown as free.</td></tr><tr><td>Scope</td><td>Per location, per operator.</td><td>Per operator, enforced server-side. No cross-operator view.</td></tr><tr><td>Single-location accounts</td><td>The calendar.</td><td>The calendar. Nothing changes.</td></tr></tbody></table></div>
+<figure><img src="system.svg" alt="The system after the change: the scheduler asks one availability view, which reads each location's calendar; a location that doesn't answer shows as unknown; a conflict check asks the location again at booking"><figcaption>After the change. The two dashed blue boxes are new and not built; how they are built is free to vary.</figcaption></figure>
+<p><strong>How we know.</strong> This case is fictional, so no code was read. In a real RFC this line names the repo, branch and commit behind every &quot;checked in code&quot; tag, and the date it was read. The <a href="evidence.html#assumptions-and-gaps">claim-by-claim list</a> lives on Evidence.</p>
+<div class="table-wrap"><table class=""><thead><tr><th>Part</th><th>Today</th><th>Proposed</th></tr></thead><tbody><tr><td>Availability</td><td data-label="Today">One location at a time.</td><td data-label="Proposed">One view across all of an operator's locations, for the same time range.</td></tr><tr><td>Booking</td><td data-label="Today">Books from a single location's calendar.</td><td data-label="Proposed">Books from the view. A conflict check runs at the moment of booking.</td></tr><tr><td>A location with no data</td><td data-label="Today">Not applicable. The scheduler sees one site.</td><td data-label="Proposed">Shown as &quot;unknown&quot;. Never shown as free.</td></tr><tr><td>Scope</td><td data-label="Today">Per location, per operator.</td><td data-label="Proposed">Per operator, enforced server-side. No cross-operator view.</td></tr><tr><td>Single-location accounts</td><td data-label="Today">The calendar.</td><td data-label="Proposed">The calendar. Nothing changes.</td></tr></tbody></table></div>
 <details class="detail"><summary>Detail: the solution space</summary><div class="detail-body"><p><strong>The solution must:</strong></p>
 <ul><li>Present current availability across all of one operator's locations in a single view.</li><li>Reflect a source change fast enough that a scheduler trusts the view without re-confirming.</li><li>Let the scheduler book or place a shift directly from the view.</li><li>Degrade a temporarily unavailable location to &quot;unknown&quot;, not to &quot;free&quot;.</li></ul>
 <p><strong>The solution must not:</strong></p>
@@ -265,20 +381,20 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
 <ul><li>How availability is aggregated and cached: push, pull or a materialised view.</li><li>The conflict-detection mechanism at the point of booking.</li><li>Whether the view is a new surface or an expansion of the existing calendar.</li><li>Layout, grouping and filtering.</li></ul></div></details>
 <h2 id="decisions-to-challenge">Decisions to challenge</h2>
 <p><strong>Three choices; none is hard to reverse.</strong> The choices we made, the alternatives, and whether each can be undone cheaply.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>Decision</th><th>Door</th><th>Why</th><th>The alternative we considered</th></tr></thead><tbody><tr><td>Ship a new availability view, not a wider calendar</td><td><span class="badge b-twoway">two-way</span> </td><td>The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly.</td><td>Expand the calendar with a &quot;all locations&quot; toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts.</td></tr><tr><td>Check for conflicts at booking, not only when the view loads</td><td><span class="badge b-twoway">two-way</span> </td><td>Any read can lag. The booking is the moment a stale slot does damage.</td><td>Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking.</td></tr><tr><td>Show leave and contracted hours in a fast-follow, not v1</td><td><span class="badge b-twoway">two-way</span> </td><td>v1 must prove trust first. Leave data adds a source that can also go stale.</td><td>Include enrichment in v1 to compete with Gridline sooner (decision D2).</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Decision</th><th>Door</th><th>Why</th><th>The alternative we considered</th></tr></thead><tbody><tr><td>Ship a new availability view, not a wider calendar</td><td data-label="Door"><span class="badge b-twoway">two-way</span> </td><td data-label="Why">The calendar is built around one location. A cross-location grid changes its shape, and a flag can switch a new surface off cleanly.</td><td data-label="The alternative we considered">Expand the calendar with a &quot;all locations&quot; toggle. Fewer new screens, but harder to roll back and riskier for single-location accounts.</td></tr><tr><td>Check for conflicts at booking, not only when the view loads</td><td data-label="Door"><span class="badge b-twoway">two-way</span> </td><td data-label="Why">Any read can lag. The booking is the moment a stale slot does damage.</td><td data-label="The alternative we considered">Rely on a short refresh interval. Cheaper, but it leaves a window for a double-booking.</td></tr><tr><td>Show leave and contracted hours in a fast-follow, not v1</td><td data-label="Door"><span class="badge b-twoway">two-way</span> </td><td data-label="Why">v1 must prove trust first. Leave data adds a source that can also go stale.</td><td data-label="The alternative we considered">Include enrichment in v1 to compete with Gridline sooner (decision D2).</td></tr></tbody></table></div>
 <h2 id="how-it-fails-for-the-user">How it fails for the user</h2>
 <p><strong>The dangerous failure is silent: the view shows a slot as free and it was already taken.</strong> Each kind of failure, what the person sees, and how we'd know.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>Failure</th><th>What the person experiences</th><th>Suspected cause</th><th>How we detect it</th></tr></thead><tbody><tr><td>Hard</td><td>The view will not load, or shows only one location.</td><td>Aggregation query times out at large operators.</td><td>View load errors. p95 latency alert.</td></tr><tr><td>Soft</td><td>The view shows every location side by side, but the scheduler still reconciles by eye.</td><td>We moved the phone calls into the product instead of removing them.</td><td>Bookings still preceded by a reconciliation event. No drop in confirmation calls.</td></tr><tr><td>Silent</td><td>The view shows a slot free, the scheduler books it, and it was already taken at the source.</td><td>A stale read: the view lagged a source change. Or an unavailable location shown as free.</td><td>Booking-conflict rate above 0.1%. A stale-slot report from a customer.</td></tr><tr><td>Adoption</td><td>Schedulers never open the view and keep phoning.</td><td>The view is buried, or setup friction blocks first use.</td><td>Low view-open rate at multi-location accounts.</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Failure</th><th>What the person experiences</th><th>Suspected cause</th><th>How we detect it</th></tr></thead><tbody><tr><td>Hard</td><td data-label="What the person experiences">The view will not load, or shows only one location.</td><td data-label="Suspected cause">Aggregation query times out at large operators.</td><td data-label="How we detect it">View load errors. p95 latency alert.</td></tr><tr><td>Soft</td><td data-label="What the person experiences">The view shows every location side by side, but the scheduler still reconciles by eye.</td><td data-label="Suspected cause">We moved the phone calls into the product instead of removing them.</td><td data-label="How we detect it">Bookings still preceded by a reconciliation event. No drop in confirmation calls.</td></tr><tr><td>Silent</td><td data-label="What the person experiences">The view shows a slot free, the scheduler books it, and it was already taken at the source.</td><td data-label="Suspected cause">A stale read: the view lagged a source change. Or an unavailable location shown as free.</td><td data-label="How we detect it">Booking-conflict rate above 0.1%. A stale-slot report from a customer.</td></tr><tr><td>Adoption</td><td data-label="What the person experiences">Schedulers never open the view and keep phoning.</td><td data-label="Suspected cause">The view is buried, or setup friction blocks first use.</td><td data-label="How we detect it">Low view-open rate at multi-location accounts.</td></tr></tbody></table></div>
 <p>Watch for two traps. View-opens can rise while confirmation calls do not fall, which means the view is a second thing to check. And time on the availability screen can drop because the scheduler now books in seconds. That is success.</p>
 <p><strong>Stop or pivot:</strong> a pivot trigger at 60 days after GA if schedulers open the view but the reconciliation-free rate has not moved at 3+ location accounts. A stop trigger if they keep phoning to confirm while the view is live and correct. That means the job is about control, not visibility.</p>
 <h2 id="lines-we-hold">Lines we hold</h2>
 <p><strong>Five lines from the anchors, each a yes/no check.</strong> The principles and invariants this design must not break.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>Principle or invariant</th><th>The yes/no check</th></tr></thead><tbody><tr><td><code>no-stale-free-slot</code></td><td>Can the view ever show a slot as free that is taken at the source?</td></tr><tr><td><code>availability-never-leaks-across-operators</code></td><td>Could operator A ever see operator B's availability, on any surface?</td></tr><tr><td>The view is trustworthy by default</td><td>Would a scheduler book from it without a confirmation call?</td></tr><tr><td>The product removes coordination work, it does not relocate it</td><td>Did we delete a phone call, or move it on screen?</td></tr><tr><td>Unavailable is not free</td><td>If a location's data is missing, does the view say &quot;unknown&quot;?</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Principle or invariant</th><th>The yes/no check</th></tr></thead><tbody><tr><td><code>no-stale-free-slot</code></td><td data-label="The yes/no check">Can the view ever show a slot as free that is taken at the source?</td></tr><tr><td><code>availability-never-leaks-across-operators</code></td><td data-label="The yes/no check">Could operator A ever see operator B's availability, on any surface?</td></tr><tr><td>The view is trustworthy by default</td><td data-label="The yes/no check">Would a scheduler book from it without a confirmation call?</td></tr><tr><td>The product removes coordination work, it does not relocate it</td><td data-label="The yes/no check">Did we delete a phone call, or move it on screen?</td></tr><tr><td>Unavailable is not free</td><td data-label="The yes/no check">If a location's data is missing, does the view say &quot;unknown&quot;?</td></tr></tbody></table></div>
 <h2 id="risks">Risks</h2>
 <p><strong>Two load-bearing bets, and we'd know within 90 days.</strong> The bets the design rests on, and the risks that matter most.</p>
 <p><strong>[LB]</strong> Schedulers call to find out who is free. If they keep ringing to negotiate cover after using an accurate view, visibility only solves part of the job. We check this against observed shifts within 90 days.</p>
 <p><strong>[LB]</strong> We can keep the view current. One confirmed stale booking during the pilot disproves this. Stop and investigate immediately.</p>
-<div class="table-wrap"><table class=""><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody><tr><td>Stale reads cause a visible double-booking</td><td>Med</td><td>High</td><td>Conflict check at booking. Private preview on real data before GA.</td></tr><tr><td>Aggregation is too slow at the largest operators</td><td>Med</td><td>Med</td><td>Load-test at maximum supported size before public preview. Degrade to &quot;unknown&quot; rather than time out.</td></tr><tr><td>Schedulers do not trust any view they did not build</td><td>Low</td><td>High</td><td>Watch for continued confirmation calls in private preview. Pivot if they persist.</td></tr></tbody></table></div>
+<div class="table-wrap"><table class=""><thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody><tr><td>Stale reads cause a visible double-booking</td><td data-label="Likelihood">Med</td><td data-label="Impact">High</td><td data-label="Mitigation">Conflict check at booking. Private preview on real data before GA.</td></tr><tr><td>Aggregation is too slow at the largest operators</td><td data-label="Likelihood">Med</td><td data-label="Impact">Med</td><td data-label="Mitigation">Load-test at maximum supported size before public preview. Degrade to &quot;unknown&quot; rather than time out.</td></tr><tr><td>Schedulers do not trust any view they did not build</td><td data-label="Likelihood">Low</td><td data-label="Impact">High</td><td data-label="Mitigation">Watch for continued confirmation calls in private preview. Pivot if they persist.</td></tr></tbody></table></div>
 <details class="detail"><summary>Detail: supporting assumptions and lower risks</summary><div class="detail-body"><p><strong>[S]</strong> Showing leave and contracted hours could help us compete with Gridline. We check this in renewal conversations.</p></div></details>
 <h2 id="spec">Spec</h2>
 <p><strong>One availability view, one conflict check at booking, and one &quot;unknown&quot; state; no field-level spec yet.</strong> What changes in the system, in summary.</p>
@@ -287,9 +403,14 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
 <h2 id="what-we-deliberately-dont-build">What we deliberately don't build</h2>
 <p><strong>No staff messaging, no cross-operator sharing and no AI-suggested schedules.</strong> Out of scope, even if asked, and why.</p>
 <ul><li>A staff-messaging channel in the view. It becomes a different product.</li><li>Cross-operator availability sharing. It breaks the leak invariant.</li><li>AI-suggested schedules. Deferred until availability data quality is proven.</li></ul></article></main>
+<nav class="pager" aria-label="Continue reading"><div class="wrap">
+<p class="pg-here">You've reached the end of <b>Design</b>, page 3 of 9.</p>
+<div class="pg-two"><a class="pg-prev" href="customers.html" rel="prev"><small>Previous · page 2 of 9</small><b>Customers</b></a><a class="pg-next" href="screens.html" rel="next"><small>Next · page 4 of 9</small><b>UI/UX</b><span>What people will see, and where design should push back.</span></a></div>
+<ol class="pg-all" aria-label="All pages"><li><a href="index.html"><i>1</i>Overview</a></li><li><a href="customers.html"><i>2</i>Customers</a></li><li><a href="design.html" aria-current="page"><i>3</i>Design</a></li><li><a href="screens.html"><i>4</i>UI/UX</a></li><li><a href="plan.html"><i>5</i>Plan</a></li><li><a href="decisions.html"><i>6</i>Decisions</a></li><li><a href="evidence.html"><i>7</i>Evidence</a></li><li><a href="references.html"><i>8</i>References</a></li><li><a href="changelog.html"><i>9</i>Changelog</a></li></ol>
+</div></nav>
 <footer class="wrap"><p>Rendered from <code>design.md</code>. Edit the markdown, not this page.</p></footer>
-<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs become one
-   "All pages" button where they don't fit (every phone), and on phones the section list becomes a
+<script>/* RFC page sets: the section you're in stays highlighted while you scroll, the page tabs wrap on a desktop and become one
+   "All pages" button on a phone, and on phones the section list becomes a
    "you are here" menu under them. */
 (function () {
   var tabs = document.querySelector('.tabs'), toc = document.querySelector('.toc');
@@ -297,11 +418,15 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   function setVar() { document.documentElement.style.setProperty('--tabsh', Math.round(tabs ? tabs.getBoundingClientRect().height : 0) + 'px'); }
   var pages = tabs ? [].slice.call(tabs.querySelectorAll('a')) : [], list = null, pbtn = null;
   function setPages(o) { if (!pbtn) return; tabs.classList.toggle('open', o); pbtn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-  // Tabs that don't fit would scroll out of sight, so measure rather than guess a width.
+  // Tabs that don't fit would scroll out of sight, so measure whether they do.
   function fitPages() {
     if (!pbtn) return;
-    tabs.classList.remove('compact');
-    var small = innerWidth <= 760 || list.scrollWidth > list.clientWidth + 1;
+    tabs.classList.remove('compact', 'short-name', 'no-name', 'tight', 'wraps');
+    // Only a phone gets the button. On a desktop, however narrow the window, every page link stays in view:
+    // shorten the RFC's name, drop it, tighten the links, then wrap them onto a second row.
+    var small = innerWidth <= 480 || (innerWidth <= 760 && matchMedia('(pointer: coarse)').matches);
+    var over = function () { return list.scrollWidth > list.clientWidth + 1; };
+    if (!small) ['short-name', 'no-name', 'tight', 'wraps'].forEach(function (c) { if (over()) tabs.classList.add(c); });
     tabs.classList.toggle('compact', small);
     if (!small) setPages(false);
   }
@@ -330,6 +455,7 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   btn.type = 'button'; btn.className = 'toc-cur'; btn.setAttribute('aria-expanded', 'false');
   btn.innerHTML = '<span><small></small><b></b></span><i aria-hidden="true"></i>';
   btn.querySelector('small').textContent = 'On this page';
+  var count = document.createElement('div'); count.className = 'toc-count'; toc.insertBefore(count, toc.firstChild);
   toc.insertBefore(btn, toc.firstChild);
   function setOpen(o) { toc.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
   btn.onclick = function () { setOpen(!toc.classList.contains('open')); };
@@ -351,6 +477,7 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
     current = idx;
     links.forEach(function (a, k) { var on = k === idx; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
     btn.querySelector('b').textContent = idx >= 0 ? links[idx].textContent : 'Jump to a section';
+    var lab = idx >= 0 ? (idx + 1) + ' of ' + links.length : ''; btn.querySelector('small').textContent = 'On this page' + (lab ? ' · ' + lab : ''); count.textContent = lab ? 'Section ' + lab : links.length + ' sections';
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }
   addEventListener('scroll', onScroll, { passive: true });
@@ -424,6 +551,29 @@ html.zl-lock, html.zl-lock body{overflow:hidden}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
   if (document.readyState === 'complete') mark(); else addEventListener('load', mark);
   document.addEventListener('toggle', function () { setTimeout(mark, 50); }, true);
+})();
+
+/* rfc-nav2: a link to anything inside a closed Detail block opens it, and one button opens or closes them all. */
+(function () {
+  function reveal(id) {
+    var t = id && document.getElementById(id), opened = false; if (!t) return false;
+    for (var e = t; e; e = e.parentElement) if (e.tagName === 'DETAILS' && !e.open) { e.open = true; opened = true; }
+    return opened;
+  }
+  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (reveal(id)) document.getElementById(id).scrollIntoView(); }
+  addEventListener('hashchange', fromHash); fromHash();
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href*="#"]'); if (!a || a.pathname !== location.pathname || !a.hash) return;
+    var id = decodeURIComponent(a.hash.slice(1));
+    if (reveal(id)) requestAnimationFrame(function () { document.getElementById(id).scrollIntoView(); });
+  });
+  var all = [].slice.call(document.querySelectorAll('details')), box = document.querySelector('.page-summary');
+  if (all.length < 2 || !box) return;
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ps-all';
+  function label() { var open = all.every(function (d) { return d.open; }); btn.textContent = open ? 'Close all detail' : 'Open all ' + all.length + ' detail sections'; btn.setAttribute('aria-pressed', open ? 'true' : 'false'); return open; }
+  btn.onclick = function () { var to = !label(); all.forEach(function (d) { d.open = to; }); label(); };
+  document.addEventListener('toggle', label, true);
+  label(); box.appendChild(btn);
 })();
 </script>
 </body>
