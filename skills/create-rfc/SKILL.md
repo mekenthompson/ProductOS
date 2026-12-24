@@ -296,9 +296,9 @@ each marked as an option. A page set keeps every page and table the checker
 asks for: where a build time, a date or an owner isn't known, write `not set`
 and list it in "What we need". Say on every page that nothing is locked in. The
 page-set checker asks for an Important callout that says so, and the renderer
-repeats it in each page's header and footer. Leave out sizes, dates and owners
-nobody has given, and list them under what the RFC needs. A Research RFC is
-not up for approval: have it reviewed for clarity, and move it to `Draft` once
+repeats it in each page's header and footer. In one file, leave out sizes,
+dates and owners nobody has given, and list them under what the RFC needs. A
+Research RFC is not up for approval: have it reviewed for clarity, and move it to `Draft` once
 the problem, the job and a first step are agreed.
 
 ## Step 3: Write the RFC
@@ -329,7 +329,7 @@ Rules that hold while writing:
 
 ### A page set
 
-Copy the templates (eleven pages; MVP and UI/UX are optional) into a folder named with a kebab-case slug, next to
+Copy the templates (eleven pages; MVP, UI/UX and References are optional) into a folder named with a kebab-case slug, next to
 the Job Spec, and fill them. The sections are the RFC's, grouped for readers
 (see [Writing an RFC](../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages)).
 

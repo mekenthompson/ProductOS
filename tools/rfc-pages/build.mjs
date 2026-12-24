@@ -369,12 +369,16 @@ function surfaceWords(body, captions = false) {
 // The Important callouts a reader sees without opening anything: each starts its own blockquote, outside code fences.
 // Read as the renderer reads them, so a callout glued under the summary box, folded in a Detail block or shown as code doesn't count.
 function importantCallouts(body) {
-  const L = body.replace(/^```[\s\S]*?^```/gm, '').split(/\r?\n/);
+  const L = body.split(/\r?\n/);
   const found = [];
+  let fence = '';
   for (let i = 0; i < L.length; i++) {
-    if (!/^\s*>/.test(L[i])) continue;
+    const f = L[i].match(/^(```|~~~)/);
+    if (f && (!fence || f[1] === fence)) { fence = fence ? '' : f[1]; continue; } // an unclosed fence runs to the end of the page
+    if (fence || !/^>/.test(L[i])) continue; // indented under a list item, it prints as the item's text
     const buf = [];
-    while (i < L.length && /^\s*>/.test(L[i])) buf.push(L[i++].replace(/^\s*>\s?/, ''));
+    while (i < L.length && /^>/.test(L[i])) buf.push(L[i++].replace(/^>\s?/, ''));
+    i--;
     if (/^\[!IMPORTANT\]/i.test(buf[0])) found.push(buf.join(' ').replace(/[*_`]/g, '').replace(/\s+/g, ' '));
   }
   return found;
@@ -475,7 +479,8 @@ export function check(srcDir) {
     for (const m of body.matchAll(/\]\(([^)\s]+)/g)) {
       const [href, hash] = m[1].split('#');
       if (/^(https?:|mailto:|\/)/.test(href)) { if (/^https?:/.test(href)) outside++; continue; }
-      if (href && (!fs.existsSync(path.resolve(srcDir, href)) || (!/[\\/]/.test(href) && !files.has(href)))) { errors.push(`${p.file}.md: link target not found: ${m[1]}${!/[\\/]/.test(href) && fs.existsSync(path.resolve(srcDir, href)) ? ' (the file name differs in upper and lower case)' : ''}`); continue; }
+      if (href && (!fs.existsSync(path.resolve(srcDir, href)) || (!/[\\/]/.test(href) && !/^\.+$/.test(href) && !files.has(href)))) { errors.push(`${p.file}.md: link target not found: ${m[1]}${!/[\\/]/.test(href) && fs.existsSync(path.resolve(srcDir, href)) ? ' (the file name differs in upper and lower case)' : ''}`); continue; }
+      if (href && !/[\\/]/.test(href) && /\.py$/i.test(href)) errors.push(`${p.file}.md: ${m[1]} is a Python file beside the pages, and those aren't published. Link it where it lives in the repo, or put it in a folder such as code/.`);
       // A link to a section must land on a heading. Anchors are the heading in lower case with hyphens, without its status badge.
       const target = href || `${p.file}.md`;
       if (hash && anchors[target] && !anchors[target].has(hash)) errors.push(`${p.file}.md: link anchor not found: ${m[1]}. Anchors come from headings: lower case, hyphens, no punctuation, no status badge ("## [open] Decision log" is #decision-log).`);
@@ -562,9 +567,10 @@ export function check(srcDir) {
     if (p.file === 'index') {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
+      const dated = data.approval_date && !UNSET.test(data.approval_date); // "not set" is no date
       if (data.status && !STATUSES.some((x) => x.toLowerCase() === data.status.trim().toLowerCase())) errors.push(`index.md: "status" is "${data.status}". Use one of ${STATUSES.join(', ')}, with nothing after it.`);
-      else if (data.status && !/^(research|draft|in review)$/i.test(data.status.trim()) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
-      if (isResearch(data.status) && data.approval_date) errors.push('index.md: a Research RFC has no "approval_date", because nothing in it is approved. Remove the date, or move the status on.');
+      else if (data.status && !/^(research|draft|in review)$/i.test(data.status.trim()) && !dated) errors.push('index.md: once approved, "approval_date" is required.');
+      if (isResearch(data.status) && dated) errors.push('index.md: a Research RFC has no "approval_date", because nothing in it is approved. Remove the date, or move the status on.');
       for (const f of ['owner', 'approver']) if (UNSET.test(data[f] || 'x') && asks[f]) waiting.add(`an ${f}`);
       else if (UNSET.test(data[f] || 'x')) warn.push(`index.md: "${f}" is "${data[f]}". The RFC can be drafted and reviewed, but it cannot be approved until a role is named: ask for it in "What we need".`);
       if (data.tracker && !UNSET.test(data.tracker) && !data.tracker_link) warn.push('index.md: frontmatter has "tracker" but no "tracker_link". Link the project or parent issue so a reader can open it.');
