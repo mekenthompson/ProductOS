@@ -38,11 +38,15 @@ title: Design
 
 ![The journey proposed: the scheduler opens the availability view, selects a free cell and books with no call; a location with no data shows as unknown; a slot just taken is refused](journey-proposed.svg "4. Proposed. Each screen box names its card on UI/UX. Dashed boxes are mock-ups.")
 
+**What we store.** Each location keeps its own calendar, and the view reads them.
+
+![What we store, proposed: each location keeps its own calendar as today; a new availability view reads every calendar for one operator, and how it holds availability is free to vary; a booking is made from the view and checked against its location](data.svg "5. Proposed. The calendars stay the record. No record is fixed for the view.")
+
 **The states of a cell.** A free cell is checked against its location when the scheduler books it.
 
-![The states of a cell in the availability view: free, checked at booking, then booked or refused; a cell can also be booked already, or unknown when its location doesn't answer](states.svg "5. Proposed. An unknown cell never shows as free.")
+![The states of a cell in the availability view: free, checked at booking, then booked or refused; a cell can also be booked already, or unknown when its location doesn't answer](states.svg "6. Proposed. An unknown cell never shows as free.")
 
-**No "what we store" picture.** How availability is held (push, pull or a materialised view) is free to vary, so there is no record to draw yet. These five are the [shared set](../../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages), drawn by `diagrams.py`, beside this page's markdown.
+These six pictures are the [shared set](../../../guides/writing-an-rfc.md#can-an-rfc-be-a-set-of-pages), drawn by `diagrams.py`, beside this page's markdown.
 
 > [!DETAIL] Detail: the solution space
 > **The solution must:**

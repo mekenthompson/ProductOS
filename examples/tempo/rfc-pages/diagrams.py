@@ -3,8 +3,8 @@
     python examples/tempo/rfc-pages/diagrams.py
 
 Writes the SVG files beside this file. Every label repeats a line of this RFC (Design, UI/UX or
-the Overview), and every proof tag says the case is fictional. There is no "what we store"
-picture: how availability is held is free to vary, so there is no record to draw yet.
+the Overview), and every proof tag says the case is fictional. The "what we store" picture
+fixes no record for the view: how availability is held is free to vary.
 """
 import os, sys
 sys.dont_write_bytecode = True
@@ -74,6 +74,21 @@ save(HERE, 'journey-proposed', journey('proposed', 'The same shift: one view, no
     'Proposed. The scheduler opens the availability view, selects a free cell and books with no call. A location with no data shows as unknown. '
     'The booking checks the source, so a slot just taken is refused with the nearest free slots.',
     'Dashed boxes are mock-ups: no screen and no code exists yet.'))
+
+# 4. What we store: the calendars stay the record
+save(HERE, 'data', data('proposed', 'The calendars stay the record, and the view reads them', FICTION, [
+    [dict(name='Availability view', tag='New', note='One per operator. Reads every location.', prose=True, fields=[
+        ('How it holds availability is free to vary: push, pull or a materialised view.', True),
+        ('A location that doesn\u2019t answer is unknown, never free.', True)])],
+    [dict(name='Location calendar', tag='As today', note='One per location, and built around one location.', prose=True, fields=[
+        ('Who is booked at that location, and when.', False)])],
+    [dict(name='Booking', tag='Changed', note='Made from a single location\u2019s calendar today.', prose=True, fields=[
+        ('Made from the view.', True),
+        ('Checked against its location at the moment of booking.', True)])],
+    ], [((0, 0), (1, 0), 'reads', True, BLU), ((1, 0), (2, 0), 'checks', True, BLU, True)],
+    'What we store, proposed. Each location keeps its own calendar, as today. A new availability view reads every calendar for one operator; how it holds '
+    'availability is free to vary. A booking is made from the view and checked against its location at the moment of booking.',
+    'No record is fixed for the view: engineering chooses how it holds availability.'))
 
 # 5. The states: a cell in the view
 save(HERE, 'states', states('proposed', 'A cell is free, booked or unknown, and booking checks it once more', FICTION, [
