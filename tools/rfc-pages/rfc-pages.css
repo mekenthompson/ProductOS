@@ -42,7 +42,11 @@ pre code { background: none; padding: 0; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
 .tabs-list { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .tabs-cur { display: none; }
-/* Tabs that don't fit (every phone) become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
+/* On a desktop the tabs never fold away: they tighten, then wrap onto a second row. rfc-pages.js sets .tight and .wraps. */
+.tabs.tight .tabs-list a { padding-left: 8px; padding-right: 8px; font-size: 14px; }
+.tabs.wraps .tabs-list { flex-wrap: wrap; overflow: visible; }
+.tabs.wraps .tabs-list a { padding-top: 6px; padding-bottom: 6px; }
+/* On a phone they become one button that names the page and opens the full list. rfc-pages.js sets .compact. */
 .tabs.compact .wrap { overflow: visible; -webkit-mask-image: none; mask-image: none; }
 .tabs.compact .tabs-cur { display: flex; flex: 1 1 auto; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .tabs-cur .pw { min-width: 0; }

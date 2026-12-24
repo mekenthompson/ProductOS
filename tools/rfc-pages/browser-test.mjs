@@ -11,7 +11,8 @@
  *         the left and right edge it must stay between, when the box around it isn't a <rect>.
  * pages   The rendered pages at 1280 and 390 wide, walked from first to last with only the Next link: page
  *         position, section count, Detail blocks, and anything clipped, stretched, broken or running off the
- *         screen (a wide timeline, for one), with the Detail blocks closed and open.
+ *         screen (a wide timeline, for one), with the Detail blocks closed and open. The page menu is checked at
+ *         620, 800, 1023 and 1280 too: every page link has to be in view on a desktop.
  *
  * --shots saves a picture of each drawing or page, to look at. A pass here says nothing is broken. It
  * doesn't say the page reads well: that still takes eyes.
@@ -208,6 +209,14 @@ async function pages(dir) {
     ok((await p.locator('a.pg-next small').innerText()).startsWith('End of the RFC'), `${w}: the last page doesn't lead back to the start`);
     if (N > 1) { await p.locator('a.pg-prev').click(); await p.waitForLoadState('load'); ok(p.url().endsWith(`${all[N - 2]}.html`), `${w}: Previous doesn't go back a page`); }
     ok(!errs.length, `${w}: script errors: ${errs.slice(0, 3).join(' | ')}`);
+    await p.close();
+  }
+  // The page menu: on a desktop, however narrow the window, every page link is in view; on a phone it is one button.
+  for (const w of [620, 800, 1023, 1280]) {
+    const p = await browser.newPage({ viewport: { width: w, height: 860 } });
+    await p.goto(pathToFileURL(path.join(dir, 'index.html')).href); await p.waitForTimeout(150);
+    const m = await p.evaluate(() => { const a = [...document.querySelectorAll('.tabs a')]; return { n: a.length, seen: a.filter((x) => { const r = x.getBoundingClientRect(); return r.width && r.left >= 0 && r.right <= innerWidth + 1; }).length }; });
+    ok(m.n === m.seen, `${w}: the page menu shows ${m.seen} of ${m.n} pages`);
     await p.close();
   }
   for (const f of fails) console.error(`fail  ${f}`);
