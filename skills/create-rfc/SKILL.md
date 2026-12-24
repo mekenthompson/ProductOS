@@ -288,6 +288,17 @@ Ask the user, with a recommendation:
   whose screens people should see. Copy
   [templates/rfc-pages/](../../templates/rfc-pages/index.md).
 
+**Research comes before Draft.** If the user is still working out the problem,
+and nothing is defined, sized or scheduled, set the status to `Research` in
+either container. Write what is known: the problem, the vision outcome and job
+it ties to, how things work today, where they could be, and the ways forward,
+each marked as an option. Say on every page that nothing is locked in. The
+page-set checker asks for an Important callout that says so, and the renderer
+repeats it in each page's header and footer. Leave out sizes, dates and owners
+nobody has given, and list them under what the RFC needs. A Research RFC is
+not up for approval: have it reviewed for clarity, and move it to `Draft` once
+the problem, the job and a first step are agreed.
+
 ## Step 3: Write the RFC
 
 ### One file

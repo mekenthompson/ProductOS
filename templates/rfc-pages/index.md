@@ -14,6 +14,11 @@ tracker_link: "{{link to it}}"
 
 # Overview
 
+<!-- Status runs Research, Draft, In review, Approved. Research is early thinking that people
+     can already open: nothing is defined, approved, sized or scheduled. A Research set puts a
+     "> [!IMPORTANT]" callout on every page that says nothing is locked in (the checker asks for
+     it), marks each way forward as an option, and leaves out sizes and dates nobody has given. -->
+
 <!-- The exec summary. Most people read only this page: a two-minute read that condenses the
      whole RFC and links out for detail. Settle five things in plain sentences before you write
      it: the problem (who, when, what it costs), the job, the MVP, what follows it, and what we

@@ -16,7 +16,7 @@ For delivery set `serves` above and archive on shipment. A standing design recor
 
 | Field | Value |
 |---|---|
-| **Status** | Draft \| In Review \| Approved \| Building \| Shipped \| Archived |
+| **Status** | Research \| Draft \| In Review \| Approved \| Building \| Shipped \| Archived |
 | **Owner** | [Name] |
 | **Approver** | [Name, role] |
 | **Approval date** | YYYY-MM-DD |

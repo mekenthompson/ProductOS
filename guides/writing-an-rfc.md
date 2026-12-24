@@ -91,12 +91,14 @@ The RFC author owns shepherding it through approval. Anyone can be the author.
 
 | Phase | RFC Status | What's Happening | Tracker Status |
 |-------|------------|------------------|----------------|
-| **Learn** | (no RFC yet) | Discovery, talking to customers, validating struggling moments. | (Evidence gathering) |
+| **Learn** | (no RFC yet), or Research | Discovery, talking to customers, validating struggling moments. | (Evidence gathering) |
 | **Decide** | Draft → In Review | RFC author writes the RFC, refines, submits for approval. | Backlog → Shaping |
 | **Shape** | Approved | Team agrees scope and approach. Solution space narrows as design and engineering propose options. RFC updated as decisions land. | Shaping → Readying for Build |
 | **Build** | Approved (living) | Build behind a flag. RFC updated when decisions are made; re-approved only if scope changes >20%. | Building → In Preview |
 | **Launch** | Approved | GTM activities. The RFC is the source of truth for what we shipped. | GTM Launch Planning → Launched |
 | **Sell** | Archived | Document actual vs predicted in a post-launch review. | Launched (Retro) |
+
+**Research is an RFC before it's a proposal.** Use `Research` when the thinking is worth sharing but nothing is defined yet. It says what problem we're trying to solve, which vision outcome and job it ties to, how things work today and where they could be, with each way forward marked as an option. It has no approval date, and it leaves out sizes, dates and owners nobody has given. Every page says nothing is locked in. Nobody approves a Research RFC: people react to it. Move it to `Draft` once the problem, the job and a first step are agreed.
 
 ---
 

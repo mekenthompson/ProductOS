@@ -156,6 +156,7 @@ last_reviewed: YYYY-MM-DD
 
 | Status | Meaning |
 | ------ | ------- |
+| **Research** | Early thinking. Nothing is defined or locked in, and it isn't up for approval |
 | **Draft** | Work in progress |
 | **In Review** | Awaiting approval |
 | **Approved** | Ready to proceed |

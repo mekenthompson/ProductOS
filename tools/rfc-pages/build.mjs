@@ -25,6 +25,8 @@
  * Conventions on top of plain markdown (all still read as plain markdown):
  *   - Frontmatter on index.md carries the RFC Status fields: title, headline, status, owner,
  *     approver, approval_date, advances, serves, serves_link, tracker, tracker_link, footer.
+ *     status is Research, Draft, In review or Approved. Research is early thinking: every page
+ *     must say nothing is locked in, and the renderer says so in each page's header and footer.
  *     Other pages need only `title`.
  *   - A table whose first header cell is "Tile" renders as summary tiles (Tile | Answer | Detail).
  *   - A table whose first header cell is "Timeline" renders as a timeline: cells reading
@@ -102,6 +104,8 @@ const BADGES = {
 const shown = (abs) => { const r = path.relative(process.cwd(), abs) || '.'; return r.startsWith('..') ? abs : r; };
 // A cell or owner that says nobody has been named yet, wherever the words sit: "Product (not stated)" is unset too.
 const UNSET = /\b(not (yet )?(set|named|stated|dated|known|recorded)|unknown|tbc|tbd)\b|^none\b|^[?–—-]?$/i;
+// Research: the stage before Draft. Nothing is defined, approved, sized or scheduled yet.
+const isResearch = (status) => /^research$/i.test(String(status || '').trim());
 // The tables the renderer draws as something else. Matched on their columns, so an ordinary table that happens to
 // start with "Flow" or "Role" keeps every column.
 const isFlow = (head) => head.length === 3 && /^flow$/i.test(head[0]) && /^today\b/i.test(head[1]) && /^after\b/i.test(head[2]);
@@ -421,6 +425,8 @@ export function check(srcDir) {
   // What "What we need" asks people for. An honest "not set" that is asked for there is waiting on a person, not on the
   // writer, so it is reported once as info. The same gap asked for nowhere is a warning.
   const asks = asksIn(files.has('index.md') ? stripComments(parseFrontmatter(fs.readFileSync(path.join(srcDir, 'index.md'), 'utf8')).body) : '');
+  // Research is the stage before Draft: early thinking that others can already open.
+  const research = files.has('index.md') && isResearch(parseFrontmatter(fs.readFileSync(path.join(srcDir, 'index.md'), 'utf8')).data.status);
   const waiting = new Set();
   let acRows = null;
   let outside = 0;
@@ -491,6 +497,8 @@ export function check(srcDir) {
     if (nums.length > 1 && slip >= 0) warn.push(`${p.file}.md: caption numbers run ${nums.slice(0, slip + 1).join(', ')}, so number ${slip + 1} is out of order. Number a page's pictures from 1, in the order a reader meets them.`);
     // A timeline wider than the page scrolls sideways on a desktop.
     for (const t of allTables) if (t.head[0] === 'timeline' && t.head.length > 8) warn.push(`${p.file}.md: the timeline has ${t.head.length - 1} time columns; more than seven scrolls sideways on a desktop. Group weeks ("Weeks 5 to 8") until it fits.`);
+    // A reader can land on any page of a research-stage RFC, so each page says how far along it is.
+    if (research && !(body.match(/^>\s*\[!IMPORTANT\][^\n]*(?:\n>[^\n]*)*/gim) || []).some((c) => /nothing (here )?is locked in/i.test(c))) errors.push(`${p.file}.md: the RFC's status is Research, so this page needs a "> [!IMPORTANT]" callout that says nothing is locked in, for example "**Research: nothing is locked in.** This is early thinking, not a proposal ready for review." A reader can land on any page.`);
     // Every page opens with its summary: "This page answers", "Read this if", then 3-5 key points.
     const firstBlock = body.replace(/^#\s.*$/m, '').trim();
     if (!/^>\s*\[!SUMMARY\]/i.test(firstBlock)) errors.push(`${p.file}.md: open the page with a "> [!SUMMARY]" box: what the page answers, who should read it, and 3-5 key points.`);
@@ -530,7 +538,7 @@ export function check(srcDir) {
     if (p.file === 'index') {
       for (const f of STATUS_FIELDS) if (!data[f]) errors.push(`index.md: frontmatter needs the Status field "${f}".`);
       if (!data.headline) errors.push('index.md: frontmatter needs a one-sentence "headline" on what changes for the customer.');
-      if (data.status && !/^(draft|in review)$/i.test(data.status) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
+      if (data.status && !/^(research|draft|in review)$/i.test(data.status.trim()) && !data.approval_date) errors.push('index.md: once approved, "approval_date" is required.');
       for (const f of ['owner', 'approver']) if (UNSET.test(data[f] || 'x') && asks[f]) waiting.add(`an ${f}`);
       else if (UNSET.test(data[f] || 'x')) warn.push(`index.md: "${f}" is "${data[f]}". The RFC can be drafted and reviewed, but it cannot be approved until a role is named: ask for it in "What we need".`);
       if (data.tracker && !UNSET.test(data.tracker) && !data.tracker_link) warn.push('index.md: frontmatter has "tracker" but no "tracker_link". Link the project or parent issue so a reader can open it.');
@@ -722,6 +730,8 @@ function build(srcDir, outDir, opts) {
   const ctx = { srcDir, repoRoot: path.resolve(opts.repoRoot || process.cwd()), outsideBase: opts.outsideBase, routes: opts.routes, servedAt: opts.servedAt };
   const r = makeRenderer(ctx);
   const index = parseFrontmatter(fs.readFileSync(path.join(srcDir, 'index.md'), 'utf8')).data;
+  const research = isResearch(index.status);
+  const stage = research ? 'Research · nothing locked in' : (index.status || 'Draft');
   const present = PAGES.filter((p) => fs.existsSync(path.join(srcDir, `${p.file}.md`)));
   const extra = fs.readdirSync(srcDir).filter((f) => f.endsWith('.md') && !PAGES.some((p) => `${p.file}.md` === f)).sort()
     .map((f) => ({ file: f.replace(/\.md$/, ''), label: parseFrontmatter(fs.readFileSync(path.join(srcDir, f), 'utf8')).data.nav || f.replace(/\.md$/, '') }));
@@ -760,11 +770,11 @@ function build(srcDir, outDir, opts) {
 </div></nav>`;
     const isIndex = p.file === 'index';
     const header = isIndex
-      ? `<header class="hero"><div class="wrap"><div class="kicker">RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(index.title || data.title)}</h1>${index.headline ? `<p class="headline">${esc(index.headline)}</p>` : ''}${statusLine()}</div></header>`
-      : `<header class="hero small"><div class="wrap"><div class="kicker">${esc(index.title || '')} · RFC · ${esc(index.status || 'Draft')}${pos}</div><h1>${esc(data.title || p.name || p.label)}</h1></div></header>`;
+      ? `<header class="hero"><div class="wrap"><div class="kicker">RFC · ${esc(stage)}${pos}</div><h1>${esc(index.title || data.title)}</h1>${index.headline ? `<p class="headline">${esc(index.headline)}</p>` : ''}${statusLine()}</div></header>`
+      : `<header class="hero small"><div class="wrap"><div class="kicker">${esc(index.title || '')} · RFC · ${esc(stage)}${pos}</div><h1>${esc(data.title || p.name || p.label)}</h1></div></header>`;
     const tocHtml = toc.length > 2 ? `<nav class="toc" aria-label="On this page">${toc.map((t) => `<a href="#${t.id}">${esc(t.text)}</a>`).join('')}</nav>` : '';
     // Said plainly for search and link previews: what the set is, and which page this is.
-    const about = `${index.title || 'This'} is a product RFC (a request for comments, or product spec). This is its ${p.name || p.label} page${answers[p.file] ? `: ${answers[p.file].replace(/[.?!]+$/, '')}` : ''}. One of ${all.length} linked pages with diagrams, tables and sections that open for detail.`.slice(0, 590);
+    const about = `${index.title || 'This'} is a ${research ? 'research-stage product RFC (a request for comments, or product spec): early thinking, nothing locked in' : 'product RFC (a request for comments, or product spec)'}. This is its ${p.name || p.label} page${answers[p.file] ? `: ${answers[p.file].replace(/[.?!]+$/, '')}` : ''}. One of ${all.length} linked pages with diagrams, tables and sections that open for detail.`.slice(0, 590);
     const page = `<!DOCTYPE html>
 <html lang="${esc(index.lang || 'en')}">
 <head>
@@ -780,7 +790,7 @@ ${all.length > 1 ? hubScript(all.filter((q) => q.file !== 'index').map((q) => q.
 ${header}
 <main class="wrap">${tocHtml}<article>${html}</article></main>
 ${pager}
-<footer class="wrap"><p>${index.footer ? esc(index.footer) + ' · ' : ''}Rendered from <code>${esc(p.file)}.md</code>. Edit the markdown, not this page.</p></footer>
+<footer class="wrap"><p>${index.footer ? esc(index.footer) + ' · ' : ''}${research && !/research/i.test(index.footer || '') ? 'Research: early thinking, nothing locked in · ' : ''}Rendered from <code>${esc(p.file)}.md</code>. Edit the markdown, not this page.</p></footer>
 <script>${NAV_JS}</script>
 </body>
 </html>
